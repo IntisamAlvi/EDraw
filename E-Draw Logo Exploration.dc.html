@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{ margin:0; }
+    .lg-card{ transition:box-shadow .25s, transform .25s; }
+    .lg-card:hover{ transform:translateY(-3px); box-shadow:0 16px 40px rgba(30,20,50,.12); }
+  </style>
+</helmet>
+
+<!-- Shared brand gradient for SVG marks -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="edg" x1="0" y1="0" x2="1" y2="0.4">
+    <stop offset="0" stop-color="oklch(0.680 0.205 350)"></stop>
+    <stop offset="0.5" stop-color="oklch(0.585 0.218 295)"></stop>
+    <stop offset="1" stop-color="oklch(0.650 0.160 245)"></stop>
+  </linearGradient>
+</defs></svg>
+
+<div style="font-family:var(--font-sans);background:#ECEAE4;min-height:100vh;box-sizing:border-box;padding:56px 40px 80px;color:var(--text);">
+  <div style="max-width:1080px;margin:0 auto;">
+
+    <!-- Header -->
+    <div style="margin-bottom:14px;font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint);">Brand · Logo exploration — round 2</div>
+    <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(30px,4vw,42px);letter-spacing:-.03em;color:var(--text-strong);margin:0 0 12px;">Fresh directions</h1>
+    <p style="font-size:16px;color:var(--text-muted);line-height:1.65;max-width:600px;margin:0 0 40px;">Scrapped the number-ball set. These six move into new territory — a monogram, the draw drum, the hyphen as the mark, a luck gem, a ticket, and a target. Different metaphors, same palette. Nothing is wired into the live site yet.</p>
+
+    <!-- Grid -->
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;">
+
+      <!-- 1 · Monogram e -->
+      <div class="lg-card" style="background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(30,20,50,.06);overflow:hidden;">
+        <div style="background:#F6F5F2;display:grid;place-items:center;height:170px;">
+          <div style="width:88px;height:88px;border-radius:22px;background:var(--brand);display:grid;place-items:center;box-shadow:0 10px 26px oklch(0.585 0.218 295/.34);">
+            <span style="font-family:var(--font-display);font-weight:800;font-size:56px;color:#fff;line-height:1;">e</span>
+          </div>
+        </div>
+        <div style="padding:22px 24px 24px;">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--brand);font-weight:700;">01</span>
+            <h2 style="font-family:var(--font-display);font-weight:800;font-size:19px;color:var(--text-strong);margin:0;">Monogram</h2>
+          </div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0 0 18px;">A single lowercase <i>e</i> in a soft-corner tile. Confident, fintech-clean, owns one letter — scales to a favicon without losing a thing.</p>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;gap:9px;">
+              <div style="width:26px;height:26px;border-radius:8px;background:var(--brand);display:grid;place-items:center;"><span style="font-family:var(--font-display);font-weight:800;font-size:17px;color:#fff;line-height:1;">e</span></div>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--text-strong);">E-Draw</span>
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:9px;background:#14111D;border-radius:10px;padding:9px 14px;">
+              <div style="width:22px;height:22px;border-radius:7px;background:var(--brand);display:grid;place-items:center;"><span style="font-family:var(--font-display);font-weight:800;font-size:14px;color:#fff;line-height:1;">e</span></div>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff;">E-Draw</span>
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:8px;">
+              <div style="width:16px;height:16px;border-radius:5px;background:var(--brand);display:grid;place-items:center;"><span style="font-family:var(--font-display);font-weight:800;font-size:10px;color:#fff;line-height:1;">e</span></div>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-faint);">16px</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 · The Drum -->
+      <div class="lg-card" style="background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(30,20,50,.06);overflow:hidden;">
+        <div style="background:#F6F5F2;display:grid;place-items:center;height:170px;">
+          <svg width="92" height="92" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="18" stroke="url(#edg)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="84 200" transform="rotate(-90 24 24)"></circle>
+            <circle cx="24" cy="24" r="11" stroke="url(#edg)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="42 200" opacity="0.55" transform="rotate(70 24 24)"></circle>
+            <circle cx="24" cy="24" r="3.4" fill="url(#edg)"></circle>
+          </svg>
+        </div>
+        <div style="padding:22px 24px 24px;">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--brand);font-weight:700;">02</span>
+            <h2 style="font-family:var(--font-display);font-weight:800;font-size:19px;color:var(--text-strong);margin:0;">The Drum</h2>
+          </div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0 0 18px;">Two open rings around a core — the spinning draw drum mid-rotation. Reads as motion and can literally rotate on load.</p>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;gap:9px;">
+              <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" stroke="url(#edg)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="84 200" transform="rotate(-90 24 24)"></circle><circle cx="24" cy="24" r="11" stroke="url(#edg)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="42 200" opacity="0.55" transform="rotate(70 24 24)"></circle><circle cx="24" cy="24" r="3.6" fill="url(#edg)"></circle></svg>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--text-strong);">E-Draw</span>
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:9px;background:#14111D;border-radius:10px;padding:9px 14px;">
+              <svg width="24" height="24" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" stroke="url(#edg)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="84 200" transform="rotate(-90 24 24)"></circle><circle cx="24" cy="24" r="11" stroke="url(#edg)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="42 200" opacity="0.65" transform="rotate(70 24 24)"></circle><circle cx="24" cy="24" r="3.6" fill="url(#edg)"></circle></svg>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff;">E-Draw</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 · Hyphen track -->
+      <div class="lg-card" style="background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(30,20,50,.06);overflow:hidden;">
+        <div style="background:#F6F5F2;display:grid;place-items:center;height:170px;">
+          <div style="display:inline-flex;align-items:center;font-family:var(--font-display);font-weight:800;font-size:38px;letter-spacing:-.03em;color:var(--text-strong);">
+            <span>E</span>
+            <span style="position:relative;display:inline-flex;align-items:center;width:34px;height:38px;margin:0 4px;">
+              <span style="position:absolute;left:0;right:0;top:50%;height:3px;border-radius:2px;background:var(--neutral-300);"></span>
+              <span style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:var(--grad-jackpot);box-shadow:0 4px 10px oklch(0.585 0.218 295/.4);"></span>
+            </span>
+            <span>Draw</span>
+          </div>
+        </div>
+        <div style="padding:22px 24px 24px;">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--brand);font-weight:700;">03</span>
+            <h2 style="font-family:var(--font-display);font-weight:800;font-size:19px;color:var(--text-strong);margin:0;">Hyphen track</h2>
+          </div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0 0 18px;">The hyphen becomes a track with the ball rolled to the end — the draw, hidden inside the name itself. Wordmark-first.</p>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--text-strong);">
+              <span>E</span>
+              <span style="position:relative;display:inline-flex;align-items:center;width:20px;height:21px;margin:0 3px;"><span style="position:absolute;left:0;right:0;top:50%;height:2px;border-radius:2px;background:var(--neutral-300);"></span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:var(--grad-jackpot);"></span></span>
+              <span>Draw</span>
+            </div>
+            <div style="display:inline-flex;align-items:center;background:#14111D;border-radius:10px;padding:9px 14px;font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff;">
+              <span>E</span>
+              <span style="position:relative;display:inline-flex;align-items:center;width:18px;height:18px;margin:0 3px;"><span style="position:absolute;left:0;right:0;top:50%;height:2px;border-radius:2px;background:oklch(0.45 0.02 290);"></span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:var(--grad-jackpot);"></span></span>
+              <span>Draw</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 · Lucky Gem -->
+      <div class="lg-card" style="background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(30,20,50,.06);overflow:hidden;">
+        <div style="background:#F6F5F2;display:grid;place-items:center;height:170px;">
+          <div style="position:relative;width:90px;height:90px;display:grid;place-items:center;">
+            <span style="width:60px;height:60px;border-radius:14px;background:var(--grad-jackpot);transform:rotate(45deg);box-shadow:0 10px 26px oklch(0.585 0.218 295/.36);"></span>
+            <span style="position:absolute;width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.92);transform:rotate(45deg);"></span>
+          </div>
+        </div>
+        <div style="padding:22px 24px 24px;">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--brand);font-weight:700;">04</span>
+            <h2 style="font-family:var(--font-display);font-weight:800;font-size:19px;color:var(--text-strong);margin:0;">Lucky Gem</h2>
+          </div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0 0 18px;">A rotated tile with a bright core — luck, value, the prize. No lottery cliché, just a clean facet that pops at any size.</p>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;gap:11px;">
+              <span style="position:relative;width:24px;height:24px;display:grid;place-items:center;"><span style="width:18px;height:18px;border-radius:5px;background:var(--grad-jackpot);transform:rotate(45deg);"></span><span style="position:absolute;width:6px;height:6px;border-radius:2px;background:rgba(255,255,255,.92);transform:rotate(45deg);"></span></span>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--text-strong);">E-Draw</span>
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:11px;background:#14111D;border-radius:10px;padding:9px 14px;">
+              <span style="position:relative;width:20px;height:20px;display:grid;place-items:center;"><span style="width:15px;height:15px;border-radius:4px;background:var(--grad-jackpot);transform:rotate(45deg);"></span><span style="position:absolute;width:5px;height:5px;border-radius:2px;background:rgba(255,255,255,.92);transform:rotate(45deg);"></span></span>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff;">E-Draw</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 · Ticket -->
+      <div class="lg-card" style="background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(30,20,50,.06);overflow:hidden;">
+        <div style="background:#F6F5F2;display:grid;place-items:center;height:170px;">
+          <div style="position:relative;width:118px;height:70px;border-radius:14px;background:var(--brand);display:grid;place-items:center;box-shadow:0 10px 26px oklch(0.585 0.218 295/.30);">
+            <span style="position:absolute;left:-9px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:#F6F5F2;"></span>
+            <span style="position:absolute;right:-9px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:#F6F5F2;"></span>
+            <span style="font-family:var(--font-display);font-weight:800;font-size:30px;color:#fff;line-height:1;">e</span>
+          </div>
+        </div>
+        <div style="padding:22px 24px 24px;">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--brand);font-weight:700;">05</span>
+            <h2 style="font-family:var(--font-display);font-weight:800;font-size:19px;color:var(--text-strong);margin:0;">Ticket</h2>
+          </div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0 0 18px;">A ticket stub with the classic perforation notches. Literal "your entry", warm and tactile — and unmistakably about playing.</p>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;gap:10px;">
+              <div style="position:relative;width:34px;height:22px;border-radius:6px;background:var(--brand);display:grid;place-items:center;"><span style="position:absolute;left:-4px;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:50%;background:#fff;"></span><span style="position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:50%;background:#fff;"></span><span style="font-family:var(--font-display);font-weight:800;font-size:13px;color:#fff;line-height:1;">e</span></div>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--text-strong);">E-Draw</span>
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:10px;background:#14111D;border-radius:10px;padding:9px 14px;">
+              <div style="position:relative;width:30px;height:20px;border-radius:5px;background:var(--brand);display:grid;place-items:center;"><span style="position:absolute;left:-4px;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:50%;background:#14111D;"></span><span style="position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:50%;background:#14111D;"></span><span style="font-family:var(--font-display);font-weight:800;font-size:12px;color:#fff;line-height:1;">e</span></div>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff;">E-Draw</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 · The Pick -->
+      <div class="lg-card" style="background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(30,20,50,.06);overflow:hidden;">
+        <div style="background:#F6F5F2;display:grid;place-items:center;height:170px;">
+          <svg width="92" height="92" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="18" stroke="url(#edg)" stroke-width="3.2" opacity="0.32"></circle>
+            <circle cx="24" cy="24" r="11" stroke="url(#edg)" stroke-width="3.2" opacity="0.6"></circle>
+            <circle cx="24" cy="24" r="4.6" fill="url(#edg)"></circle>
+          </svg>
+        </div>
+        <div style="padding:22px 24px 24px;">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--brand);font-weight:700;">06</span>
+            <h2 style="font-family:var(--font-display);font-weight:800;font-size:19px;color:var(--text-strong);margin:0;">The Pick</h2>
+          </div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0 0 18px;">Concentric rings closing on a center dot — your number, drawn. A target / focus mark that stays crisp from hero to favicon.</p>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;gap:9px;">
+              <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" stroke="url(#edg)" stroke-width="3.6" opacity="0.32"></circle><circle cx="24" cy="24" r="11" stroke="url(#edg)" stroke-width="3.6" opacity="0.6"></circle><circle cx="24" cy="24" r="5" fill="url(#edg)"></circle></svg>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--text-strong);">E-Draw</span>
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:9px;background:#14111D;border-radius:10px;padding:9px 14px;">
+              <svg width="24" height="24" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" stroke="url(#edg)" stroke-width="3.8" opacity="0.4"></circle><circle cx="24" cy="24" r="11" stroke="url(#edg)" stroke-width="3.8" opacity="0.7"></circle><circle cx="24" cy="24" r="5" fill="url(#edg)"></circle></svg>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff;">E-Draw</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <p style="font-size:13px;color:var(--text-faint);margin:36px 0 0;line-height:1.6;">Tell me which direction(s) land — I'll refine the geometry, build full favicon / app-icon / wordmark lockups, and swap the winner into the live nav and footer.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1080,&quot;height&quot;:1100}}">
+class Component extends DCLogic {
+  componentDidMount(){ document.documentElement.dataset.theme = "light"; }
+}
+</script>
+</body>
+</html>

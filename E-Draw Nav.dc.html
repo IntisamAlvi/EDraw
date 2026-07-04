@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    .nav-link{ position:relative; transition:color .2s ease; }
+    .nav-link::after{
+      content:""; position:absolute; left:0; bottom:-6px; height:2px; width:100%;
+      background:var(--brand); border-radius:2px; transform:scaleX(0); transform-origin:left;
+      transition:transform .28s cubic-bezier(0.22,1,0.36,1);
+    }
+    .nav-link:hover{ color:var(--text-strong) !important; }
+    .nav-link:hover::after{ transform:scaleX(1); }
+    .nav-logo{ transition:transform .2s cubic-bezier(0.34,1.56,0.64,1); }
+    .nav-logo:hover{ transform:scale(1.04); }
+    .nav-dd{ position:relative; }
+    .nav-dd-trigger{ display:inline-flex; align-items:center; gap:5px; }
+    .nav-dd-trigger svg{ transition:transform .25s ease; }
+    .nav-dd:hover .nav-dd-trigger svg{ transform:rotate(180deg); }
+    .nav-dd-menu{
+      position:absolute; top:calc(100% + 16px); left:-14px; min-width:280px;
+      background:var(--surface-raised); border:1px solid var(--border);
+      border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);
+      padding:8px; opacity:0; visibility:hidden; transform:translateY(-8px);
+      transition:opacity .2s ease, transform .2s cubic-bezier(0.22,1,0.36,1), visibility .2s;
+    }
+    .nav-dd-menu::before{ content:""; position:absolute; top:-16px; left:0; right:0; height:16px; }
+    .nav-dd:hover .nav-dd-menu, .nav-dd:focus-within .nav-dd-menu{ opacity:1; visibility:visible; transform:none; }
+    .nav-dd-item{ display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:var(--radius-md); text-decoration:none; transition:background .16s ease; }
+    .nav-dd-item:hover{ background:var(--bg-subtle); }
+  </style>
+</helmet>
+<nav style="position:fixed;top:0;left:0;right:0;z-index:var(--z-sticky);height:64px;border-bottom:1px solid var(--border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:color-mix(in oklch, var(--surface-raised) 88%, transparent);">
+  <div style="max-width:1280px;margin:0 auto;padding:0 40px;height:100%;display:flex;align-items:center;gap:0;">
+    <!-- Logo -->
+    <a href="{{ logoHref }}" class="nav-logo" style="display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;margin-right:40px;transform-origin:left center;">
+      <dc-import name="TicketEMark" h="{{ 28 }}" tone="full" hint-size="39px,28px"></dc-import>
+      <span style="font-family:var(--font-display);font-weight:800;font-size:19px;letter-spacing:-.03em;color:var(--text-strong);">E-Draw</span>
+    </a>
+    <!-- Nav links -->
+    <div style="display:flex;gap:28px;align-items:center;flex:1;">
+      <div class="nav-dd">
+        <a href="{{ gamesHref }}" class="nav-link nav-dd-trigger" style="color:var(--text-muted);font-weight:600;font-size:14px;text-decoration:none;">
+          Games
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <div class="nav-dd-menu">
+          <sc-for list="{{ gameMenu }}" as="g" hint-placeholder-count="6">
+            <a class="nav-dd-item" href="{{ g.href }}">
+              <span style="{{ g.dotStyle }}"></span>
+              <span style="display:flex;flex-direction:column;gap:1px;">
+                <span style="font-weight:700;font-size:14px;color:var(--text-strong);line-height:1.2;">{{ g.name }}</span>
+                <span style="font-size:12px;color:var(--text-muted);line-height:1.2;">{{ g.sub }}</span>
+              </span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+      <a href="{{ resultsHref }}" class="nav-link" style="color:var(--text-muted);font-weight:600;font-size:14px;text-decoration:none;">Results</a>
+      <a href="{{ winnersHref }}" class="nav-link" style="color:var(--text-muted);font-weight:600;font-size:14px;text-decoration:none;">Winners</a>
+      <a href="{{ faqHref }}"     class="nav-link" style="color:var(--text-muted);font-weight:600;font-size:14px;text-decoration:none;">FAQ</a>
+    </div>
+    <!-- Actions -->
+    <div style="display:flex;gap:10px;align-items:center;">
+      <!-- Theme toggle -->
+      <button onClick="{{ toggleTheme }}" aria-label="Toggle theme" style="width:36px;height:36px;border:1.5px solid var(--border-strong);border-radius:var(--radius-md);background:transparent;color:var(--text-muted);cursor:pointer;display:grid;place-items:center;transition:color .2s,border-color .2s;" style-hover="color:var(--text-strong);border-color:var(--brand)" innerHTML="{{ themeIcon }}"></button>
+      <!-- Landing mode: link to auth page -->
+      <sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}">
+        <a class="jp-btn jp-btn--secondary jp-btn--sm" href="E-Draw Auth.dc.html?s=login">Log in</a>
+        <a class="jp-btn jp-btn--primary jp-btn--sm" href="E-Draw Auth.dc.html?s=signup">Get Started</a>
+      </sc-if>
+      <!-- Auth mode: switch screen in-page -->
+      <sc-if value="{{ isAuth }}" hint-placeholder-val="">
+        <button class="jp-btn jp-btn--secondary jp-btn--sm" onClick="{{ onLogin }}">Log in</button>
+        <button class="jp-btn jp-btn--primary jp-btn--sm" onClick="{{ onSignup }}">Get Started</button>
+      </sc-if>
+    </div>
+  </div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:64},&quot;mode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;landing&quot;,&quot;auth&quot;],&quot;default&quot;:&quot;landing&quot;,&quot;tsType&quot;:&quot;'landing'|'auth'&quot;},&quot;basePath&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;toggleTheme&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;()=&gt;void&quot;},&quot;themeIcon&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string&quot;},&quot;onLogin&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;()=&gt;void&quot;},&quot;onSignup&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;()=&gt;void&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this._intercept = (e) => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      const href = a.getAttribute('href');
+      if (!href) return;
+      // Skip anchors, external, new-tab, non-navigating schemes
+      if (href.startsWith('#'))           return;
+      if (href.startsWith('javascript:')) return;
+      if (href.startsWith('mailto:'))     return;
+      if (href.startsWith('http://') || href.startsWith('https://')) return;
+      if (a.target === '_blank')          return;
+      e.preventDefault();
+      window.location.href = 'E-Draw Loading.dc.html?next=' + encodeURIComponent(href);
+    };
+    document.addEventListener('click', this._intercept, true);
+  }
+
+  componentWillUnmount() {
+    document.removeEventListener('click', this._intercept, true);
+  }
+
+  renderVals() {
+    const mode = this.props.mode ?? "landing";
+    const base = this.props.basePath ?? "";
+    const dot = (c) => ({ width: "10px", height: "10px", borderRadius: "50%", background: c, flex: "none", boxShadow: "0 0 0 3px color-mix(in oklab," + c + " 22%, transparent)" });
+    const gameMenu = [
+      { name: "Treasury Millions", sub: "Pick 6 from 1–36 · Sunday · $4.85M",    href: "E-Draw Game.dc.html",          dotStyle: dot("oklch(0.760 0.150 85)")  },
+      { name: "Lucky Symbols",     sub: "Pick 5 symbols · Daily 10PM · up to 10×", href: "E-Draw Lucky Symbols.dc.html", dotStyle: dot("oklch(0.585 0.218 295)") },
+      { name: "Treasure Box",      sub: "Pick 1 box from 20 · Daily 9PM · $100K", href: "E-Draw Treasure Box.dc.html",  dotStyle: dot("oklch(0.805 0.150 78)")  },
+      { name: "Lucky 80",          sub: "Pick 10 from 1–80 · Daily 8PM · $25K",   href: "E-Draw Lucky 80.dc.html",      dotStyle: dot("oklch(0.650 0.160 245)") },
+      { name: "Color Blast",       sub: "Pick 4 colors from 8 · Hourly · $5K",    href: "E-Draw Color Blast.dc.html",   dotStyle: dot("oklch(0.680 0.205 350)") },
+      { name: "Lucky 4 Cash",      sub: "Pick 4 digits · Hourly · $2.5K",         href: "E-Draw Lucky 4 Cash.dc.html",  dotStyle: dot("oklch(0.740 0.165 150)") },
+    ];
+    return {
+      gameMenu,
+      isLanding:   mode === "landing" || undefined,
+      isAuth:      mode === "auth"    || undefined,
+      logoHref:    base ? base : "#home",
+      gamesHref:   base + "#games",
+      resultsHref: base + "#results",
+      winnersHref: "E-Draw Winners.dc.html",
+      faqHref:     base + "#faq",
+      toggleTheme: this.props.toggleTheme,
+      themeIcon:   this.props.themeIcon,
+      onLogin:     this.props.onLogin,
+      onSignup:    this.props.onSignup,
+    };
+  }
+}
+</script>
+</body>
+</html>

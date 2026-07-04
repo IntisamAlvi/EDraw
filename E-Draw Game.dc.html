@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html{ scroll-behavior:smooth; }
+    body{ margin:0; overflow-x:hidden; }
+    @keyframes g-float{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .pick-ball{ transition:transform .12s cubic-bezier(0.34,1.56,0.64,1), box-shadow .2s; }
+    .pick-ball:hover{ transform:translateY(-2px); }
+    .pick-ball:active{ transform:scale(.92); }
+    .prize-row{ transition:background .15s; }
+    .prize-row:hover{ background:var(--bg-subtle); }
+    *::-webkit-scrollbar{width:8px} *::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+  </style>
+</helmet>
+
+<div style="font-family:var(--font-sans);background:var(--bg-base);color:var(--text);min-height:100vh;">
+
+  <dc-import name="E-Draw Nav" mode="landing" base-path="E-Draw Landing.dc.html" toggle-theme="{{ toggleTheme }}" theme-icon="{{ themeIcon }}" hint-size="100%,64px"></dc-import>
+
+  <!-- ===== HERO ===== -->
+  <header style="position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:var(--surface);padding:112px 40px 56px;">
+    <div style="position:absolute;inset:0;pointer-events:none;">
+      <div style="position:absolute;width:760px;height:520px;border-radius:50%;background:radial-gradient(circle,oklch(0.585 0.218 295 / 0.13) 0%,transparent 70%);left:50%;top:-180px;transform:translateX(-50%);filter:blur(58px);"></div>
+      <div style="position:absolute;width:420px;height:320px;border-radius:50%;background:radial-gradient(circle,oklch(0.805 0.150 78 / 0.14) 0%,transparent 70%);right:4%;bottom:-80px;filter:blur(52px);"></div>
+    </div>
+    <div style="position:relative;max-width:1080px;margin:0 auto;">
+      <a href="E-Draw Landing.dc.html#games" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-muted);text-decoration:none;margin-bottom:22px;" style-hover="color:var(--brand)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        All games
+      </a>
+      <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;">
+        <!-- Left: title + jackpot -->
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+            <span style="display:inline-flex;align-items:center;gap:7px;background:var(--jackpot-subtle);color:var(--jackpot-text);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:var(--radius-pill);">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              {{ game.feature }}
+            </span>
+            <span style="font-size:12px;font-weight:700;color:var(--text-muted);">{{ game.drawLabel }}</span>
+          </div>
+          <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(36px,5vw,56px);letter-spacing:-.03em;color:var(--text-strong);margin:0 0 8px;line-height:1.02;">{{ game.name }}</h1>
+          <p style="font-size:17px;color:var(--text-muted);line-height:1.6;margin:0 0 24px;max-width:440px;">{{ game.tagline }}</p>
+          <div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Estimated jackpot</div>
+          <div style="font-family:var(--font-display);font-weight:800;font-size:clamp(44px,6vw,68px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px oklch(0.805 0.150 78 / 0.35));margin-bottom:8px;">{{ game.jackpotDisplay }}</div>
+          <div style="font-size:14px;color:var(--text-muted);margin-bottom:28px;">{{ game.jackpotSub }}</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="jp-btn jp-btn--jackpot jp-btn--lg" href="E-Draw Play Treasury.dc.html">Play now · {{ game.priceLabel }}</a>
+            <a class="jp-btn jp-btn--secondary jp-btn--lg" href="#how">How it works</a>
+          </div>
+        </div>
+        <!-- Right: countdown + sample balls -->
+        <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-2xl);box-shadow:var(--shadow-lg);padding:28px;">
+          <div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);text-align:center;margin-bottom:14px;">Next draw closes in</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-bottom:24px;">
+            <sc-for list="{{ countdown }}" as="u" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:5px;">
+                <span style="font-family:var(--font-mono);font-weight:700;font-size:30px;background:var(--surface-sunken);color:var(--text-strong);padding:10px 12px;border-radius:var(--radius-md);min-width:1.7em;text-align:center;font-variant-numeric:tabular-nums;line-height:1;">{{ u.value }}</span>
+                <span style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);">{{ u.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="border-top:1px dashed var(--border-strong);padding-top:20px;">
+            <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-align:center;margin-bottom:12px;">Last winning numbers · {{ game.lastDrawLabel }}</div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <sc-for list="{{ lastNumbers }}" as="b" hint-placeholder-count="6">
+                <span class="g-float" style="{{ b.style }}">{{ b.label }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SPEC STRIP ===== -->
+  <div style="background:var(--bg-subtle);border-bottom:1px solid var(--border);">
+    <div style="max-width:1080px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(5,1fr);">
+      <sc-for list="{{ specs }}" as="s" hint-placeholder-count="5">
+        <div style="{{ s.style }}">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px;">{{ s.k }}</div>
+          <div style="font-size:17px;font-weight:800;color:var(--text-strong);">{{ s.v }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ===== HOW TO PLAY ===== -->
+  <section id="how" style="max-width:1080px;margin:0 auto;padding:72px 40px 56px;scroll-margin-top:80px;">
+    <div style="text-align:center;margin-bottom:44px;">
+      <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:12px;">How to play</span>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;color:var(--text-strong);margin:0;">{{ game.howTitle }}</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+        <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:26px;">
+          <div style="width:44px;height:44px;border-radius:var(--radius-md);background:{{ st.tint }};color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:20px;margin-bottom:16px;">{{ st.num }}</div>
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--text-strong);margin:0 0 6px;">{{ st.title }}</h3>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0;">{{ st.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== TRY IT: PICKER ===== -->
+  <section style="max-width:1080px;margin:0 auto;padding:0 40px 56px;">
+    <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:32px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px;">
+        <div>
+          <h3 style="font-family:var(--font-display);font-weight:800;font-size:21px;color:var(--text-strong);margin:0 0 4px;">Try a line</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin:0;">Pick <b style="color:var(--text-strong);">{{ game.pick }}</b> numbers from {{ game.rangeLabel }} · <b style="color:var(--brand);">{{ selectedCount }}/{{ game.pick }}</b> selected</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="jp-btn jp-btn--secondary jp-btn--sm" onClick="{{ quickPick }}">Quick Pick</button>
+          <button class="jp-btn jp-btn--ghost jp-btn--sm" onClick="{{ clearLine }}">Clear</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:9px;">
+        <sc-for list="{{ balls }}" as="b" hint-placeholder-count="36">
+          <button class="pick-ball" onClick="{{ b.onClick }}" style="{{ b.style }}">{{ b.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRIZE TIERS ===== -->
+  <section style="background:var(--bg-subtle);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:72px 40px;">
+    <div style="max-width:1080px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:44px;">
+        <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:12px;">Prizes &amp; odds</span>
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 10px;">Prize tiers</h2>
+        <p style="font-size:15px;color:var(--text-muted);max-width:520px;margin:0 auto;">Match more numbers to win bigger. {{ game.prizeNote }}</p>
+      </div>
+      <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1.2fr 1fr 1.3fr 1.2fr;padding:16px 24px;background:var(--surface-sunken);border-bottom:1px solid var(--border);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);">
+          <span>Match</span><span>Type</span><span style="text-align:right;">Prize</span><span style="text-align:right;">Odds</span>
+        </div>
+        <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="4">
+          <div class="prize-row" style="display:grid;grid-template-columns:1.2fr 1fr 1.3fr 1.2fr;padding:18px 24px;border-bottom:1px solid var(--border);align-items:center;">
+            <span style="display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text-strong);font-size:15px;">
+              <span style="{{ t.dotStyle }}"></span>{{ t.match }}
+            </span>
+            <span style="font-size:13px;"><span style="{{ t.typeStyle }}">{{ t.type }}</span></span>
+            <span style="text-align:right;font-family:var(--font-mono);font-weight:700;font-size:17px;color:{{ t.prizeColor }};font-variant-numeric:tabular-nums;">{{ t.prize }}</span>
+            <span style="text-align:right;font-size:13px;color:var(--text-muted);font-family:var(--font-mono);font-variant-numeric:tabular-nums;">{{ t.odds }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROGRESSIVE JACKPOT ===== -->
+  <sc-if value="{{ hasProgressive }}" hint-placeholder-val="{{ true }}">
+    <section style="max-width:1080px;margin:0 auto;padding:72px 40px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+        <div>
+          <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--jackpot-text);display:block;margin-bottom:14px;">Progressive jackpot</span>
+          <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 16px;">It grows until someone wins</h2>
+          <p style="font-size:16px;color:var(--text-muted);line-height:1.75;margin:0 0 14px;">Every draw without a top-tier winner adds to the jackpot, so it keeps climbing week after week. When a player finally matches all {{ game.pick }} numbers, they take the full amount — and the jackpot resets to its {{ game.jackpotBaseLabel }} starting value.</p>
+          <p style="font-size:14px;color:var(--text-faint);margin:0;">Current jackpot: <b style="color:var(--jackpot-text);font-family:var(--font-mono);">{{ game.jackpotDisplay }}</b></p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <sc-for list="{{ jackpotJourney }}" as="j" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:16px;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;box-shadow:var(--shadow-xs);">
+              <div style="flex:none;width:40px;height:40px;border-radius:var(--radius-md);background:{{ j.tint }};color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:13px;">{{ j.week }}</div>
+              <div style="flex:1;">
+                <div style="font-weight:700;font-size:14px;color:var(--text-strong);">{{ j.amount }}</div>
+                <div style="font-size:12.5px;color:var(--text-muted);">{{ j.note }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- ===== CTA ===== -->
+  <section style="padding:80px 40px;background:var(--grad-jackpot);position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(255,255,255,.12),transparent 50%);pointer-events:none;"></div>
+    <div style="max-width:640px;margin:0 auto;text-align:center;position:relative;">
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(30px,4vw,46px);letter-spacing:-.02em;color:#fff;margin:0 0 16px;text-shadow:0 2px 12px rgba(0,0,0,.15);">Feeling lucky?</h2>
+      <p style="font-size:17px;color:rgba(255,255,255,.9);margin:0 0 32px;line-height:1.6;">Your {{ game.name }} ticket is just a few taps away. {{ game.drawLabel }}.</p>
+      <a class="jp-btn jp-btn--lg" style="--_bg:#fff;--_fg:var(--violet-700);--_sh:var(--shadow-lg);font-weight:800;" href="E-Draw Play Treasury.dc.html">Play {{ game.name }} →</a>
+    </div>
+  </section>
+
+  <dc-import name="E-Draw Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  // ============================================================
+  // GAME DATA — single source for this page.
+  // Replace this object with a DB read (e.g. this.props.game or a
+  // fetch) when the backend is connected. Shape mirrors the
+  // EDraw spreadsheet: Games + Combinations + Progressive Jackpot.
+  // ============================================================
+  GAME = {
+    id: "treasury-millions",
+    name: "Treasury Millions",
+    tagline: "Our flagship weekly draw with a progressive jackpot that grows until it's won.",
+    gamePlay: "Choose 6 numbers",
+    pick: 6,
+    rangeMin: 1,
+    rangeMax: 36,
+    drawLabel: "Draws Sunday · 9:00 PM",
+    drawWeekday: 0,            // 0 = Sunday
+    drawHour: 21,              // 21:00
+    price: 5,
+    feature: "Progressive Jackpot",
+    jackpot: 4850000,          // current (rolled-over) jackpot
+    jackpotBase: 4500000,      // reset value
+    lastDrawLabel: "Sun 15 Jun",
+    lastNumbers: [4, 11, 19, 27, 33, 36],
+    // Prize tiers: condition, type (Shared/Fixed), prize amount or text, win combinations (odds denominator)
+    tiers: [
+      { match: "6 of 6", type: "Shared", prize: 4850000, combos: 1947792, top: true },
+      { match: "5 of 6", type: "Shared", prize: 200000,  combos: 376992 },
+      { match: "4 of 6", type: "Shared", prize: 8000,    combos: 58905 },
+      { match: "3 of 6", type: "Fixed",  prize: "Free Ticket", combos: 7140 },
+    ],
+    progressive: true,
+  };
+
+  state = { theme: "light", selected: [4, 19, 33], now: Date.now() };
+
+  applyTheme(t){ document.documentElement.dataset.theme=t; try{localStorage.setItem("ed-lp-theme",t);}catch(e){} }
+  toggleTheme=()=>this.setState(s=>{const t=s.theme==="dark"?"light":"dark";this.applyTheme(t);return{theme:t};});
+
+  componentDidMount(){
+    try{const sv=localStorage.getItem("ed-lp-theme")||"light";this.setState({theme:sv});this.applyTheme(sv);}catch(e){this.applyTheme("light");}
+    this._tick=setInterval(()=>this.setState({now:Date.now()}),1000);
+  }
+  componentWillUnmount(){ clearInterval(this._tick); }
+
+  pad(n){ return String(n).padStart(2,"0"); }
+  HUES=["oklch(0.625 0.215 22)","oklch(0.720 0.180 48)","oklch(0.805 0.150 78)","oklch(0.740 0.165 150)","oklch(0.650 0.160 245)","oklch(0.585 0.218 295)","oklch(0.680 0.205 350)"];
+  hue(n){ return this.HUES[Math.floor(((n-1)%70)/10)]||this.HUES[0]; }
+  money(n){ try{ return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n); }catch(e){ return "$"+n.toLocaleString(); } }
+
+  ballStyle(n,opts={}){
+    const { size=44, selected=false, hollow=false, button=false } = opts;
+    const c=this.hue(n);
+    const base={ position:"relative",flex:"none",display:"inline-grid",placeItems:"center",width:size+"px",height:size+"px",borderRadius:"50%",border:"0",padding:0,fontFamily:"var(--font-display)",fontWeight:800,fontSize:(size*0.4)+"px",fontVariantNumeric:"tabular-nums",cursor:button?"pointer":"default" };
+    if(hollow) return { ...base, background:"var(--surface)", color:"var(--text-muted)", boxShadow:"inset 0 0 0 1.5px var(--border-strong)" };
+    const fill=`radial-gradient(circle at 35% 28%,color-mix(in oklab,${c} 72%,white),${c} 64%,color-mix(in oklab,${c},black 30%))`;
+    let boxShadow="var(--shadow-sm)";
+    if(selected) boxShadow=`0 0 0 3px var(--surface), 0 0 0 6px ${c}, var(--shadow-sm)`;
+    return { ...base, background:fill, color:"#fff", textShadow:"0 1px 2px rgba(0,0,0,.28)", boxShadow };
+  }
+
+  toggle=(n)=>this.setState(s=>{
+    if(s.selected.includes(n)) return { selected:s.selected.filter(x=>x!==n) };
+    if(s.selected.length>=this.GAME.pick) return null;
+    return { selected:[...s.selected,n].sort((a,b)=>a-b) };
+  });
+  quickPick=()=>{
+    const {rangeMin,rangeMax,pick}=this.GAME;
+    const pool=[]; for(let i=rangeMin;i<=rangeMax;i++) pool.push(i);
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+    this.setState({ selected:pool.slice(0,pick).sort((a,b)=>a-b) });
+  };
+  clearLine=()=>this.setState({selected:[]});
+
+  nextDraw(){
+    const g=this.GAME; const now=new Date(this.state.now);
+    const d=new Date(now);
+    d.setHours(g.drawHour,0,0,0);
+    let add=(g.drawWeekday - d.getDay() + 7) % 7;
+    if(add===0 && d.getTime()<=now.getTime()) add=7;
+    d.setDate(d.getDate()+add);
+    return d.getTime();
+  }
+
+  renderVals(){
+    const g=this.GAME, s=this.state;
+    const isDark=s.theme==="dark";
+    const themeIcon=isDark
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    // countdown
+    const ms=Math.max(0,this.nextDraw()-s.now); const ss=Math.floor(ms/1000);
+    const countdown=[
+      {label:"Days",value:this.pad(Math.floor(ss/86400))},
+      {label:"Hrs",value:this.pad(Math.floor((ss%86400)/3600))},
+      {label:"Min",value:this.pad(Math.floor((ss%3600)/60))},
+      {label:"Sec",value:this.pad(ss%60)},
+    ];
+
+    const lastNumbers=g.lastNumbers.map(n=>({ label:this.pad(n), style:this.ballStyle(n,{size:42}) }));
+
+    // spec strip
+    const specCell=(last)=>({ padding:"24px 20px", borderRight:last?"none":"1px solid var(--border)" });
+    const specs=[
+      {k:"Game play", v:g.gamePlay, style:specCell(false)},
+      {k:"Number range", v:g.rangeMin+"–"+g.rangeMax, style:specCell(false)},
+      {k:"Draw", v:g.drawLabel.replace("Draws ",""), style:specCell(false)},
+      {k:"Ticket price", v:this.money(g.price), style:specCell(false)},
+      {k:"Top prize", v:this.money(g.jackpotBase)+"+", style:specCell(true)},
+    ];
+
+    // how-to steps (generic, parameterised by game)
+    const steps=[
+      {num:"1",title:"Pick "+g.pick+" numbers",body:"Choose "+g.pick+" numbers from "+g.rangeMin+" to "+g.rangeMax+", or tap Quick Pick for a random line.",tint:"var(--violet-500)"},
+      {num:"2",title:"Buy your ticket",body:"Each line costs "+this.money(g.price)+". Buy as many lines as you like and check out securely.",tint:"var(--blue-500)"},
+      {num:"3",title:"Watch the draw",body:g.drawLabel+". We check your numbers and pay any winnings straight to your wallet.",tint:"var(--green-500)"},
+    ];
+
+    // picker
+    const nums=[]; for(let i=g.rangeMin;i<=g.rangeMax;i++) nums.push(i);
+    const balls=nums.map(n=>{ const on=s.selected.includes(n); return { label:this.pad(n), onClick:()=>this.toggle(n), style:this.ballStyle(n,{size:44,button:true,selected:on,hollow:!on}) }; });
+
+    // prize tiers
+    const typeChip=(type)=>({ display:"inline-block", fontWeight:700, fontSize:"12px", padding:"3px 9px", borderRadius:"99px",
+      background: type==="Shared"?"var(--info-subtle)":"var(--bg-subtle)", color: type==="Shared"?"var(--info)":"var(--text-muted)" });
+    const tiers=g.tiers.map(t=>{
+      const isText=typeof t.prize==="string";
+      return {
+        match:t.match, type:t.type, typeStyle:typeChip(t.type),
+        prize: isText? t.prize : this.money(t.prize),
+        prizeColor: t.top? "var(--jackpot-text)" : (isText? "var(--win-text)" : "var(--text-strong)"),
+        odds: "1 : "+t.combos.toLocaleString(),
+        dotStyle:{ width:"10px",height:"10px",borderRadius:"50%",flex:"none",background: t.top?"var(--grad-gold)":this.hue(t.combos%36+1) },
+      };
+    });
+
+    // progressive jackpot journey (illustrative, from sheet model)
+    const base=g.jackpotBase;
+    const jackpotJourney=[
+      {week:"W1", amount:this.money(base), note:"Starting jackpot — no winner", tint:"var(--violet-500)"},
+      {week:"W2", amount:this.money(base+150000), note:"Rolled over · +"+this.money(150000), tint:"var(--blue-500)"},
+      {week:"W3", amount:this.money(g.jackpot), note:"Rolled over again · no winner", tint:"var(--pink-500)"},
+      {week:"W4", amount:this.money(g.jackpot), note:"Winner takes it all → resets", tint:"var(--green-500)"},
+    ];
+
+    return {
+      toggleTheme:this.toggleTheme, themeIcon,
+      game:{
+        name:g.name, tagline:g.tagline, feature:g.feature, drawLabel:g.drawLabel, lastDrawLabel:g.lastDrawLabel,
+        pick:g.pick, rangeLabel:g.rangeMin+"–"+g.rangeMax, priceLabel:this.money(g.price),
+        jackpotDisplay:this.money(g.jackpot), jackpotSub:"Rolled over · resets to "+this.money(g.jackpotBase)+" when won",
+        jackpotBaseLabel:this.money(g.jackpotBase),
+        howTitle:"Play "+g.name+" in three steps",
+        prizeNote: g.tiers.some(t=>t.type==="Shared") ? "Shared tiers split the pool between all winners; fixed tiers pay a set amount." : "",
+      },
+      countdown, lastNumbers, specs, steps, balls,
+      selectedCount:s.selected.length,
+      quickPick:this.quickPick, clearLine:this.clearLine,
+      tiers,
+      hasProgressive: g.progressive || undefined,
+      jackpotJourney,
+    };
+  }
+}
+</script>
+</body>
+</html>

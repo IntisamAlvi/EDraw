@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html{ scroll-behavior:smooth; }
+    body{ margin:0; overflow-x:hidden; }
+    @keyframes p-pop { 0%{transform:scale(.6);opacity:0} 55%{transform:scale(1.08)} 100%{transform:scale(1);opacity:1} }
+    @keyframes p-in  { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+    .pick-ball{ transition:transform .12s cubic-bezier(0.34,1.56,0.64,1), box-shadow .2s, background .15s, color .15s; }
+    .pick-ball:hover{ transform:translateY(-2px); }
+    .pick-ball:active{ transform:scale(.92); }
+    .tk-card{ animation:p-in .3s cubic-bezier(0.22,1,0.36,1) both; transition:box-shadow .2s, transform .2s; }
+    .pay-input{height:46px;padding:0 14px;width:100%;border:1.5px solid var(--border-strong);border-radius:var(--radius-md);font-family:var(--font-sans);font-size:15px;color:var(--text-strong);background:var(--surface);outline:none;box-sizing:border-box;transition:border-color .2s,box-shadow .2s;}
+    .pay-input:focus{border-color:var(--border-brand);box-shadow:var(--focus-ring);}
+    .pay-input::placeholder{color:var(--text-faint);}
+    *::-webkit-scrollbar{width:8px} *::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+  </style>
+</helmet>
+
+<div style="font-family:var(--font-sans);background:var(--bg-base);color:var(--text);min-height:100vh;">
+
+  <dc-import name="E-Draw Nav" mode="landing" base-path="E-Draw Landing.dc.html" toggle-theme="{{ toggleTheme }}" theme-icon="{{ themeIcon }}" hint-size="100%,64px"></dc-import>
+
+  <div style="max-width:1180px;margin:0 auto;padding:104px 40px 80px;">
+
+    <!-- Stepper -->
+    <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:40px;">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="{{ st.dotStyle }}">{{ st.n }}</div>
+          <span style="{{ st.labelStyle }}">{{ st.label }}</span>
+          <span style="{{ st.barStyle }}"></span>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- ════════════ BUILD ════════════ -->
+    <sc-if value="{{ isBuild }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:start;">
+
+        <!-- Picker -->
+        <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:28px;">
+          <h1 style="font-family:var(--font-display);font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--text-strong);margin:0 0 4px;">Build your Treasury Millions ticket</h1>
+          <p style="font-size:14px;color:var(--text-muted);margin:0 0 22px;">Pick 6 numbers from 1–36, or let us pick for you. Add as many lines as you like.</p>
+
+          <!-- Game banner -->
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--bg-subtle);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 18px;margin-bottom:24px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="width:10px;height:10px;border-radius:50%;background:oklch(0.760 0.150 85);flex:none;"></span>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:16px;color:var(--text-strong);">Treasury Millions</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:18px;font-size:13px;color:var(--text-muted);flex-wrap:wrap;">
+              <span>Jackpot <b style="color:var(--jackpot-text);font-family:var(--font-mono);">$4.85M</b></span>
+              <span>Draws Sun 9:00 PM</span>
+              <span><b style="color:var(--text-strong);">$5</b>/line</span>
+            </div>
+          </div>
+
+          <!-- Pick header -->
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+            <div style="font-size:14px;color:var(--text-muted);">Pick <b style="color:var(--text-strong);">{{ game.pick }}</b> from {{ game.rangeLabel }} · <b style="color:var(--brand);">{{ selectedCount }}/{{ game.pick }}</b> selected</div>
+            <div style="display:flex;gap:8px;">
+              <button class="jp-btn jp-btn--secondary jp-btn--sm" onClick="{{ quickPick }}">Quick Pick</button>
+              <button class="jp-btn jp-btn--ghost jp-btn--sm" onClick="{{ clearLine }}">Clear</button>
+            </div>
+          </div>
+
+          <!-- Selected slots -->
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:24px;">
+            <sc-for list="{{ pickSlots }}" as="p" hint-placeholder-count="6">
+              <span style="{{ p.style }}">{{ p.label }}</span>
+            </sc-for>
+          </div>
+
+          <!-- Number grid -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:9px;">
+            <sc-for list="{{ balls }}" as="b" hint-placeholder-count="36">
+              <button class="pick-ball" onClick="{{ b.onClick }}" style="{{ b.style }}">{{ b.label }}</button>
+            </sc-for>
+          </div>
+
+          <!-- Bonus ball -->
+          <sc-if value="{{ hasBonus }}" hint-placeholder-val="">
+            <div style="margin-top:24px;border-top:1px dashed var(--border-strong);padding-top:20px;">
+              <div style="font-size:14px;color:var(--text-muted);margin-bottom:12px;">{{ game.bonusLabel }} · pick 1 from {{ game.bonusRangeLabel }}</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:9px;">
+                <sc-for list="{{ bonusBalls }}" as="b" hint-placeholder-count="20">
+                  <button class="pick-ball" onClick="{{ b.onClick }}" style="{{ b.style }}">{{ b.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <button class="jp-btn jp-btn--primary jp-btn--block" style="{{ addBtnStyle }}" onClick="{{ addTicket }}">{{ addBtnLabel }}</button>
+        </div>
+
+        <!-- Cart -->
+        <div style="position:sticky;top:88px;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:24px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <h2 style="font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--text-strong);margin:0;">Your tickets</h2>
+            <span style="font-size:12px;font-weight:800;background:var(--brand-subtle);color:var(--brand-subtle-text);padding:4px 10px;border-radius:var(--radius-pill);">{{ ticketCount }}</span>
+          </div>
+
+          <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ true }}">
+            <div style="text-align:center;padding:32px 12px;color:var(--text-faint);">
+              <div style="width:48px;height:48px;border-radius:50%;background:var(--bg-subtle);display:grid;place-items:center;margin:0 auto 14px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
+              </div>
+              <p style="font-size:14px;margin:0;line-height:1.6;">No tickets yet.<br>Pick your numbers and add a ticket.</p>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ cartHasItems }}" hint-placeholder-val="">
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;max-height:380px;overflow:auto;">
+              <sc-for list="{{ cart }}" as="t" hint-placeholder-count="2">
+                <div class="tk-card" style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;background:var(--surface);">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                    <span style="font-size:12px;font-weight:800;color:{{ t.color }};">{{ t.gameName }}</span>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span style="font-family:var(--font-mono);font-weight:700;font-size:13px;color:var(--text-strong);">{{ t.priceLabel }}</span>
+                      <button onClick="{{ t.onRemove }}" aria-label="Remove ticket" style="background:none;border:0;color:var(--text-faint);cursor:pointer;display:grid;place-items:center;padding:2px;" style-hover="color:var(--danger-text)">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                    <sc-for list="{{ t.balls }}" as="b" hint-placeholder-count="6">
+                      <span style="{{ b.style }}">{{ b.label }}</span>
+                    </sc-for>
+                    <sc-if value="{{ t.hasBonus }}" hint-placeholder-val="">
+                      <span style="font-size:11px;color:var(--text-faint);margin:0 2px;">+</span>
+                      <span style="{{ t.bonusStyle }}">{{ t.bonusLabel }}</span>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px dashed var(--border-strong);padding-top:14px;margin-bottom:16px;">
+              <span style="font-size:14px;color:var(--text-muted);">Subtotal</span>
+              <span style="font-family:var(--font-mono);font-weight:700;font-size:18px;color:var(--text-strong);">{{ subtotalLabel }}</span>
+            </div>
+            <button class="jp-btn jp-btn--jackpot jp-btn--md jp-btn--block" onClick="{{ goCheckout }}">Checkout · {{ subtotalLabel }}</button>
+          </sc-if>
+        </div>
+      </div>
+
+      <!-- ─── PRIZES ─── -->
+      <section id="prizes" style="margin-top:64px;">
+        <div style="text-align:center;margin-bottom:32px;">
+          <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:10px;">Prizes &amp; odds</span>
+          <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 8px;">Prize tiers</h2>
+          <p style="font-size:15px;color:var(--text-muted);max-width:520px;margin:0 auto;">Match more numbers to win bigger. Match all six for the full progressive jackpot.</p>
+        </div>
+        <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);overflow:hidden;">
+          <div style="display:grid;grid-template-columns:1.2fr 1fr 1.3fr 1.2fr;padding:16px 24px;background:var(--surface-sunken);border-bottom:1px solid var(--border);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);">
+            <span>Match</span><span>Type</span><span style="text-align:right;">Prize</span><span style="text-align:right;">Odds</span>
+          </div>
+          <sc-for list="{{ prizeTiers }}" as="t" hint-placeholder-count="4">
+            <div style="display:grid;grid-template-columns:1.2fr 1fr 1.3fr 1.2fr;padding:18px 24px;border-bottom:1px solid var(--border);align-items:center;">
+              <span style="display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text-strong);font-size:15px;"><span style="{{ t.dotStyle }}"></span>{{ t.match }}</span>
+              <span style="font-size:13px;"><span style="{{ t.typeStyle }}">{{ t.type }}</span></span>
+              <span style="text-align:right;font-family:var(--font-mono);font-weight:700;font-size:17px;color:{{ t.prizeColor }};font-variant-numeric:tabular-nums;">{{ t.prize }}</span>
+              <span style="text-align:right;font-size:13px;color:var(--text-muted);font-family:var(--font-mono);font-variant-numeric:tabular-nums;">{{ t.odds }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- ─── HOW TO PLAY ─── -->
+      <section id="how" style="margin-top:64px;">
+        <div style="text-align:center;margin-bottom:32px;">
+          <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:10px;">How to play</span>
+          <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;color:var(--text-strong);margin:0;">Three steps to your ticket</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+          <sc-for list="{{ howSteps }}" as="st" hint-placeholder-count="3">
+            <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:26px;">
+              <div style="width:44px;height:44px;border-radius:var(--radius-md);background:{{ st.tint }};color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:20px;margin-bottom:16px;">{{ st.num }}</div>
+              <h3 style="font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--text-strong);margin:0 0 6px;">{{ st.title }}</h3>
+              <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0;">{{ st.body }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- ─── GAME RULES ─── -->
+      <section id="rules" style="margin-top:64px;">
+        <div style="text-align:center;margin-bottom:32px;">
+          <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:10px;">The fine print</span>
+          <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;color:var(--text-strong);margin:0;">Game rules</h2>
+        </div>
+        <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:12px 28px;max-width:760px;margin:0 auto;">
+          <sc-for list="{{ rules }}" as="r" hint-placeholder-count="6">
+            <div style="display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--border);">
+              <span style="width:22px;height:22px;border-radius:50%;background:var(--win-subtle);color:var(--win);display:grid;place-items:center;flex:none;margin-top:1px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span style="font-size:14.5px;color:var(--text);line-height:1.6;">{{ r }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- ════════════ CHECKOUT ════════════ -->
+    <sc-if value="{{ isCheckout }}" hint-placeholder-val="">
+      <button onClick="{{ backToBuild }}" style="display:inline-flex;align-items:center;gap:6px;background:none;border:0;font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;margin-bottom:20px;" style-hover="color:var(--brand)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to ticket builder
+      </button>
+
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start;">
+        <!-- Tickets list -->
+        <div>
+          <h1 style="font-family:var(--font-display);font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--text-strong);margin:0 0 18px;">Review your {{ ticketCount }} tickets</h1>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <sc-for list="{{ cart }}" as="t" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-xs);padding:18px 20px;">
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                    <span style="{{ t.tagStyle }}">{{ t.gameName }}</span>
+                    <span style="font-size:12px;color:var(--text-faint);">{{ t.drawLabel }}</span>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
+                    <sc-for list="{{ t.balls }}" as="b" hint-placeholder-count="6">
+                      <span style="{{ b.style }}">{{ b.label }}</span>
+                    </sc-for>
+                    <sc-if value="{{ t.hasBonus }}" hint-placeholder-val="">
+                      <span style="font-size:12px;color:var(--text-faint);margin:0 2px;">+</span>
+                      <span style="{{ t.bonusStyle }}">{{ t.bonusLabel }}</span>
+                    </sc-if>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;flex:none;">
+                  <span style="font-family:var(--font-mono);font-weight:700;font-size:16px;color:var(--text-strong);">{{ t.priceLabel }}</span>
+                  <button onClick="{{ t.onRemove }}" aria-label="Remove" style="background:none;border:0;color:var(--text-faint);cursor:pointer;display:grid;place-items:center;padding:2px;" style-hover="color:var(--danger-text)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <button onClick="{{ backToBuild }}" class="jp-btn jp-btn--ghost jp-btn--sm" style="margin-top:16px;">+ Add another ticket</button>
+        </div>
+
+        <!-- Billing + payment -->
+        <div style="position:sticky;top:88px;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:26px;">
+          <h2 style="font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--text-strong);margin:0 0 18px;">Order summary</h2>
+          <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--text-muted);"><span>{{ ticketCount }} tickets ({{ lineCount }} lines)</span><span style="font-family:var(--font-mono);color:var(--text-strong);">{{ subtotalLabel }}</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--text-muted);"><span>Service fee</span><span style="font-family:var(--font-mono);color:var(--win-text);">Free</span></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:14px;margin-bottom:22px;">
+            <span style="font-weight:700;font-size:15px;color:var(--text-strong);">Total</span>
+            <span style="font-family:var(--font-mono);font-weight:800;font-size:24px;color:var(--text-strong);">{{ totalLabel }}</span>
+          </div>
+
+          <!-- Payment method tabs -->
+          <div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);margin-bottom:10px;">Payment method</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;">
+            <button onClick="{{ useWallet }}" style="{{ walletTabStyle }}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><path d="M18 12a1 1 0 0 0 0 2h3v-2Z"/></svg>
+              Wallet
+            </button>
+            <button onClick="{{ useCard }}" style="{{ cardTabStyle }}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              Card
+            </button>
+          </div>
+
+          <!-- Wallet panel -->
+          <sc-if value="{{ payWallet }}" hint-placeholder-val="{{ true }}">
+            <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;background:var(--bg-subtle);margin-bottom:18px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:13px;color:var(--text-muted);">E-Draw wallet balance</span>
+                <span style="font-family:var(--font-mono);font-weight:700;font-size:18px;color:var(--text-strong);">{{ walletLabel }}</span>
+              </div>
+              <sc-if value="{{ walletShort }}" hint-placeholder-val="">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border-strong);">
+                  <span style="font-size:13px;color:var(--danger-text);">Balance too low — top up or use a card.</span>
+                </div>
+              </sc-if>
+              <sc-if value="{{ walletOk }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border-strong);">
+                  <span style="font-size:13px;color:var(--text-muted);">After purchase</span>
+                  <span style="font-family:var(--font-mono);font-weight:700;font-size:14px;color:var(--win-text);">{{ walletAfterLabel }}</span>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <!-- Card panel -->
+          <sc-if value="{{ payCard }}" hint-placeholder-val="">
+            <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px;">
+              <div>
+                <label style="display:block;font-size:12.5px;font-weight:600;color:var(--text-strong);margin-bottom:6px;">Card number</label>
+                <input class="pay-input" inputMode="numeric" value="{{ cardNumber }}" onChange="{{ onCardNumber }}" placeholder="1234 5678 9012 3456" />
+              </div>
+              <div>
+                <label style="display:block;font-size:12.5px;font-weight:600;color:var(--text-strong);margin-bottom:6px;">Name on card</label>
+                <input class="pay-input" value="{{ cardName }}" onChange="{{ onCardName }}" placeholder="Jamie Diaz" />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div>
+                  <label style="display:block;font-size:12.5px;font-weight:600;color:var(--text-strong);margin-bottom:6px;">Expiry</label>
+                  <input class="pay-input" value="{{ cardExp }}" onChange="{{ onCardExp }}" placeholder="MM / YY" />
+                </div>
+                <div>
+                  <label style="display:block;font-size:12.5px;font-weight:600;color:var(--text-strong);margin-bottom:6px;">CVC</label>
+                  <input class="pay-input" inputMode="numeric" value="{{ cardCvc }}" onChange="{{ onCardCvc }}" placeholder="123" />
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ payError }}" hint-placeholder-val="">
+            <p style="font-size:13px;color:var(--danger-text);background:var(--danger-subtle);border-radius:var(--radius-sm);padding:10px 14px;margin:0 0 14px;">{{ payError }}</p>
+          </sc-if>
+
+          <button class="jp-btn jp-btn--jackpot jp-btn--block" style="height:50px;" onClick="{{ placeOrder }}">{{ payBtnLabel }}</button>
+          <p style="font-size:11.5px;color:var(--text-faint);text-align:center;margin:14px 0 0;line-height:1.5;">Secure checkout · 18+ only · Play responsibly. By paying you agree to the Game Rules.</p>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ════════════ DONE ════════════ -->
+    <sc-if value="{{ isDone }}" hint-placeholder-val="">
+      <div style="max-width:560px;margin:0 auto;">
+        <div style="text-align:center;margin-bottom:28px;">
+          <div style="width:68px;height:68px;border-radius:50%;background:var(--win-subtle);display:grid;place-items:center;margin:0 auto 20px;animation:p-pop .5s cubic-bezier(0.34,1.56,0.64,1) both;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--win)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h1 style="font-family:var(--font-display);font-weight:800;font-size:30px;letter-spacing:-.02em;color:var(--text-strong);margin:0 0 8px;">You're in the draw!</h1>
+          <p style="font-size:15px;color:var(--text-muted);line-height:1.6;margin:0;">{{ doneSummary }} Confirmation sent to your email. Good luck!</p>
+        </div>
+        <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);overflow:hidden;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:var(--surface-sunken);border-bottom:1px solid var(--border);">
+            <span style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);">Order</span>
+            <span style="font-family:var(--font-mono);font-weight:700;font-size:14px;color:var(--text-strong);">{{ orderRef }}</span>
+          </div>
+          <sc-for list="{{ confirmed }}" as="t" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px;border-bottom:1px solid var(--border);">
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:12px;font-weight:800;color:{{ t.color }};margin-bottom:8px;">{{ t.gameName }}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                  <sc-for list="{{ t.balls }}" as="b" hint-placeholder-count="6">
+                    <span style="{{ b.style }}">{{ b.label }}</span>
+                  </sc-for>
+                  <sc-if value="{{ t.hasBonus }}" hint-placeholder-val="">
+                    <span style="font-size:11px;color:var(--text-faint);">+</span>
+                    <span style="{{ t.bonusStyle }}">{{ t.bonusLabel }}</span>
+                  </sc-if>
+                </div>
+              </div>
+              <span style="font-family:var(--font-mono);font-weight:700;font-size:14px;color:var(--text-muted);flex:none;">{{ t.priceLabel }}</span>
+            </div>
+          </sc-for>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;">
+            <span style="font-size:13px;color:var(--text-muted);">Paid via {{ paidVia }}</span>
+            <span style="font-family:var(--font-mono);font-weight:800;font-size:20px;color:var(--text-strong);">{{ totalLabel }}</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap;">
+          <button class="jp-btn jp-btn--primary jp-btn--lg" onClick="{{ playAgain }}">Buy more tickets</button>
+          <a class="jp-btn jp-btn--secondary jp-btn--lg" href="E-Draw Landing.dc.html">Back to home</a>
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+
+  <dc-import name="E-Draw Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:1000}}">
+class Component extends DCLogic {
+  state = {
+    theme: "light", step: "build",
+    gameId: "treasury", selected: [], bonus: null,
+    cart: [],
+    payment: "wallet", walletBalance: 42.50,
+    cardNumber: "", cardName: "", cardExp: "", cardCvc: "",
+    payError: null, orderRef: "", confirmed: [], paidVia: "",
+  };
+
+  applyTheme(t){ document.documentElement.dataset.theme=t; try{localStorage.setItem("ed-lp-theme",t);}catch(e){} }
+  toggleTheme=()=>this.setState(s=>{const t=s.theme==="dark"?"light":"dark";this.applyTheme(t);return{theme:t};});
+  componentDidMount(){ try{const sv=localStorage.getItem("ed-lp-theme")||"light";this.setState({theme:sv});this.applyTheme(sv);}catch(e){this.applyTheme("light");} }
+
+  GAMES = {
+    treasury: { id:"treasury", name:"Treasury Millions", pick:6, min:1, max:36, price:5, color:"oklch(0.760 0.150 85)", draw:"Sun 9:00 PM" },
+    mega:     { id:"mega", name:"Mega 6/49", pick:6, min:1, max:49, price:4, color:"oklch(0.585 0.218 295)", draw:"Fri & Sat" },
+    power:    { id:"power", name:"Power Play", pick:6, min:1, max:49, price:5, color:"oklch(0.680 0.205 350)", draw:"Tue & Fri", bonus:{ label:"Power ball", min:1, max:20 } },
+    lucky:    { id:"lucky", name:"Lucky 5", pick:5, min:1, max:42, price:2, color:"oklch(0.650 0.160 245)", draw:"Daily" },
+    daily:    { id:"daily", name:"Daily 3", pick:3, min:0, max:9, price:1, color:"oklch(0.740 0.165 150)", draw:"Daily" },
+  };
+  GAME_ORDER = ["treasury","mega","power","lucky","daily"];
+
+  pad(n){ return String(n).padStart(2,"0"); }
+  money(n){ return "$" + n.toFixed(2); }
+  HUES=["oklch(0.625 0.215 22)","oklch(0.720 0.180 48)","oklch(0.805 0.150 78)","oklch(0.740 0.165 150)","oklch(0.650 0.160 245)","oklch(0.585 0.218 295)","oklch(0.680 0.205 350)"];
+  hue(n){ return this.HUES[Math.floor(((n-1+10)%70)/10)]||this.HUES[0]; }
+  ballBg(n){ const c=this.hue(n); return `radial-gradient(circle at 35% 28%,color-mix(in oklab,${c} 72%,white),${c} 64%,color-mix(in oklab,${c},black 30%))`; }
+  goldBg(){ const c="oklch(0.760 0.150 85)"; return `radial-gradient(circle at 35% 28%,color-mix(in oklab,${c} 74%,white),${c} 60%,color-mix(in oklab,${c},black 24%))`; }
+
+  // Game-accent ball: color encodes selection state, not the number's value.
+  parseL(c){ const m=/oklch\(\s*([0-9.]+)/.exec(c||""); return m?parseFloat(m[1]):0.6; }
+  accentBg(c){ return `radial-gradient(circle at 35% 28%,color-mix(in oklab,${c} 74%,white),${c} 60%,color-mix(in oklab,${c},black 26%))`; }
+  accentFg(c){ return this.parseL(c)>=0.7 ? "#4a3300" : "#fff"; }
+  displayBall(n,size=30,color="oklch(0.760 0.150 85)"){
+    const dark = this.parseL(color)>=0.7;
+    return { label:this.pad(n), style:{ width:size+"px",height:size+"px",borderRadius:"50%",display:"inline-grid",placeItems:"center",flex:"none",fontFamily:"var(--font-display)",fontWeight:800,fontSize:(size*0.4)+"px",color:this.accentFg(color),textShadow:dark?"none":"0 1px 2px rgba(0,0,0,.28)",background:this.accentBg(color),boxShadow:"var(--shadow-xs)" } };
+  }
+  bonusDisplay(n,size=30){
+    return { label:this.pad(n), style:{ width:size+"px",height:size+"px",borderRadius:"50%",display:"inline-grid",placeItems:"center",flex:"none",fontFamily:"var(--font-display)",fontWeight:800,fontSize:(size*0.4)+"px",color:"#5a3d00",background:this.goldBg(),boxShadow:"0 0 0 2px color-mix(in oklab,oklch(0.760 0.150 85) 40%,transparent)" } };
+  }
+
+  // ── selection ──
+  curGame(){ return this.GAMES[this.state.gameId]; }
+  selectGame=(id)=>this.setState({ gameId:id, selected:[], bonus:null, payError:null });
+  toggleNumber=(n)=>this.setState(s=>{
+    const g=this.GAMES[s.gameId];
+    if(s.selected.includes(n)) return { selected:s.selected.filter(x=>x!==n) };
+    if(s.selected.length>=g.pick) return null;
+    return { selected:[...s.selected,n].sort((a,b)=>a-b) };
+  });
+  toggleBonus=(n)=>this.setState(s=>({ bonus: s.bonus===n ? null : n }));
+  quickPick=()=>this.setState(s=>{
+    const g=this.GAMES[s.gameId]; const pool=[];
+    for(let i=g.min;i<=g.max;i++) pool.push(i);
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+    const sel=pool.slice(0,g.pick).sort((a,b)=>a-b);
+    let bonus=null;
+    if(g.bonus){ bonus=g.bonus.min+Math.floor(Math.random()*(g.bonus.max-g.bonus.min+1)); }
+    return { selected:sel, bonus };
+  });
+  clearLine=()=>this.setState({ selected:[], bonus:null });
+
+  lineComplete(){ const s=this.state,g=this.GAMES[s.gameId]; return s.selected.length===g.pick && (!g.bonus || s.bonus!=null); }
+
+  addTicket=()=>{
+    if(!this.lineComplete()) return;
+    const s=this.state, g=this.GAMES[s.gameId];
+    const ticket={ id:Date.now()+"-"+Math.random().toString(36).slice(2,6), gameId:g.id, gameName:g.name, color:g.color, draw:g.draw, numbers:[...s.selected], bonus:g.bonus?s.bonus:null, price:g.price };
+    this.setState({ cart:[...s.cart, ticket], selected:[], bonus:null });
+  };
+  removeTicket=(id)=>this.setState(s=>({ cart:s.cart.filter(t=>t.id!==id) }));
+
+  goCheckout=()=>{ if(this.state.cart.length) this.setState({ step:"checkout", payError:null }); };
+  backToBuild=()=>this.setState({ step:"build" });
+  useWallet=()=>this.setState({ payment:"wallet", payError:null });
+  useCard=()=>this.setState({ payment:"card", payError:null });
+
+  onCardNumber=e=>this.setState({ cardNumber:e.target.value });
+  onCardName=e=>this.setState({ cardName:e.target.value });
+  onCardExp=e=>this.setState({ cardExp:e.target.value });
+  onCardCvc=e=>this.setState({ cardCvc:e.target.value });
+
+  cartTotal(){ return this.state.cart.reduce((a,t)=>a+t.price,0); }
+
+  placeOrder=()=>{
+    const s=this.state; const total=this.cartTotal();
+    if(!s.cart.length){ this.setState({ payError:"Your cart is empty." }); return; }
+    if(s.payment==="wallet"){
+      if(s.walletBalance < total){ this.setState({ payError:"Wallet balance is too low for this order." }); return; }
+    } else {
+      const digits=s.cardNumber.replace(/\s/g,"");
+      if(digits.length<15 || !s.cardName.trim() || s.cardExp.trim().length<4 || s.cardCvc.trim().length<3){
+        this.setState({ payError:"Please enter complete card details." }); return;
+      }
+    }
+    const ref="ED-"+Math.random().toString(36).slice(2,8).toUpperCase();
+    const paidVia = s.payment==="wallet" ? "E-Draw wallet" : "card ending "+s.cardNumber.replace(/\s/g,"").slice(-4);
+    const newBalance = s.payment==="wallet" ? s.walletBalance-total : s.walletBalance;
+    this.setState({ step:"done", orderRef:ref, confirmed:[...s.cart], paidVia, walletBalance:newBalance, cart:[], payError:null, cardNumber:"", cardName:"", cardExp:"", cardCvc:"" });
+  };
+  playAgain=()=>this.setState({ step:"build", selected:[], bonus:null });
+
+  ticketView(t,size=30){
+    const g=this.GAMES[t.gameId]||{};
+    return {
+      gameName:t.gameName, color:t.color, drawLabel:"Draws "+(t.draw||g.draw||""),
+      priceLabel:this.money(t.price),
+      balls:t.numbers.map(n=>this.displayBall(n,size,t.color)),
+      hasBonus: t.bonus!=null || undefined,
+      bonusLabel: t.bonus!=null ? this.pad(t.bonus) : "",
+      bonusStyle: t.bonus!=null ? this.bonusDisplay(t.bonus,size).style : {},
+      tagStyle:{ fontSize:"11px",fontWeight:800,letterSpacing:".03em",textTransform:"uppercase",padding:"4px 9px",borderRadius:"var(--radius-pill)",background:`color-mix(in oklab, ${t.color} 16%, transparent)`,color:t.color },
+      onRemove:()=>this.removeTicket(t.id),
+    };
+  }
+
+  PRIZE_TIERS=[
+    { match:"Match 6 of 6", type:"Shared", prize:"$4,850,000", odds:"1 in 1,947,792", dot:"oklch(0.760 0.150 85)", top:true },
+    { match:"Match 5 of 6", type:"Shared", prize:"$200,000",   odds:"1 in 376,992",   dot:"oklch(0.585 0.218 295)" },
+    { match:"Match 4 of 6", type:"Shared", prize:"$8,000",     odds:"1 in 58,905",    dot:"oklch(0.650 0.160 245)" },
+    { match:"Match 3 of 6", type:"Fixed",  prize:"Free Ticket",odds:"1 in 7,140",     dot:"oklch(0.740 0.165 150)" },
+  ];
+  HOW_STEPS=[
+    { num:"1", title:"Pick 6 numbers", body:"Choose 6 numbers from 1 to 36, or tap Quick Pick for a random line.", tint:"oklch(0.585 0.218 295)" },
+    { num:"2", title:"Add your tickets", body:"Each line costs $5. Build as many tickets as you like and check them out together.", tint:"oklch(0.650 0.160 245)" },
+    { num:"3", title:"Watch the draw", body:"Draws are every Sunday at 9:00 PM. We check your numbers and pay any winnings to your wallet.", tint:"oklch(0.740 0.165 150)" },
+  ];
+  RULES=[
+    "Choose 6 numbers from 1 to 36 for each line you play.",
+    "Each line costs $5 — there's no limit on how many lines you can buy.",
+    "Draws take place every Sunday at 9:00 PM.",
+    "Match 3, 4, 5 or all 6 numbers to win across four prize tiers.",
+    "The jackpot is progressive: it rolls over until won, starting from $4,500,000.",
+    "Shared-tier prizes are split equally among all winners in that tier.",
+    "Winnings are credited to your E-Draw wallet; jackpots are paid as a lump sum.",
+    "Tickets must be purchased before the draw closes. You must be 18 or older to play.",
+  ];
+
+  renderVals(){
+    const s=this.state, g=this.curGame(), step=s.step;
+    const isDark=s.theme==="dark";
+    const themeIcon=isDark
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    // Stepper
+    const stepIndex = step==="build"?0:step==="checkout"?1:2;
+    const stepDefs=[{n:"1",label:"Build"},{n:"2",label:"Checkout"},{n:"3",label:"Done"}];
+    const steps=stepDefs.map((d,i)=>{
+      const active=i===stepIndex, done=i<stepIndex;
+      return {
+        n: done? "✓" : d.n, label:d.label,
+        dotStyle:{ width:"30px",height:"30px",borderRadius:"50%",display:"grid",placeItems:"center",fontFamily:"var(--font-display)",fontWeight:800,fontSize:"14px",flex:"none",
+          background: active||done ? "var(--brand)" : "var(--bg-subtle)", color: active||done ? "#fff" : "var(--text-faint)" },
+        labelStyle:{ fontSize:"13.5px",fontWeight:700, color: active? "var(--text-strong)" : "var(--text-faint)" },
+        barStyle:{ display: i<2 ? "block":"none", width:"40px",height:"2px",borderRadius:"99px",background: i<stepIndex ? "var(--brand)" : "var(--border-strong)" },
+      };
+    });
+
+    // Game chips
+    const gameChips=this.GAME_ORDER.map(id=>{
+      const gg=this.GAMES[id], on=s.gameId===id;
+      return { name:gg.name, onClick:()=>this.selectGame(id),
+        style:{ display:"inline-flex",alignItems:"center",gap:"8px",cursor:"pointer",border:on?"1.5px solid transparent":"1.5px solid var(--border-strong)",borderRadius:"var(--radius-pill)",padding:"8px 14px",fontFamily:"var(--font-sans)",fontWeight:700,fontSize:"13px",
+          background:on?gg.color:"transparent", color:on?"#fff":"var(--text-muted)", transition:"all .16s" },
+        dotStyle:{ width:"8px",height:"8px",borderRadius:"50%",background:on?"rgba(255,255,255,.9)":gg.color,flex:"none" } };
+    });
+
+    // Accent for selected balls = game color (Treasury gold), state-driven not value-driven
+    const accColor=g.color, accFg=this.accentFg(accColor), accBg=this.accentBg(accColor), accDark=this.parseL(accColor)>=0.7;
+
+    // Number grid
+    const balls=[];
+    for(let n=g.min;n<=g.max;n++){
+      const sel=s.selected.includes(n);
+      const style = sel
+        ? { height:"46px",borderRadius:"50%",border:"0",cursor:"pointer",fontFamily:"var(--font-display)",fontWeight:800,fontSize:"16px",fontVariantNumeric:"tabular-nums",display:"grid",placeItems:"center",color:accFg,textShadow:accDark?"none":"0 1px 2px rgba(0,0,0,.28)",background:accBg,boxShadow:"var(--shadow-sm)" }
+        : { height:"46px",borderRadius:"50%",border:"1.5px solid var(--border-strong)",cursor:"pointer",fontFamily:"var(--font-display)",fontWeight:800,fontSize:"16px",fontVariantNumeric:"tabular-nums",display:"grid",placeItems:"center",color:"var(--text-muted)",background:"var(--surface)" };
+      balls.push({ label:this.pad(n), onClick:()=>this.toggleNumber(n), style });
+    }
+
+    // Bonus grid
+    let bonusBalls=[];
+    const hasBonus = g.bonus ? true : undefined;
+    if(g.bonus){
+      for(let n=g.bonus.min;n<=g.bonus.max;n++){
+        const sel=s.bonus===n;
+        const style = sel
+          ? { height:"46px",borderRadius:"50%",border:"0",cursor:"pointer",fontFamily:"var(--font-display)",fontWeight:800,fontSize:"16px",display:"grid",placeItems:"center",color:"#5a3d00",background:this.goldBg(),boxShadow:"var(--shadow-sm)" }
+          : { height:"46px",borderRadius:"50%",border:"1.5px solid var(--border-strong)",cursor:"pointer",fontFamily:"var(--font-display)",fontWeight:800,fontSize:"16px",display:"grid",placeItems:"center",color:"var(--text-muted)",background:"var(--surface)" };
+        bonusBalls.push({ label:this.pad(n), onClick:()=>this.toggleBonus(n), style });
+      }
+    }
+
+    // Selected slots row (one per required pick)
+    const slotBase={ width:"48px",height:"48px",borderRadius:"50%",display:"inline-grid",placeItems:"center",flex:"none",fontFamily:"var(--font-display)",fontWeight:800,fontSize:"19px",fontVariantNumeric:"tabular-nums" };
+    const pickSlots=[];
+    for(let i=0;i<g.pick;i++){
+      const n=s.selected[i];
+      if(n!=null){
+        pickSlots.push({ label:this.pad(n), style:{ ...slotBase, color:accFg, textShadow:accDark?"none":"0 1px 2px rgba(0,0,0,.28)", background:accBg, boxShadow:"var(--shadow-sm)" } });
+      } else {
+        pickSlots.push({ label:"?", style:{ ...slotBase, color:"var(--text-faint)", background:"var(--surface-sunken)", boxShadow:"inset 0 0 0 1.5px var(--border)" } });
+      }
+    }
+
+    // Add button
+    const complete=this.lineComplete();
+    const addBtnStyle={ marginTop:"22px", height:"48px", opacity: complete?1:0.55, cursor: complete?"pointer":"not-allowed" };
+    const addBtnLabel = complete ? ("Add ticket · "+this.money(g.price)) : ("Pick "+(g.pick-s.selected.length)+" more"+(g.bonus&&s.bonus==null?" + bonus":""));
+
+    // Cart
+    const cart=s.cart.map(t=>this.ticketView(t,30));
+    const total=this.cartTotal();
+    const lineCount=s.cart.length;
+
+    // Wallet
+    const walletShort = s.walletBalance < total || undefined;
+    const walletOk = s.walletBalance >= total || undefined;
+    const tabBase=(on)=>({ display:"inline-flex",alignItems:"center",justifyContent:"center",gap:"8px",height:"48px",cursor:"pointer",borderRadius:"var(--radius-md)",fontFamily:"var(--font-sans)",fontWeight:700,fontSize:"14px",
+      border: on?"1.5px solid var(--border-brand)":"1.5px solid var(--border-strong)", background: on?"var(--brand-subtle)":"var(--surface)", color: on?"var(--brand-subtle-text)":"var(--text-muted)", transition:"all .16s" });
+
+    const payBtnLabel = step==="checkout" ? ("Pay "+this.money(total)) : "Pay";
+
+    // Confirmed (done)
+    const confirmed=s.confirmed.map(t=>this.ticketView(t,28));
+    const doneTotal=s.confirmed.reduce((a,t)=>a+t.price,0);
+    const doneSummary = s.confirmed.length>0 ? (s.confirmed.length+" ticket"+(s.confirmed.length>1?"s":"")+" confirmed.") : "";
+
+    return {
+      toggleTheme:this.toggleTheme, themeIcon, steps,
+      isBuild: step==="build"||undefined, isCheckout: step==="checkout"||undefined, isDone: step==="done"||undefined,
+      // build
+      game:{ pick:g.pick, rangeLabel:g.min+"–"+g.max, bonusLabel:g.bonus?g.bonus.label:"", bonusRangeLabel:g.bonus?(g.bonus.min+"–"+g.bonus.max):"" },
+      gameChips, balls, bonusBalls, hasBonus, pickSlots,
+      selectedCount:s.selected.length,
+      quickPick:this.quickPick, clearLine:this.clearLine, addTicket:this.addTicket, addBtnStyle, addBtnLabel,
+      cart, ticketCount:s.cart.length, cartEmpty: s.cart.length===0||undefined, cartHasItems: s.cart.length>0||undefined,
+      subtotalLabel:this.money(total), goCheckout:this.goCheckout,
+      // checkout
+      backToBuild:this.backToBuild, lineCount, totalLabel:this.money(step==="done"?doneTotal:total),
+      useWallet:this.useWallet, useCard:this.useCard,
+      walletTabStyle:tabBase(s.payment==="wallet"), cardTabStyle:tabBase(s.payment==="card"),
+      payWallet: s.payment==="wallet"||undefined, payCard: s.payment==="card"||undefined,
+      walletLabel:this.money(s.walletBalance), walletShort, walletOk, walletAfterLabel:this.money(Math.max(0,s.walletBalance-total)),
+      cardNumber:s.cardNumber, cardName:s.cardName, cardExp:s.cardExp, cardCvc:s.cardCvc,
+      onCardNumber:this.onCardNumber, onCardName:this.onCardName, onCardExp:this.onCardExp, onCardCvc:this.onCardCvc,
+      payError:s.payError||undefined, placeOrder:this.placeOrder, payBtnLabel,
+      // done
+      orderRef:s.orderRef, confirmed, paidVia:s.paidVia, doneSummary, playAgain:this.playAgain,
+      // sections
+      prizeTiers: this.PRIZE_TIERS.map(t=>({
+        match:t.match, type:t.type, prize:t.prize, odds:t.odds,
+        dotStyle:{ width:"10px",height:"10px",borderRadius:"50%",background:t.dot,flex:"none" },
+        typeStyle:{ fontSize:"11px",fontWeight:800,letterSpacing:".03em",textTransform:"uppercase",padding:"3px 9px",borderRadius:"var(--radius-pill)",background:t.type==="Shared"?"var(--brand-subtle)":"var(--win-subtle)",color:t.type==="Shared"?"var(--brand-subtle-text)":"var(--win-text)" },
+        prizeColor: t.top?"var(--jackpot-text)":"var(--text-strong)",
+      })),
+      howSteps: this.HOW_STEPS,
+      rules: this.RULES,
+    };
+  }
+}
+</script>
+</body>
+</html>

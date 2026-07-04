@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html{ scroll-behavior:smooth; }
+    body{ margin:0; overflow-x:hidden; }
+    .key-btn{ transition:transform .12s cubic-bezier(0.34,1.56,0.64,1), box-shadow .2s, background .15s; }
+    .key-btn:hover{ transform:translateY(-2px); }
+    .key-btn:active{ transform:scale(.92); }
+    .prize-row{ transition:background .15s; }
+    .prize-row:hover{ background:var(--bg-subtle); }
+    *::-webkit-scrollbar{width:8px} *::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+  </style>
+</helmet>
+
+<div style="font-family:var(--font-sans);background:var(--bg-base);color:var(--text);min-height:100vh;">
+
+  <dc-import name="E-Draw Nav" mode="landing" base-path="E-Draw Landing.dc.html" toggle-theme="{{ toggleTheme }}" theme-icon="{{ themeIcon }}" hint-size="100%,64px"></dc-import>
+
+  <!-- ===== HERO ===== -->
+  <header style="position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:var(--surface);padding:112px 40px 56px;">
+    <div style="position:absolute;inset:0;pointer-events:none;">
+      <div style="position:absolute;width:760px;height:520px;border-radius:50%;background:radial-gradient(circle,oklch(0.680 0.205 350 / 0.13) 0%,transparent 70%);left:50%;top:-180px;transform:translateX(-50%);filter:blur(58px);"></div>
+      <div style="position:absolute;width:420px;height:320px;border-radius:50%;background:radial-gradient(circle,oklch(0.650 0.160 245 / 0.14) 0%,transparent 70%);right:4%;bottom:-80px;filter:blur(52px);"></div>
+    </div>
+    <div style="position:relative;max-width:1080px;margin:0 auto;">
+      <a href="E-Draw Landing.dc.html#games" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-muted);text-decoration:none;margin-bottom:22px;" style-hover="color:var(--brand)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        All games
+      </a>
+      <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;">
+        <!-- Left -->
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;">
+            <span style="display:inline-flex;align-items:center;gap:7px;background:var(--win-subtle);color:var(--win-text);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:var(--radius-pill);">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              Hourly Draw
+            </span>
+            <span style="font-size:12px;font-weight:700;color:var(--text-muted);">{{ game.drawLabel }}</span>
+          </div>
+          <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(36px,5vw,56px);letter-spacing:-.03em;color:var(--text-strong);margin:0 0 8px;line-height:1.02;">{{ game.name }}</h1>
+          <p style="font-size:17px;color:var(--text-muted);line-height:1.6;margin:0 0 24px;max-width:440px;">{{ game.tagline }}</p>
+          <div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Top prize · all four + bonus</div>
+          <div style="font-family:var(--font-display);font-weight:800;font-size:clamp(44px,6vw,68px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px oklch(0.805 0.150 78 / 0.35));margin-bottom:8px;">{{ game.topPrizeDisplay }}</div>
+          <div style="font-size:14px;color:var(--text-muted);margin-bottom:28px;">{{ game.topPrizeSub }}</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="jp-btn jp-btn--jackpot jp-btn--lg" href="E-Draw Play Treasury.dc.html">Play now · {{ game.priceLabel }}</a>
+            <a class="jp-btn jp-btn--secondary jp-btn--lg" href="#how">How it works</a>
+          </div>
+        </div>
+        <!-- Right: countdown + last result -->
+        <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-2xl);box-shadow:var(--shadow-lg);padding:28px;">
+          <div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);text-align:center;margin-bottom:14px;">Next hourly draw in</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-bottom:24px;">
+            <sc-for list="{{ countdown }}" as="u" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:5px;">
+                <span style="font-family:var(--font-mono);font-weight:700;font-size:30px;background:var(--surface-sunken);color:var(--text-strong);padding:10px 12px;border-radius:var(--radius-md);min-width:1.7em;text-align:center;font-variant-numeric:tabular-nums;line-height:1;">{{ u.value }}</span>
+                <span style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);">{{ u.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="border-top:1px dashed var(--border-strong);padding-top:20px;">
+            <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-align:center;margin-bottom:14px;">Last winning colors · {{ game.lastDrawLabel }}</div>
+            <div style="display:flex;gap:10px;justify-content:center;align-items:center;">
+              <sc-for list="{{ lastColors }}" as="c" hint-placeholder-count="4">
+                <span style="{{ c.style }}"></span>
+              </sc-for>
+              <span style="width:1px;height:34px;background:var(--border-strong);margin:0 2px;"></span>
+              <span style="position:relative;display:inline-grid;place-items:center;{{ bonusInline }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" stroke="rgba(0,0,0,.2)" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+            </div>
+            <div style="text-align:center;font-size:11px;font-weight:700;color:var(--text-faint);margin-top:9px;">4 colors&nbsp;&nbsp;·&nbsp;&nbsp;bonus</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SPEC STRIP ===== -->
+  <div style="background:var(--bg-subtle);border-bottom:1px solid var(--border);">
+    <div style="max-width:1080px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(5,1fr);">
+      <sc-for list="{{ specs }}" as="s" hint-placeholder-count="5">
+        <div style="{{ s.style }}">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px;">{{ s.k }}</div>
+          <div style="font-size:17px;font-weight:800;color:var(--text-strong);">{{ s.v }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ===== HOW TO PLAY ===== -->
+  <section id="how" style="max-width:1080px;margin:0 auto;padding:72px 40px 56px;scroll-margin-top:80px;">
+    <div style="text-align:center;margin-bottom:44px;">
+      <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:12px;">How to play</span>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;color:var(--text-strong);margin:0;">{{ game.howTitle }}</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+        <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:26px;">
+          <div style="width:44px;height:44px;border-radius:var(--radius-md);background:{{ st.tint }};color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:20px;margin-bottom:16px;">{{ st.num }}</div>
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--text-strong);margin:0 0 6px;">{{ st.title }}</h3>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0;">{{ st.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== TRY IT: COLOR PICKER ===== -->
+  <section style="max-width:1080px;margin:0 auto;padding:0 40px 56px;">
+    <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:32px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px;">
+        <div>
+          <h3 style="font-family:var(--font-display);font-weight:800;font-size:21px;color:var(--text-strong);margin:0 0 4px;">Build your sequence</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin:0;">Set <b style="color:var(--text-strong);">4 colors</b> in order · <b style="color:var(--brand);">{{ filledCount }}/4</b> chosen</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="jp-btn jp-btn--secondary jp-btn--sm" onClick="{{ quickPick }}">Quick Pick</button>
+          <button class="jp-btn jp-btn--ghost jp-btn--sm" onClick="{{ clearLine }}">Clear</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:center;">
+        <!-- Slot display -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:16px;background:var(--surface-sunken);border-radius:var(--radius-lg);box-shadow:var(--shadow-inset);padding:30px 24px;">
+          <div style="display:flex;gap:14px;">
+            <sc-for list="{{ slots }}" as="sl" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+                <button onClick="{{ sl.onClick }}" style="{{ sl.style }}"></button>
+                <span style="font-size:11px;font-weight:700;color:{{ sl.nameColor }};">{{ sl.name }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-faint);font-weight:600;">{{ slotHint }}</div>
+        </div>
+        <!-- Palette -->
+        <div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+            <sc-for list="{{ palette }}" as="c" hint-placeholder-count="8">
+              <button class="key-btn" onClick="{{ c.onClick }}" style="display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--surface);border:0;box-shadow:inset 0 0 0 1.5px var(--border);border-radius:var(--radius-md);padding:13px 6px;cursor:pointer;">
+                <span style="{{ c.swatchStyle }}"></span>
+                <span style="font-size:11px;font-weight:700;color:var(--text-muted);">{{ c.name }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);margin:16px 0 0;line-height:1.55;">Repeats are allowed, so two of the same color in a row is a valid line. Order matters — your colors must match the draw <b style="color:var(--win-text);">left to right</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRIZE TIERS ===== -->
+  <section style="background:var(--bg-subtle);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:72px 40px;">
+    <div style="max-width:1080px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:44px;">
+        <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:12px;">Prizes &amp; odds</span>
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 10px;">Four ways to win</h2>
+        <p style="font-size:15px;color:var(--text-muted);max-width:540px;margin:0 auto;">{{ game.prizeNote }}</p>
+      </div>
+      <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1.6fr 1fr 1.1fr 1fr 1fr;padding:16px 24px;background:var(--surface-sunken);border-bottom:1px solid var(--border);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);">
+          <span>Match</span><span>Positions</span><span>Type</span><span style="text-align:right;">Prize</span><span style="text-align:right;">Odds</span>
+        </div>
+        <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="4">
+          <div class="prize-row" style="display:grid;grid-template-columns:1.6fr 1fr 1.1fr 1fr 1fr;padding:18px 24px;border-bottom:1px solid var(--border);align-items:center;">
+            <span style="display:flex;align-items:center;gap:11px;font-weight:700;color:var(--text-strong);font-size:15px;">
+              <span style="{{ t.dotStyle }}"></span>{{ t.match }}
+            </span>
+            <span style="display:flex;gap:6px;align-items:center;">
+              <sc-for list="{{ t.positions }}" as="p" hint-placeholder-count="4">
+                <span style="{{ p.style }}"></span>
+              </sc-for>
+              <sc-if value="{{ t.bonus }}" hint-placeholder-val="{{ true }}">
+                <span style="display:inline-grid;place-items:center;width:15px;height:18px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--jackpot)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              </sc-if>
+            </span>
+            <span style="font-size:13px;"><span style="{{ t.typeStyle }}">{{ t.type }}</span></span>
+            <span style="text-align:right;font-family:var(--font-mono);font-weight:700;font-size:17px;color:{{ t.prizeColor }};font-variant-numeric:tabular-nums;">{{ t.prize }}</span>
+            <span style="text-align:right;font-size:13px;color:var(--text-muted);font-family:var(--font-mono);font-variant-numeric:tabular-nums;">{{ t.odds }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-faint);text-align:center;margin:18px auto 0;max-width:580px;line-height:1.6;">{{ game.oddsFootnote }}</p>
+    </div>
+  </section>
+
+  <!-- ===== BONUS COLOR EXPLAINER ===== -->
+  <section style="max-width:1080px;margin:0 auto;padding:72px 40px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+      <div>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--jackpot-text);display:block;margin-bottom:14px;">The bonus color</span>
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 16px;">One extra color, five times the top prize</h2>
+        <p style="font-size:16px;color:var(--text-muted);line-height:1.75;margin:0 0 14px;">Every hourly draw reveals <b style="color:var(--text-strong);">four colors plus a bonus color</b>. Match all four of yours in order to win <b style="color:var(--text-strong);">{{ game.exactPrizeLabel }}</b> — and if the bonus color also lands on your line, that prize jumps to the full <b style="color:var(--jackpot-text);">{{ game.topPrizeDisplay }}</b>.</p>
+        <p style="font-size:16px;color:var(--text-muted);line-height:1.75;margin:0;">Top tiers are <b style="color:var(--text-strong);">shared</b> between winners that hour; the lower tiers pay a <b style="color:var(--text-strong);">fixed</b> amount. With a draw every hour, there's always another chance just around the corner.</p>
+      </div>
+      <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:30px 28px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);margin-bottom:18px;">Anatomy of a draw</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:14px;">
+          <div style="display:flex;gap:11px;">
+            <sc-for list="{{ anatomyColors }}" as="c" hint-placeholder-count="4">
+              <span style="{{ c.style }}"></span>
+            </sc-for>
+          </div>
+          <span style="font-family:var(--font-display);font-weight:800;font-size:24px;color:var(--text-faint);">+</span>
+          <span style="position:relative;display:inline-grid;place-items:center;{{ anatomyBonus }}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" stroke="rgba(0,0,0,.2)" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;">
+          <span style="font-size:11px;font-weight:700;color:var(--text-muted);text-align:center;width:212px;">The 4 winning colors</span>
+          <span style="width:18px;"></span>
+          <span style="font-size:11px;font-weight:700;color:var(--jackpot-text);">Bonus</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section style="padding:80px 40px;background:var(--grad-jackpot);position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(255,255,255,.12),transparent 50%);pointer-events:none;"></div>
+    <div style="max-width:640px;margin:0 auto;text-align:center;position:relative;">
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(30px,4vw,46px);letter-spacing:-.02em;color:#fff;margin:0 0 16px;text-shadow:0 2px 12px rgba(0,0,0,.15);">Pick your colors</h2>
+      <p style="font-size:17px;color:rgba(255,255,255,.9);margin:0 0 32px;line-height:1.6;">Four colors, a shot at the bonus, and a draw on the hour. {{ game.name }} is ready when you are.</p>
+      <a class="jp-btn jp-btn--lg" style="--_bg:#fff;--_fg:var(--violet-700);--_sh:var(--shadow-lg);font-weight:800;" href="E-Draw Play Treasury.dc.html">Play {{ game.name }} →</a>
+    </div>
+  </section>
+
+  <dc-import name="E-Draw Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900},&quot;swatchShape&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;rounded&quot;,&quot;options&quot;:[&quot;rounded&quot;,&quot;circle&quot;],&quot;tsType&quot;:&quot;\&quot;rounded\&quot; | \&quot;circle\&quot;&quot;}}">
+class Component extends DCLogic {
+  // ============================================================
+  // GAME DATA — Color Blast (Game #6 from the EDraw sheet).
+  // Choose 4 COLORS from a palette of 8 (repeats allowed), drawn
+  // EVERY HOUR. Exact-order matching. A BONUS color drawn each
+  // round upgrades a 4/4 hit to the top prize.
+  //   4/4 + Bonus  → $5,000  (Shared)
+  //   4/4 (exact)  → $1,000  (Shared)
+  //   Last 3       → $50     (Fixed)
+  //   Last 2       → Free Ticket (Fixed)
+  // ============================================================
+  COLORS = [
+    { name:"Red",    hue:"oklch(0.625 0.215 22)" },
+    { name:"Orange", hue:"oklch(0.720 0.180 48)" },
+    { name:"Gold",   hue:"oklch(0.805 0.150 78)" },
+    { name:"Green",  hue:"oklch(0.740 0.165 150)" },
+    { name:"Teal",   hue:"oklch(0.730 0.130 195)" },
+    { name:"Blue",   hue:"oklch(0.650 0.160 245)" },
+    { name:"Violet", hue:"oklch(0.585 0.218 295)" },
+    { name:"Pink",   hue:"oklch(0.680 0.205 350)" },
+  ];
+  GAME = {
+    id: "color-blast",
+    name: "Color Blast",
+    tagline: "Line up four colors from a palette of eight. Match the hourly draw in order — and catch the bonus for the big one.",
+    gamePlay: "Choose 4 colors",
+    pick: 4,
+    drawLabel: "Draws every hour, on the hour",
+    price: 2,
+    topPrize: 5000,
+    exactPrize: 1000,
+    lastDrawLabel: "Today · 2:00 PM",
+    lastColors: [5, 7, 2, 3],   // Blue, Pink, Gold, Green
+    bonusColor: 6,              // Violet
+    anatomyColors: [0, 5, 2, 7],
+    anatomyBonus: 3,
+    // tiers: cover = positions (from right) needed; bonus flag; type Shared/Fixed
+    tiers: [
+      { match:"All 4 + Bonus",     cover:4, bonus:true,  type:"Shared", prize:5000, odds:32768, top:true },
+      { match:"All 4 colors (exact)", cover:4,            type:"Shared", prize:1000, odds:4096 },
+      { match:"Last 3 colors",     cover:3,                type:"Fixed",  prize:50,   odds:512 },
+      { match:"Last 2 colors",     cover:2,                type:"Fixed",  prize:"Free Ticket", odds:64 },
+    ],
+  };
+
+  state = { theme:"light", picks:[5, 7, 2], now:Date.now() };
+
+  applyTheme(t){ document.documentElement.dataset.theme=t; try{localStorage.setItem("ed-lp-theme",t);}catch(e){} }
+  toggleTheme=()=>this.setState(s=>{const t=s.theme==="dark"?"light":"dark";this.applyTheme(t);return{theme:t};});
+
+  componentDidMount(){
+    try{const sv=localStorage.getItem("ed-lp-theme")||"light";this.setState({theme:sv});this.applyTheme(sv);}catch(e){this.applyTheme("light");}
+    this._tick=setInterval(()=>this.setState({now:Date.now()}),1000);
+  }
+  componentWillUnmount(){ clearInterval(this._tick); }
+
+  pad(n){ return String(n).padStart(2,"0"); }
+  money(n){ try{ return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n); }catch(e){ return "$"+n.toLocaleString(); } }
+  radius(){ return (this.props.swatchShape ?? "rounded")==="circle" ? "50%" : "var(--radius-md)"; }
+
+  swatch(idx, opts={}){
+    const { size=54, filled=true, active=false } = opts;
+    const r=this.radius();
+    const base={ flex:"none",display:"inline-block",width:size+"px",height:size+"px",borderRadius:r,border:"0",padding:0,cursor:"pointer" };
+    if(!filled){
+      return { ...base, background:"var(--surface)", boxShadow: active ? "inset 0 0 0 2px var(--brand), 0 0 0 4px var(--ring)" : "inset 0 0 0 2px var(--border-strong)" };
+    }
+    const c=this.COLORS[idx].hue;
+    const fill=`radial-gradient(circle at 35% 28%,color-mix(in oklab,${c} 74%,white),${c} 60%,color-mix(in oklab,${c},black 28%))`;
+    return { ...base, background:fill, boxShadow:"var(--shadow-sm), inset 0 0 0 1px rgba(255,255,255,.18)" };
+  }
+  bonusSwatch(idx, size=46){
+    const c=this.COLORS[idx].hue; const r=this.radius();
+    const fill=`radial-gradient(circle at 35% 28%,color-mix(in oklab,${c} 74%,white),${c} 60%,color-mix(in oklab,${c},black 28%))`;
+    return `flex:none;width:${size}px;height:${size}px;border-radius:${r};background:${fill};box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--jackpot),var(--shadow-sm);`;
+  }
+
+  // picker
+  pushColor=(i)=>this.setState(s=>{ if(s.picks.length>=this.GAME.pick) return null; return { picks:[...s.picks,i] }; });
+  clearSlot=(i)=>this.setState(s=>({ picks:s.picks.slice(0,i) }));
+  quickPick=()=>this.setState({ picks:Array.from({length:this.GAME.pick},()=>Math.floor(Math.random()*this.COLORS.length)) });
+  clearLine=()=>this.setState({ picks:[] });
+
+  nextDraw(){ const d=new Date(this.state.now); d.setHours(d.getHours()+1,0,0,0); return d.getTime(); }
+
+  renderVals(){
+    const g=this.GAME, s=this.state;
+    const isDark=s.theme==="dark";
+    const themeIcon=isDark
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    const ms=Math.max(0,this.nextDraw()-s.now); const ss=Math.floor(ms/1000);
+    const countdown=[
+      {label:"Hrs",value:this.pad(Math.floor(ss/3600))},
+      {label:"Min",value:this.pad(Math.floor((ss%3600)/60))},
+      {label:"Sec",value:this.pad(ss%60)},
+    ];
+
+    const lastColors=g.lastColors.map(i=>({ style:this.swatch(i,{size:34}) }));
+    const bonusInline=this.bonusSwatch(g.bonusColor,32);
+
+    const specCell=(last)=>({ padding:"24px 20px", borderRight:last?"none":"1px solid var(--border)" });
+    const specs=[
+      {k:"Game play", v:g.gamePlay, style:specCell(false)},
+      {k:"Palette", v:"8 colors", style:specCell(false)},
+      {k:"Draw", v:"Hourly", style:specCell(false)},
+      {k:"Ticket price", v:this.money(g.price), style:specCell(false)},
+      {k:"Top prize", v:this.money(g.topPrize), style:specCell(true)},
+    ];
+
+    const steps=[
+      {num:"1",title:"Pick 4 colors",body:"Choose four colors in order from the palette of eight. Repeats are fine, or tap Quick Pick for a random line.",tint:"var(--violet-500)"},
+      {num:"2",title:"Buy your ticket",body:"Each line costs "+this.money(g.price)+". Add as many lines as you like and check out securely.",tint:"var(--blue-500)"},
+      {num:"3",title:"Catch the bonus",body:"A new sequence and bonus color drop every hour. Match in order — land the bonus and win the top prize.",tint:"var(--green-500)"},
+    ];
+
+    // picker
+    const slots=[];
+    for(let i=0;i<g.pick;i++){
+      const filled = i < s.picks.length;
+      const active = i === s.picks.length;
+      slots.push({
+        style:this.swatch(filled?s.picks[i]:0, { size:54, filled, active }),
+        name: filled ? this.COLORS[s.picks[i]].name : "—",
+        nameColor: filled ? "var(--text-strong)" : "var(--text-faint)",
+        onClick: filled ? (()=>this.clearSlot(i)) : (()=>{}),
+      });
+    }
+    const filledCount=s.picks.length;
+    const slotHint = filledCount===0 ? "Tap a color to set the first position"
+      : filledCount<g.pick ? "Tap a filled color to clear it from there"
+      : "Your sequence is set — tap a color to change it";
+
+    const palette=this.COLORS.map((c,i)=>({ name:c.name, swatchStyle:this.swatch(i,{size:38}), onClick:()=>this.pushColor(i) }));
+
+    // tiers
+    const typeChip=(type)=>({ display:"inline-block", fontWeight:700, fontSize:"12px", padding:"3px 9px", borderRadius:"99px",
+      background: type==="Shared"?"var(--info-subtle)":"var(--bg-subtle)", color: type==="Shared"?"var(--info)":"var(--text-muted)" });
+    const posDot=(on)=>({ width:"15px",height:"15px",borderRadius:this.radius()==="50%"?"50%":"4px",flex:"none",
+      background: on ? "var(--text-muted)" : "transparent",
+      boxShadow: on ? "none" : "inset 0 0 0 1.5px var(--border-strong)" });
+    const tiers=g.tiers.map(t=>{
+      const isText=typeof t.prize==="string";
+      const positions=[];
+      for(let i=0;i<g.pick;i++){ const on=i>=(g.pick-t.cover); positions.push({ style:posDot(on) }); }
+      return {
+        match:t.match, positions, bonus:t.bonus||undefined,
+        type:t.type, typeStyle:typeChip(t.type),
+        prize: isText? t.prize : this.money(t.prize),
+        prizeColor: t.top? "var(--jackpot-text)" : (isText? "var(--win-text)" : "var(--text-strong)"),
+        odds: "1 in "+t.odds.toLocaleString(),
+        dotStyle:{ width:"10px",height:"10px",borderRadius:"50%",flex:"none",background: t.top?"var(--grad-gold)":"var(--info)" },
+      };
+    });
+
+    const anatomyColors=g.anatomyColors.map(i=>({ style:this.swatch(i,{size:46}) }));
+
+    return {
+      toggleTheme:this.toggleTheme, themeIcon,
+      game:{
+        name:g.name, tagline:g.tagline, drawLabel:g.drawLabel, lastDrawLabel:g.lastDrawLabel,
+        priceLabel:this.money(g.price),
+        topPrizeDisplay:this.money(g.topPrize),
+        exactPrizeLabel:this.money(g.exactPrize),
+        topPrizeSub:"Per "+this.money(g.price)+" play · all four colors in order, plus the bonus color",
+        howTitle:"Play Color Blast in three steps",
+        prizeNote:"Match colors in order to win. The top two tiers are shared between that hour's winners; the lower tiers pay a fixed amount.",
+        oddsFootnote:"Odds shown are per single line, assuming repeats are allowed. Lower tiers match the final colors of the draw, counting from the right; the bonus is drawn separately.",
+      },
+      countdown, lastColors, bonusInline, specs, steps,
+      slots, filledCount, slotHint, palette,
+      quickPick:this.quickPick, clearLine:this.clearLine,
+      tiers, anatomyColors, anatomyBonus:this.bonusSwatch(g.anatomyBonus,46),
+    };
+  }
+}
+</script>
+</body>
+</html>

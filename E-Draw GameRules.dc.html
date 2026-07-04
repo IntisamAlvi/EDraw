@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html{ scroll-behavior:smooth; }
+    body{ margin:0; overflow-x:hidden; }
+    .legal-body h2{ font-family:var(--font-display); font-weight:800; font-size:24px; letter-spacing:-.01em; color:var(--text-strong); margin:0 0 14px; scroll-margin-top:96px; }
+    .legal-body h3{ font-family:var(--font-display); font-weight:700; font-size:17px; color:var(--text-strong); margin:22px 0 8px; }
+    .legal-body p{ font-size:15.5px; line-height:1.75; color:var(--text-muted); margin:0 0 14px; }
+    .legal-body ul{ margin:0 0 14px; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:9px; }
+    .legal-body li{ font-size:15.5px; line-height:1.65; color:var(--text-muted); padding-left:26px; position:relative; }
+    .legal-body li::before{ content:""; position:absolute; left:4px; top:9px; width:6px; height:6px; border-radius:50%; background:var(--brand); }
+    .legal-body strong{ color:var(--text-strong); font-weight:600; }
+    .legal-body a{ color:var(--brand); text-decoration:none; }
+    .legal-body a:hover{ text-decoration:underline; }
+    .legal-section{ padding:30px 0; border-bottom:1px solid var(--border); }
+    .legal-section:last-child{ border-bottom:0; }
+    .toc-link{ display:block; padding:7px 14px; border-radius:var(--radius-sm); font-size:13.5px; font-weight:600; color:var(--text-muted); text-decoration:none; border-left:2px solid transparent; transition:color .18s, background .18s, border-color .18s; cursor:pointer; }
+    .toc-link:hover{ color:var(--text-strong); background:var(--bg-subtle); }
+    .gr-spec{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:4px 0 18px; }
+    .gr-spec .cell{ background:var(--surface-sunken); border:1px solid var(--border); border-radius:var(--radius-md); padding:12px 14px; }
+    .gr-spec .k{ font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint); margin-bottom:4px; }
+    .gr-spec .v{ font-size:15px; font-weight:700; color:var(--text-strong); }
+    .gr-table{ width:100%; border-collapse:collapse; margin:0 0 14px; font-size:14px; }
+    .gr-table th{ text-align:left; font-weight:700; color:var(--text-strong); font-size:12px; letter-spacing:.04em; text-transform:uppercase; padding:10px 14px; background:var(--surface-sunken); border-bottom:1px solid var(--border); }
+    .gr-table td{ padding:11px 14px; color:var(--text-muted); border-bottom:1px solid var(--border); }
+    .gr-table td:first-child{ font-weight:600; color:var(--text-strong); }
+    .gr-table td:last-child{ font-family:var(--font-mono); font-variant-numeric:tabular-nums; }
+  </style>
+</helmet>
+
+<div style="font-family:var(--font-sans);background:var(--bg-base);color:var(--text);min-height:100vh;">
+
+  <dc-import name="E-Draw Nav" mode="landing" base-path="E-Draw Landing.dc.html" toggle-theme="{{ toggleTheme }}" theme-icon="{{ themeIcon }}" hint-size="100%,64px"></dc-import>
+
+  <header style="position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:var(--surface);padding:120px 40px 48px;">
+    <div style="position:absolute;inset:0;pointer-events:none;">
+      <div style="position:absolute;width:600px;height:400px;border-radius:50%;background:radial-gradient(circle,oklch(0.585 0.218 295 / 0.10) 0%,transparent 70%);right:-80px;top:-120px;filter:blur(50px);"></div>
+    </div>
+    <div style="position:relative;max-width:1080px;margin:0 auto;">
+      <a href="E-Draw Landing.dc.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-muted);text-decoration:none;margin-bottom:18px;" style-hover="color:var(--brand)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to home
+      </a>
+      <span style="display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:12px;">Legal</span>
+      <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(36px,5vw,52px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 16px;">Game Rules</h1>
+      <p style="font-size:17px;color:var(--text-muted);max-width:640px;line-height:1.65;margin:0 0 20px;">These Rules set out how each E-Draw game works — how to enter, how draws are conducted, and how prizes are determined and paid. By entering any E-Draw game you agree to be bound by these Rules.</p>
+      <div style="display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--text-faint);background:var(--bg-subtle);border:1px solid var(--border);padding:7px 14px;border-radius:var(--radius-pill);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Last updated: 21 June 2026
+      </div>
+    </div>
+  </header>
+
+  <div style="max-width:1080px;margin:0 auto;padding:48px 40px 80px;display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:start;">
+
+    <aside style="position:sticky;top:88px;align-self:start;">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);padding:0 14px;margin-bottom:10px;">On this page</div>
+      <nav style="display:flex;flex-direction:column;gap:2px;">
+        <sc-for list="{{ toc }}" as="t" hint-placeholder-count="9">
+          <a href="{{ t.href }}" class="toc-link" style="{{ t.style }}">{{ t.title }}</a>
+        </sc-for>
+      </nav>
+    </aside>
+
+    <div class="legal-body">
+
+      <section id="general" class="legal-section">
+        <h2>1. General</h2>
+        <p>These Rules apply to all number-draw games offered on the E-Draw website and mobile app ("E-Draw", "We", "Us"). They should be read together with our <a href="E-Draw Terms.dc.html">Terms of Service</a> and <a href="E-Draw Privacy.dc.html">Privacy Policy</a>, which are incorporated into these Rules by reference.</p>
+        <ul>
+          <li>You must be <strong>18 or older</strong>, registered, and verified to enter any game.</li>
+          <li>A valid entry ("ticket") exists only once payment has cleared and a ticket reference has been issued and confirmed on screen and by email.</li>
+          <li>Once a draw has closed, entries for that draw cannot be amended, cancelled, or refunded.</li>
+          <li>All draws use a certified random number generator (RNG) and are independently audited. In any dispute, E-Draw's official draw records are final and binding.</li>
+          <li>Each game's number range, lines, price, draw schedule, prize tiers, and odds are published on its game page and form part of these Rules.</li>
+        </ul>
+      </section>
+
+      <section id="mega649" class="legal-section">
+        <h2>2. Mega 6/49</h2>
+        <p>Mega 6/49 is our flagship jackpot game. Choose <strong>6 numbers from 1 to 49</strong> per line. To win the jackpot, all 6 of your numbers must match the 6 drawn numbers. Smaller prizes are awarded for matching 3, 4, or 5 numbers.</p>
+        <div class="gr-spec">
+          <div class="cell"><div class="k">Pick</div><div class="v">6 of 1–49</div></div>
+          <div class="cell"><div class="k">Price</div><div class="v">$4.00 / line</div></div>
+          <div class="cell"><div class="k">Draws</div><div class="v">Fri &amp; Sat, 8pm</div></div>
+          <div class="cell"><div class="k">Jackpot odds</div><div class="v">1 in 13,983,816</div></div>
+        </div>
+        <table class="gr-table">
+          <thead><tr><th>Match</th><th>Prize</th><th>Odds</th></tr></thead>
+          <tbody>
+            <tr><td>6 numbers</td><td>Jackpot</td><td>1 : 13,983,816</td></tr>
+            <tr><td>5 numbers</td><td>Tier 2 — share of pool</td><td>1 : 54,201</td></tr>
+            <tr><td>4 numbers</td><td>Tier 3 — fixed prize</td><td>1 : 1,032</td></tr>
+            <tr><td>3 numbers</td><td>Free line or fixed prize</td><td>1 : 57</td></tr>
+          </tbody>
+        </table>
+        <p>If the jackpot is not won, it rolls over to the next Mega 6/49 draw.</p>
+      </section>
+
+      <section id="lucky5" class="legal-section">
+        <h2>3. Lucky 5</h2>
+        <p>Lucky 5 is a daily game. Choose <strong>5 numbers from 1 to 42</strong> per line. Match all 5 drawn numbers to win the jackpot, with smaller prizes for matching 2, 3, or 4.</p>
+        <div class="gr-spec">
+          <div class="cell"><div class="k">Pick</div><div class="v">5 of 1–42</div></div>
+          <div class="cell"><div class="k">Price</div><div class="v">$2.00 / line</div></div>
+          <div class="cell"><div class="k">Draws</div><div class="v">Daily, 9pm</div></div>
+          <div class="cell"><div class="k">Jackpot odds</div><div class="v">1 in 850,668</div></div>
+        </div>
+        <table class="gr-table">
+          <thead><tr><th>Match</th><th>Prize</th><th>Odds</th></tr></thead>
+          <tbody>
+            <tr><td>5 numbers</td><td>Jackpot</td><td>1 : 850,668</td></tr>
+            <tr><td>4 numbers</td><td>Tier 2 — fixed prize</td><td>1 : 4,597</td></tr>
+            <tr><td>3 numbers</td><td>Tier 3 — fixed prize</td><td>1 : 211</td></tr>
+            <tr><td>2 numbers</td><td>Free line</td><td>1 : 21</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="daily3" class="legal-section">
+        <h2>4. Daily 3</h2>
+        <p>Daily 3 is a quick game played with <strong>3 numbers from 0 to 9</strong> (digits may repeat). Prizes depend on how many of your digits match the drawn digits in the same positions, according to the play type you select.</p>
+        <div class="gr-spec">
+          <div class="cell"><div class="k">Pick</div><div class="v">3 digits, 0–9</div></div>
+          <div class="cell"><div class="k">Price</div><div class="v">$1.00 / line</div></div>
+          <div class="cell"><div class="k">Draws</div><div class="v">Daily, 9pm</div></div>
+          <div class="cell"><div class="k">Top odds</div><div class="v">1 in 1,000</div></div>
+        </div>
+        <p>An <strong>exact</strong> play wins when all three digits match in the exact order drawn. An <strong>any-order</strong> play wins when your three digits match the drawn digits in any order, at a reduced prize.</p>
+      </section>
+
+      <section id="powerplay" class="legal-section">
+        <h2>5. Power Play</h2>
+        <p>Power Play adds a bonus ball for bigger jackpots. Choose <strong>6 numbers from 1 to 49</strong> plus <strong>1 Power number from 1 to 10</strong>. The top prize requires all 6 main numbers and the Power number; lower tiers reward main-number matches with or without the Power number.</p>
+        <div class="gr-spec">
+          <div class="cell"><div class="k">Pick</div><div class="v">6 of 1–49 + 1 of 1–10</div></div>
+          <div class="cell"><div class="k">Price</div><div class="v">$5.00 / line</div></div>
+          <div class="cell"><div class="k">Draws</div><div class="v">Tue &amp; Fri, 8pm</div></div>
+          <div class="cell"><div class="k">Jackpot odds</div><div class="v">1 in 139,838,160</div></div>
+        </div>
+        <table class="gr-table">
+          <thead><tr><th>Match</th><th>Prize</th><th>Odds</th></tr></thead>
+          <tbody>
+            <tr><td>6 + Power</td><td>Grand jackpot</td><td>1 : 139,838,160</td></tr>
+            <tr><td>6 numbers</td><td>Tier 2 — share of pool</td><td>1 : 15,537,573</td></tr>
+            <tr><td>5 + Power</td><td>Tier 3 — fixed prize</td><td>1 : 542,008</td></tr>
+            <tr><td>3 numbers</td><td>Free line or fixed prize</td><td>1 : 57</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="quickcash" class="legal-section">
+        <h2>6. Quick Cash</h2>
+        <p>Quick Cash is our hourly game for fast results. Choose <strong>4 numbers from 1 to 24</strong> per line. A new draw takes place every hour, around the clock, and results are available immediately.</p>
+        <div class="gr-spec">
+          <div class="cell"><div class="k">Pick</div><div class="v">4 of 1–24</div></div>
+          <div class="cell"><div class="k">Price</div><div class="v">$2.00 / line</div></div>
+          <div class="cell"><div class="k">Draws</div><div class="v">Every hour, 24/7</div></div>
+          <div class="cell"><div class="k">Jackpot odds</div><div class="v">1 in 10,626</div></div>
+        </div>
+        <table class="gr-table">
+          <thead><tr><th>Match</th><th>Prize</th><th>Odds</th></tr></thead>
+          <tbody>
+            <tr><td>4 numbers</td><td>Top prize</td><td>1 : 10,626</td></tr>
+            <tr><td>3 numbers</td><td>Tier 2 — fixed prize</td><td>1 : 133</td></tr>
+            <tr><td>2 numbers</td><td>Free line</td><td>1 : 11</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="draws" class="legal-section">
+        <h2>7. Draws &amp; results</h2>
+        <ul>
+          <li>Each draw closes at the published cut-off time. Entries received after cut-off are entered into the next eligible draw.</li>
+          <li>Winning numbers are generated by a certified RNG under independent supervision and audit.</li>
+          <li>Results are published on the relevant game page and notified to winning players by email and in-app notification.</li>
+          <li>In the event of any technical fault, the certified draw records held by E-Draw take precedence over any other display of results.</li>
+        </ul>
+      </section>
+
+      <section id="prizes" class="legal-section">
+        <h2>8. Prizes &amp; claims</h2>
+        <ul>
+          <li>Prizes are calculated from each game's published prize structure and the number of matching selections.</li>
+          <li>Prizes are credited automatically to your E-Draw wallet once results are certified. You do not need to submit a claim for standard prizes.</li>
+          <li>Larger prizes may require additional identity verification before payout, in line with our licensing and anti-money-laundering obligations.</li>
+          <li>You are responsible for any taxes due on winnings in your jurisdiction.</li>
+          <li>Unclaimed or unallocated prizes are handled according to the timeframes set by our regulator.</li>
+        </ul>
+      </section>
+
+      <section id="responsible" class="legal-section">
+        <h2>9. Responsible play</h2>
+        <p>Games are for entertainment. Only play with money you can afford to lose, and use the deposit limits, reality checks, and self-exclusion tools in your account to stay in control. For support, see our <a href="E-Draw Responsible.dc.html">Responsible Gaming</a> page or contact <a href="mailto:support@edraw.example">support@edraw.example</a>.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <dc-import name="E-Draw Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { theme: "light", active: "general" };
+
+  SECTIONS = [
+    { id: "general",     title: "1. General" },
+    { id: "mega649",     title: "2. Mega 6/49" },
+    { id: "lucky5",      title: "3. Lucky 5" },
+    { id: "daily3",      title: "4. Daily 3" },
+    { id: "powerplay",   title: "5. Power Play" },
+    { id: "quickcash",   title: "6. Quick Cash" },
+    { id: "draws",       title: "7. Draws & results" },
+    { id: "prizes",      title: "8. Prizes & claims" },
+    { id: "responsible", title: "9. Responsible play" },
+  ];
+
+  applyTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem("ed-lp-theme", t); } catch(e){} }
+  toggleTheme = () => this.setState(s => { const t = s.theme === "dark" ? "light" : "dark"; this.applyTheme(t); return { theme: t }; });
+
+  componentDidMount() {
+    try {
+      const saved = localStorage.getItem("ed-lp-theme") || "light";
+      this.setState({ theme: saved });
+      this.applyTheme(saved);
+    } catch(e) { this.applyTheme("light"); }
+    this._obs = new IntersectionObserver((entries) => {
+      const visible = entries.filter(e => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) this.setState({ active: visible[0].target.id });
+    }, { rootMargin: "-88px 0px -65% 0px", threshold: 0 });
+    this.SECTIONS.forEach(s => { const el = document.getElementById(s.id); if (el) this._obs.observe(el); });
+  }
+  componentWillUnmount() { if (this._obs) this._obs.disconnect(); }
+
+  renderVals() {
+    const isDark = this.state.theme === "dark";
+    const themeIcon = isDark
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    const toc = this.SECTIONS.map(s => {
+      const on = this.state.active === s.id;
+      return { title: s.title, href: "#" + s.id,
+        style: on ? { color: "var(--brand)", background: "var(--brand-subtle)", borderLeftColor: "var(--brand)" } : {} };
+    });
+    return { toggleTheme: this.toggleTheme, themeIcon, toc };
+  }
+}
+</script>
+</body>
+</html>

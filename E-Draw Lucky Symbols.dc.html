@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html{ scroll-behavior:smooth; }
+    body{ margin:0; overflow-x:hidden; }
+    .pick-ball{ transition:transform .12s cubic-bezier(0.34,1.56,0.64,1), box-shadow .2s; }
+    .pick-ball:hover{ transform:translateY(-2px); }
+    .pick-ball:active{ transform:scale(.9); }
+    .prize-row{ transition:background .15s; }
+    .prize-row:hover{ background:var(--bg-subtle); }
+    *::-webkit-scrollbar{width:8px} *::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+  </style>
+</helmet>
+
+<div style="font-family:var(--font-sans);background:var(--bg-base);color:var(--text);min-height:100vh;">
+
+  <dc-import name="E-Draw Nav" mode="landing" base-path="E-Draw Landing.dc.html" toggle-theme="{{ toggleTheme }}" theme-icon="{{ themeIcon }}" hint-size="100%,64px"></dc-import>
+
+  <!-- ===== HERO ===== -->
+  <header style="position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:var(--surface);padding:112px 40px 56px;">
+    <div style="position:absolute;inset:0;pointer-events:none;">
+      <div style="position:absolute;width:760px;height:520px;border-radius:50%;background:radial-gradient(circle,oklch(0.585 0.218 295 / 0.13) 0%,transparent 70%);left:50%;top:-180px;transform:translateX(-50%);filter:blur(58px);"></div>
+      <div style="position:absolute;width:420px;height:320px;border-radius:50%;background:radial-gradient(circle,oklch(0.805 0.150 78 / 0.14) 0%,transparent 70%);right:4%;bottom:-80px;filter:blur(52px);"></div>
+    </div>
+    <div style="position:relative;max-width:1080px;margin:0 auto;">
+      <a href="E-Draw Landing.dc.html#games" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-muted);text-decoration:none;margin-bottom:22px;" style-hover="color:var(--brand)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        All games
+      </a>
+      <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;">
+        <!-- Left -->
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;">
+            <span style="display:inline-flex;align-items:center;gap:7px;background:var(--info-subtle);color:var(--info);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:var(--radius-pill);">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              Daily Draw
+            </span>
+            <span style="display:inline-flex;align-items:center;gap:6px;background:var(--jackpot-subtle);color:var(--jackpot-text);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:var(--radius-pill);">Up to 10× multiplier</span>
+          </div>
+          <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(36px,5vw,56px);letter-spacing:-.03em;color:var(--text-strong);margin:0 0 8px;line-height:1.02;">{{ game.name }}</h1>
+          <p style="font-size:17px;color:var(--text-muted);line-height:1.6;margin:0 0 24px;max-width:440px;">{{ game.tagline }}</p>
+          <div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Top prize · match all 5</div>
+          <div style="font-family:var(--font-display);font-weight:800;font-size:clamp(44px,6vw,68px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px oklch(0.805 0.150 78 / 0.35));margin-bottom:8px;">{{ game.topPrizeDisplay }}</div>
+          <div style="font-size:14px;color:var(--text-muted);margin-bottom:28px;">{{ game.topPrizeSub }}</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="jp-btn jp-btn--jackpot jp-btn--lg" href="E-Draw Play Treasury.dc.html">Play now · {{ game.priceLabel }}</a>
+            <a class="jp-btn jp-btn--secondary jp-btn--lg" href="#how">How it works</a>
+          </div>
+        </div>
+        <!-- Right: countdown + last symbols + multiplier -->
+        <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-2xl);box-shadow:var(--shadow-lg);padding:28px;">
+          <div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);text-align:center;margin-bottom:14px;">Tonight's draw in</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-bottom:22px;">
+            <sc-for list="{{ countdown }}" as="u" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:5px;">
+                <span style="font-family:var(--font-mono);font-weight:700;font-size:30px;background:var(--surface-sunken);color:var(--text-strong);padding:10px 12px;border-radius:var(--radius-md);min-width:1.7em;text-align:center;font-variant-numeric:tabular-nums;line-height:1;">{{ u.value }}</span>
+                <span style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);">{{ u.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="border-top:1px dashed var(--border-strong);padding-top:18px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <span style="font-size:12px;font-weight:700;color:var(--text-muted);">Last winning symbols</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-weight:800;font-size:13px;color:#fff;background:var(--grad-gold);padding:3px 9px;border-radius:var(--radius-pill);">{{ game.lastMultiplier }}×</span>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:center;">
+              <sc-for list="{{ lastSymbols }}" as="b" hint-placeholder-count="5">
+                <span style="{{ b.ballStyle }}"><span style="{{ b.glyphStyle }}"></span></span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SPEC STRIP ===== -->
+  <div style="background:var(--bg-subtle);border-bottom:1px solid var(--border);">
+    <div style="max-width:1080px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(5,1fr);">
+      <sc-for list="{{ specs }}" as="s" hint-placeholder-count="5">
+        <div style="{{ s.style }}">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px;">{{ s.k }}</div>
+          <div style="font-size:17px;font-weight:800;color:var(--text-strong);">{{ s.v }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ===== HOW TO PLAY ===== -->
+  <section id="how" style="max-width:1080px;margin:0 auto;padding:72px 40px 56px;scroll-margin-top:80px;">
+    <div style="text-align:center;margin-bottom:44px;">
+      <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:12px;">How to play</span>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;color:var(--text-strong);margin:0;">{{ game.howTitle }}</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+        <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:26px;">
+          <div style="width:44px;height:44px;border-radius:var(--radius-md);background:{{ st.tint }};color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:20px;margin-bottom:16px;">{{ st.num }}</div>
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--text-strong);margin:0 0 6px;">{{ st.title }}</h3>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0;">{{ st.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== TRY IT: SYMBOL BOARD ===== -->
+  <section style="max-width:1080px;margin:0 auto;padding:0 40px 56px;">
+    <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:32px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px;">
+        <div>
+          <h3 style="font-family:var(--font-display);font-weight:800;font-size:21px;color:var(--text-strong);margin:0 0 4px;">Choose your symbols</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin:0;">Pick <b style="color:var(--text-strong);">5 symbols</b> from the set of {{ game.setSize }} · <b style="color:var(--brand);">{{ selectedCount }}/5</b> selected</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="jp-btn jp-btn--secondary jp-btn--sm" onClick="{{ quickPick }}">Quick Pick</button>
+          <button class="jp-btn jp-btn--ghost jp-btn--sm" onClick="{{ clearLine }}">Clear</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:10px;justify-items:center;">
+        <sc-for list="{{ symbols }}" as="b" hint-placeholder-count="38">
+          <button class="pick-ball" onClick="{{ b.onClick }}" style="{{ b.ballStyle }}"><span style="{{ b.glyphStyle }}"></span></button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRIZE TIERS ===== -->
+  <section style="background:var(--bg-subtle);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:72px 40px;">
+    <div style="max-width:1080px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:44px;">
+        <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:12px;">Prizes &amp; odds</span>
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 10px;">Three tiers, one big multiplier</h2>
+        <p style="font-size:15px;color:var(--text-muted);max-width:560px;margin:0 auto;">{{ game.prizeNote }}</p>
+      </div>
+      <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.4fr 1fr;padding:16px 24px;background:var(--surface-sunken);border-bottom:1px solid var(--border);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);">
+          <span>Match</span><span>Type</span><span style="text-align:right;">Base prize</span><span style="text-align:right;">Boost</span><span style="text-align:right;">Odds</span>
+        </div>
+        <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="3">
+          <div class="prize-row" style="display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.4fr 1fr;padding:18px 24px;border-bottom:1px solid var(--border);align-items:center;">
+            <span style="display:flex;align-items:center;gap:11px;font-weight:700;color:var(--text-strong);font-size:15px;">
+              <span style="{{ t.dotStyle }}"></span>{{ t.match }}
+            </span>
+            <span style="font-size:13px;"><span style="{{ t.typeStyle }}">{{ t.type }}</span></span>
+            <span style="text-align:right;font-family:var(--font-mono);font-weight:700;font-size:17px;color:{{ t.prizeColor }};font-variant-numeric:tabular-nums;">{{ t.prize }}</span>
+            <span style="display:flex;justify-content:flex-end;gap:6px;align-items:center;">
+              <sc-if value="{{ t.mult }}" hint-placeholder-val="{{ true }}">
+                <sc-for list="{{ t.multChips }}" as="m" hint-placeholder-count="4">
+                  <span style="{{ m.style }}">{{ m.label }}</span>
+                </sc-for>
+              </sc-if>
+              <sc-if value="{{ t.noMult }}" hint-placeholder-val="{{ true }}">
+                <span style="font-size:13px;color:var(--text-faint);">—</span>
+              </sc-if>
+            </span>
+            <span style="text-align:right;font-size:13px;color:var(--text-muted);font-family:var(--font-mono);font-variant-numeric:tabular-nums;">{{ t.odds }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-faint);text-align:center;margin:18px auto 0;max-width:600px;line-height:1.6;">{{ game.oddsFootnote }}</p>
+    </div>
+  </section>
+
+  <!-- ===== MULTIPLIER EXPLAINER ===== -->
+  <section style="max-width:1080px;margin:0 auto;padding:72px 40px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+      <div>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--jackpot-text);display:block;margin-bottom:14px;">The nightly multiplier</span>
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 16px;">One spin can multiply your win up to 10×</h2>
+        <p style="font-size:16px;color:var(--text-muted);line-height:1.75;margin:0 0 14px;">Just before each 10 PM draw we reveal a single multiplier — <b style="color:var(--text-strong);">2×, 3×, 5× or 10×</b> — that applies to every <b style="color:var(--text-strong);">4-of-5</b> and <b style="color:var(--text-strong);">3-of-5</b> win that night.</p>
+        <p style="font-size:16px;color:var(--text-muted);line-height:1.75;margin:0;">So a 4-of-5 line worth <b style="color:var(--text-strong);">{{ game.midPrizeLabel }}</b> can pay up to <b style="color:var(--jackpot-text);">{{ game.midPrizeMaxLabel }}</b> on a 10× night. The {{ game.topMatchLabel }} top prize is always the full {{ game.topPrizeDisplay }}.</p>
+      </div>
+      <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:28px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);margin-bottom:8px;">A 4-of-5 win pays</div>
+        <sc-for list="{{ multLadder }}" as="m" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--border);">
+            <span style="{{ m.chipStyle }}">{{ m.chip }}</span>
+            <span style="flex:1;height:8px;border-radius:99px;background:var(--surface-sunken);overflow:hidden;">
+              <span style="display:block;height:100%;width:{{ m.barW }};background:var(--grad-gold);border-radius:99px;"></span>
+            </span>
+            <span style="font-family:var(--font-mono);font-weight:700;font-size:16px;color:var(--text-strong);font-variant-numeric:tabular-nums;min-width:84px;text-align:right;">{{ m.amount }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section style="padding:80px 40px;background:var(--grad-jackpot);position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(255,255,255,.12),transparent 50%);pointer-events:none;"></div>
+    <div style="max-width:640px;margin:0 auto;text-align:center;position:relative;">
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(30px,4vw,46px);letter-spacing:-.02em;color:#fff;margin:0 0 16px;text-shadow:0 2px 12px rgba(0,0,0,.15);">Five symbols. One lucky night.</h2>
+      <p style="font-size:17px;color:rgba(255,255,255,.9);margin:0 0 32px;line-height:1.6;">Pick your symbols before tonight's 10 PM draw and see what the multiplier brings. {{ game.name }} is ready when you are.</p>
+      <a class="jp-btn jp-btn--lg" style="--_bg:#fff;--_fg:var(--violet-700);--_sh:var(--shadow-lg);font-weight:800;" href="E-Draw Play Treasury.dc.html">Play {{ game.name }} →</a>
+    </div>
+  </section>
+
+  <dc-import name="E-Draw Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  // ============================================================
+  // GAME DATA — Lucky Symbols (Game #8 from the EDraw sheet).
+  // Choose 5 SYMBOLS from a set of 38 (any order). Daily 10 PM,
+  // $5 / line. A nightly MULTIPLIER (2×/3×/5×/10×) boosts the
+  // 4/5 and 3/5 tiers.
+  //   5/5 → $100,000 (Shared)
+  //   4/5 → $500  × {2,3,5,10}  (Fixed)
+  //   3/5 → $20   × {2,3,5,10}  (Fixed)
+  // ============================================================
+  GAME = {
+    id: "lucky-symbols",
+    name: "Lucky Symbols",
+    tagline: "Choose five lucky symbols from the set of 38. Match the nightly draw — then let the multiplier do its work.",
+    gamePlay: "Choose 5 symbols",
+    pick: 5,
+    setSize: 38,
+    drawLabel: "Draws daily · 10:00 PM",
+    drawHour: 22,
+    price: 5,
+    topPrize: 100000,
+    midPrize: 500,
+    lastMultiplier: 5,
+    lastSymbols: [2, 11, 17, 25, 33],
+    multipliers: [2, 3, 5, 10],
+    // tiers — odds reuse the 5-from-38 "Diamond Draw" combinations from the sheet
+    tiers: [
+      { match:"Match 5 of 5", hits:5, type:"Shared", prize:100000, odds:501942, top:true },
+      { match:"Match 4 of 5", hits:4, type:"Fixed",  prize:500,    odds:73815, mult:true },
+      { match:"Match 3 of 5", hits:3, type:"Fixed",  prize:20,     odds:8436,  mult:true },
+    ],
+  };
+
+  SHAPES = ["circle","square","diamond","triangle","star","pentagon","hexagon","plus"];
+  CLIP = {
+    diamond:"polygon(50% 0%,100% 50%,50% 100%,0% 50%)",
+    triangle:"polygon(50% 6%,96% 92%,4% 92%)",
+    star:"polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)",
+    pentagon:"polygon(50% 0%,100% 38%,82% 100%,18% 100%,0% 38%)",
+    hexagon:"polygon(25% 2%,75% 2%,100% 50%,75% 98%,25% 98%,0% 50%)",
+    plus:"polygon(36% 0,64% 0,64% 36%,100% 36%,100% 64%,64% 64%,64% 100%,36% 100%,36% 64%,0 64%,0 36%,36% 36%)",
+  };
+  COLORS = ["oklch(0.625 0.215 22)","oklch(0.720 0.180 48)","oklch(0.805 0.150 78)","oklch(0.740 0.165 150)","oklch(0.730 0.130 195)","oklch(0.650 0.160 245)","oklch(0.585 0.218 295)","oklch(0.680 0.205 350)"];
+
+  sym(id){ // id 1..38 → {shape,color}
+    const i=id-1;
+    return { shape:this.SHAPES[i % this.SHAPES.length], color:this.COLORS[Math.floor(i/this.SHAPES.length) % this.COLORS.length] };
+  }
+
+  state = { theme:"light", selected:[2,11,25], now:Date.now() };
+
+  applyTheme(t){ document.documentElement.dataset.theme=t; try{localStorage.setItem("ed-lp-theme",t);}catch(e){} }
+  toggleTheme=()=>this.setState(s=>{const t=s.theme==="dark"?"light":"dark";this.applyTheme(t);return{theme:t};});
+
+  componentDidMount(){
+    try{const sv=localStorage.getItem("ed-lp-theme")||"light";this.setState({theme:sv});this.applyTheme(sv);}catch(e){this.applyTheme("light");}
+    this._tick=setInterval(()=>this.setState({now:Date.now()}),1000);
+  }
+  componentWillUnmount(){ clearInterval(this._tick); }
+
+  pad(n){ return String(n).padStart(2,"0"); }
+  money(n){ try{ return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n); }catch(e){ return "$"+n.toLocaleString(); } }
+
+  symBall(id,opts={}){
+    const { size=46, selected=false, picked=false } = opts;
+    const filled = selected || picked; // colored ball + white glyph
+    const c=this.sym(id).color;
+    const base={ position:"relative",flex:"none",display:"inline-grid",placeItems:"center",width:size+"px",height:size+"px",borderRadius:"50%",border:"0",padding:0,cursor:opts.button?"pointer":"default" };
+    if(!filled) return { ...base, background:"var(--surface)", boxShadow:"inset 0 0 0 1.5px var(--border-strong)" };
+    const fill=`radial-gradient(circle at 35% 28%,color-mix(in oklab,${c} 72%,white),${c} 64%,color-mix(in oklab,${c},black 30%))`;
+    let boxShadow="var(--shadow-sm)";
+    if(selected) boxShadow=`0 0 0 3px var(--surface), 0 0 0 6px ${c}, var(--shadow-sm)`;
+    return { ...base, background:fill, boxShadow };
+  }
+  glyph(id,opts={}){
+    const { size=46, selected=false, picked=false } = opts;
+    const filled = selected || picked;
+    const { shape, color } = this.sym(id);
+    const d=Math.round(size*0.5);
+    const st={ display:"block", width:d+"px", height:d+"px", background: filled ? "#fff" : color };
+    if(shape==="circle") st.borderRadius="50%";
+    else if(shape==="square") st.borderRadius="20%";
+    else st.clipPath=this.CLIP[shape];
+    return st;
+  }
+
+  toggle=(n)=>this.setState(s=>{
+    if(s.selected.includes(n)) return { selected:s.selected.filter(x=>x!==n) };
+    if(s.selected.length>=this.GAME.pick) return null;
+    return { selected:[...s.selected,n].sort((a,b)=>a-b) };
+  });
+  quickPick=()=>{
+    const {setSize,pick}=this.GAME;
+    const pool=[]; for(let i=1;i<=setSize;i++) pool.push(i);
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+    this.setState({ selected:pool.slice(0,pick).sort((a,b)=>a-b) });
+  };
+  clearLine=()=>this.setState({selected:[]});
+
+  nextDraw(){ const d=new Date(this.state.now); d.setHours(this.GAME.drawHour,0,0,0); if(d.getTime()<=this.state.now) d.setDate(d.getDate()+1); return d.getTime(); }
+
+  renderVals(){
+    const g=this.GAME, s=this.state;
+    const isDark=s.theme==="dark";
+    const themeIcon=isDark
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    const ms=Math.max(0,this.nextDraw()-s.now); const ss=Math.floor(ms/1000);
+    const countdown=[
+      {label:"Hrs",value:this.pad(Math.floor(ss/3600))},
+      {label:"Min",value:this.pad(Math.floor((ss%3600)/60))},
+      {label:"Sec",value:this.pad(ss%60)},
+    ];
+
+    const lastSymbols=g.lastSymbols.map(id=>({ ballStyle:this.symBall(id,{size:42,picked:true}), glyphStyle:this.glyph(id,{size:42,picked:true}) }));
+
+    const specCell=(last)=>({ padding:"24px 20px", borderRight:last?"none":"1px solid var(--border)" });
+    const specs=[
+      {k:"Game play", v:g.gamePlay, style:specCell(false)},
+      {k:"Symbol set", v:g.setSize+" symbols", style:specCell(false)},
+      {k:"Draw", v:"Daily · 10 PM", style:specCell(false)},
+      {k:"Ticket price", v:this.money(g.price), style:specCell(false)},
+      {k:"Top prize", v:this.money(g.topPrize), style:specCell(true)},
+    ];
+
+    const steps=[
+      {num:"1",title:"Pick 5 symbols",body:"Choose any five from the set of "+g.setSize+" on the board, or tap Quick Pick for a random line.",tint:"var(--violet-500)"},
+      {num:"2",title:"Buy your ticket",body:"Each line costs "+this.money(g.price)+". Add as many lines as you like and check out securely.",tint:"var(--blue-500)"},
+      {num:"3",title:"Multiply your win",body:"Five symbols and a multiplier are drawn at 10 PM. Match three or more — the multiplier boosts the lower tiers.",tint:"var(--green-500)"},
+    ];
+
+    // symbol board
+    const symbols=[]; for(let id=1;id<=g.setSize;id++){ const picked=s.selected.includes(id); symbols.push({ ballStyle:this.symBall(id,{size:46,button:true,selected:picked}), glyphStyle:this.glyph(id,{size:46,selected:picked}), onClick:()=>this.toggle(id) }); }
+
+    // multiplier chip
+    const multChip=(v,small)=>({ display:"inline-grid",placeItems:"center",minWidth:small?"26px":"34px",height:small?"22px":"28px",padding:"0 6px",borderRadius:"var(--radius-pill)",fontFamily:"var(--font-mono)",fontWeight:800,fontSize:small?"11px":"13px",color:"#fff",background:"var(--grad-gold)",boxShadow:"var(--shadow-xs)" });
+
+    // tiers
+    const typeChip=(type)=>({ display:"inline-block", fontWeight:700, fontSize:"12px", padding:"3px 9px", borderRadius:"99px",
+      background: type==="Shared"?"var(--info-subtle)":"var(--bg-subtle)", color: type==="Shared"?"var(--info)":"var(--text-muted)" });
+    const tiers=g.tiers.map(t=>({
+      match:t.match, type:t.type, typeStyle:typeChip(t.type),
+      prize: this.money(t.prize),
+      prizeColor: t.top? "var(--jackpot-text)" : "var(--text-strong)",
+      odds: "1 in "+t.odds.toLocaleString(),
+      mult: t.mult||undefined,
+      noMult: t.mult?undefined:true,
+      multChips: t.mult ? g.multipliers.map(v=>({ label:v+"×", style:multChip(v,true) })) : [],
+      dotStyle:{ width:"10px",height:"10px",borderRadius:"50%",flex:"none",background: t.top?"var(--grad-gold)":"var(--info)" },
+    }));
+
+    // multiplier ladder (4-of-5 payout)
+    const maxAmt=g.midPrize*g.multipliers[g.multipliers.length-1];
+    const multLadder=g.multipliers.map(v=>{
+      const amt=g.midPrize*v;
+      return { chip:v+"×", chipStyle:multChip(v,false), amount:this.money(amt), barW:Math.round(amt/maxAmt*100)+"%" };
+    });
+
+    return {
+      toggleTheme:this.toggleTheme, themeIcon,
+      game:{
+        name:g.name, tagline:g.tagline, setSize:g.setSize, lastMultiplier:g.lastMultiplier,
+        priceLabel:this.money(g.price),
+        topPrizeDisplay:this.money(g.topPrize),
+        topPrizeSub:"Per "+this.money(g.price)+" play · match all five of your symbols in the nightly draw",
+        howTitle:"Play Lucky Symbols in three steps",
+        midPrizeLabel:this.money(g.midPrize),
+        midPrizeMaxLabel:this.money(g.midPrize*10),
+        topMatchLabel:"5-of-5",
+        prizeNote:"Match three or more symbols to win. The 5-of-5 jackpot is shared between that night's winners; the 4/5 and 3/5 prizes are fixed and lifted by the nightly multiplier.",
+        oddsFootnote:"Odds shown are per single 5-symbol line over a set of 38, matched any-order. The multiplier is drawn each night and applies to the 4-of-5 and 3-of-5 tiers only.",
+      },
+      countdown, lastSymbols, specs, steps,
+      symbols,
+      selectedCount:s.selected.length,
+      quickPick:this.quickPick, clearLine:this.clearLine,
+      tiers, multLadder,
+    };
+  }
+}
+</script>
+</body>
+</html>

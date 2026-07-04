@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html{ scroll-behavior:smooth; }
+    body{ margin:0; overflow-x:hidden; }
+    @keyframes l4-pop{ 0%{transform:scale(.6);opacity:0} 60%{transform:scale(1.12)} 100%{transform:scale(1);opacity:1} }
+    .key-btn{ transition:transform .12s cubic-bezier(0.34,1.56,0.64,1), box-shadow .2s, background .15s; }
+    .key-btn:hover{ transform:translateY(-2px); }
+    .key-btn:active{ transform:scale(.9); }
+    .prize-row{ transition:background .15s; }
+    .prize-row:hover{ background:var(--bg-subtle); }
+    *::-webkit-scrollbar{width:8px} *::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+  </style>
+</helmet>
+
+<div style="font-family:var(--font-sans);background:var(--bg-base);color:var(--text);min-height:100vh;">
+
+  <dc-import name="E-Draw Nav" mode="landing" base-path="E-Draw Landing.dc.html" toggle-theme="{{ toggleTheme }}" theme-icon="{{ themeIcon }}" hint-size="100%,64px"></dc-import>
+
+  <!-- ===== HERO ===== -->
+  <header style="position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:var(--surface);padding:112px 40px 56px;">
+    <div style="position:absolute;inset:0;pointer-events:none;">
+      <div style="position:absolute;width:760px;height:520px;border-radius:50%;background:radial-gradient(circle,oklch(0.740 0.165 150 / 0.12) 0%,transparent 70%);left:50%;top:-180px;transform:translateX(-50%);filter:blur(58px);"></div>
+      <div style="position:absolute;width:420px;height:320px;border-radius:50%;background:radial-gradient(circle,oklch(0.805 0.150 78 / 0.14) 0%,transparent 70%);right:4%;bottom:-80px;filter:blur(52px);"></div>
+    </div>
+    <div style="position:relative;max-width:1080px;margin:0 auto;">
+      <a href="E-Draw Landing.dc.html#games" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-muted);text-decoration:none;margin-bottom:22px;" style-hover="color:var(--brand)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        All games
+      </a>
+      <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;">
+        <!-- Left: title + top prize -->
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;">
+            <span style="display:inline-flex;align-items:center;gap:7px;background:var(--win-subtle);color:var(--win-text);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:var(--radius-pill);">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              Hourly Draw
+            </span>
+            <span style="font-size:12px;font-weight:700;color:var(--text-muted);">{{ game.drawLabel }}</span>
+          </div>
+          <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(36px,5vw,56px);letter-spacing:-.03em;color:var(--text-strong);margin:0 0 8px;line-height:1.02;">{{ game.name }}</h1>
+          <p style="font-size:17px;color:var(--text-muted);line-height:1.6;margin:0 0 24px;max-width:440px;">{{ game.tagline }}</p>
+          <div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Top prize · exact match</div>
+          <div style="font-family:var(--font-display);font-weight:800;font-size:clamp(44px,6vw,68px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px oklch(0.805 0.150 78 / 0.35));margin-bottom:8px;">{{ game.topPrizeDisplay }}</div>
+          <div style="font-size:14px;color:var(--text-muted);margin-bottom:28px;">{{ game.topPrizeSub }}</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="jp-btn jp-btn--jackpot jp-btn--lg" href="E-Draw Play Treasury.dc.html">Play now · {{ game.priceLabel }}</a>
+            <a class="jp-btn jp-btn--secondary jp-btn--lg" href="#how">How it works</a>
+          </div>
+        </div>
+        <!-- Right: countdown + last result -->
+        <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-2xl);box-shadow:var(--shadow-lg);padding:28px;">
+          <div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);text-align:center;margin-bottom:14px;">Next hourly draw in</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-bottom:24px;">
+            <sc-for list="{{ countdown }}" as="u" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:5px;">
+                <span style="font-family:var(--font-mono);font-weight:700;font-size:30px;background:var(--surface-sunken);color:var(--text-strong);padding:10px 12px;border-radius:var(--radius-md);min-width:1.7em;text-align:center;font-variant-numeric:tabular-nums;line-height:1;">{{ u.value }}</span>
+                <span style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);">{{ u.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="border-top:1px dashed var(--border-strong);padding-top:20px;">
+            <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-align:center;margin-bottom:12px;">Last winning number · {{ game.lastDrawLabel }}</div>
+            <div style="display:flex;gap:10px;justify-content:center;">
+              <sc-for list="{{ lastDigits }}" as="d" hint-placeholder-count="4">
+                <span style="{{ d.style }}">{{ d.label }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SPEC STRIP ===== -->
+  <div style="background:var(--bg-subtle);border-bottom:1px solid var(--border);">
+    <div style="max-width:1080px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(5,1fr);">
+      <sc-for list="{{ specs }}" as="s" hint-placeholder-count="5">
+        <div style="{{ s.style }}">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px;">{{ s.k }}</div>
+          <div style="font-size:17px;font-weight:800;color:var(--text-strong);">{{ s.v }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ===== HOW TO PLAY ===== -->
+  <section id="how" style="max-width:1080px;margin:0 auto;padding:72px 40px 56px;scroll-margin-top:80px;">
+    <div style="text-align:center;margin-bottom:44px;">
+      <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:12px;">How to play</span>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;color:var(--text-strong);margin:0;">{{ game.howTitle }}</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+        <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:26px;">
+          <div style="width:44px;height:44px;border-radius:var(--radius-md);background:{{ st.tint }};color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:20px;margin-bottom:16px;">{{ st.num }}</div>
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--text-strong);margin:0 0 6px;">{{ st.title }}</h3>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0;">{{ st.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== TRY IT: DIGIT PICKER ===== -->
+  <section style="max-width:1080px;margin:0 auto;padding:0 40px 56px;">
+    <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:32px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px;">
+        <div>
+          <h3 style="font-family:var(--font-display);font-weight:800;font-size:21px;color:var(--text-strong);margin:0 0 4px;">Build your number</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin:0;">Tap to set each of your <b style="color:var(--text-strong);">4 digits</b> · <b style="color:var(--brand);">{{ filledCount }}/4</b> chosen</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="jp-btn jp-btn--secondary jp-btn--sm" onClick="{{ quickPick }}">Quick Pick</button>
+          <button class="jp-btn jp-btn--ghost jp-btn--sm" onClick="{{ clearLine }}">Clear</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:center;">
+        <!-- Slot display -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;background:var(--surface-sunken);border-radius:var(--radius-lg);box-shadow:var(--shadow-inset);padding:32px 24px;">
+          <div style="display:flex;gap:12px;">
+            <sc-for list="{{ slots }}" as="sl" hint-placeholder-count="4">
+              <button onClick="{{ sl.onClick }}" style="{{ sl.style }}">{{ sl.label }}</button>
+            </sc-for>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-faint);font-weight:600;">{{ slotHint }}</div>
+        </div>
+        <!-- Keypad -->
+        <div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;">
+            <sc-for list="{{ keys }}" as="k" hint-placeholder-count="10">
+              <button class="key-btn" onClick="{{ k.onClick }}" style="{{ k.style }}">{{ k.label }}</button>
+            </sc-for>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);margin:16px 0 0;line-height:1.55;">Each digit is <b style="color:var(--text-strong);">0–9</b>, so every line is a number from <b style="color:var(--text-strong);">0000</b> to <b style="color:var(--text-strong);">9999</b>. Position matters — your digits must match the draw <b style="color:var(--win-text);">in order</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRIZE TIERS ===== -->
+  <section style="background:var(--bg-subtle);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:72px 40px;">
+    <div style="max-width:1080px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:44px;">
+        <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:12px;">Prizes &amp; odds</span>
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 10px;">Fixed prizes, every hour</h2>
+        <p style="font-size:15px;color:var(--text-muted);max-width:540px;margin:0 auto;">{{ game.prizeNote }}</p>
+      </div>
+      <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1.5fr 1.2fr 1fr 1fr;padding:16px 24px;background:var(--surface-sunken);border-bottom:1px solid var(--border);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);">
+          <span>Match</span><span>Positions</span><span style="text-align:right;">Prize</span><span style="text-align:right;">Odds</span>
+        </div>
+        <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="3">
+          <div class="prize-row" style="display:grid;grid-template-columns:1.5fr 1.2fr 1fr 1fr;padding:18px 24px;border-bottom:1px solid var(--border);align-items:center;">
+            <span style="display:flex;align-items:center;gap:11px;font-weight:700;color:var(--text-strong);font-size:15px;">
+              <span style="{{ t.dotStyle }}"></span>{{ t.match }}
+            </span>
+            <span style="display:flex;gap:6px;">
+              <sc-for list="{{ t.positions }}" as="p" hint-placeholder-count="4">
+                <span style="{{ p.style }}"></span>
+              </sc-for>
+            </span>
+            <span style="text-align:right;font-family:var(--font-mono);font-weight:700;font-size:17px;color:{{ t.prizeColor }};font-variant-numeric:tabular-nums;">{{ t.prize }}</span>
+            <span style="text-align:right;font-size:13px;color:var(--text-muted);font-family:var(--font-mono);font-variant-numeric:tabular-nums;">{{ t.odds }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-faint);text-align:center;margin:18px auto 0;max-width:560px;line-height:1.6;">{{ game.oddsFootnote }}</p>
+    </div>
+  </section>
+
+  <!-- ===== HOURLY CADENCE ===== -->
+  <section style="max-width:1080px;margin:0 auto;padding:72px 40px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+      <div>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--win-text);display:block;margin-bottom:14px;">Around the clock</span>
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 16px;">A fresh draw every single hour</h2>
+        <p style="font-size:16px;color:var(--text-muted);line-height:1.75;margin:0 0 14px;">Lucky 4 Cash runs <b style="color:var(--text-strong);">24 draws a day</b>, on the hour, every hour. There's no waiting for a weekend jackpot — pick your four digits, lock in a line, and you could be checking a result within the hour.</p>
+        <p style="font-size:16px;color:var(--text-muted);line-height:1.75;margin:0;">Prizes are <b style="color:var(--text-strong);">fixed</b>: there's no pool to share and no rollover. If your number hits, you win the full amount — and if it comes up across several of your lines, you win on every one.</p>
+      </div>
+      <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:8px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);padding:14px 18px 8px;">Upcoming draws today</div>
+        <sc-for list="{{ schedule }}" as="d" hint-placeholder-count="5">
+          <div style="display:flex;align-items:center;gap:14px;padding:13px 18px;border-top:1px solid var(--border);">
+            <span style="{{ d.dotStyle }}"></span>
+            <span style="font-family:var(--font-mono);font-weight:700;font-size:15px;color:var(--text-strong);font-variant-numeric:tabular-nums;">{{ d.time }}</span>
+            <span style="flex:1;"></span>
+            <span style="font-size:12px;font-weight:700;color:{{ d.tagColor }};background:{{ d.tagBg }};padding:4px 10px;border-radius:var(--radius-pill);">{{ d.tag }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section style="padding:80px 40px;background:var(--grad-jackpot);position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(255,255,255,.12),transparent 50%);pointer-events:none;"></div>
+    <div style="max-width:640px;margin:0 auto;text-align:center;position:relative;">
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(30px,4vw,46px);letter-spacing:-.02em;color:#fff;margin:0 0 16px;text-shadow:0 2px 12px rgba(0,0,0,.15);">Feeling lucky this hour?</h2>
+      <p style="font-size:17px;color:rgba(255,255,255,.9);margin:0 0 32px;line-height:1.6;">Four digits, two dollars, and a draw on the hour. {{ game.name }} is ready when you are.</p>
+      <a class="jp-btn jp-btn--lg" style="--_bg:#fff;--_fg:var(--violet-700);--_sh:var(--shadow-lg);font-weight:800;" href="E-Draw Play Treasury.dc.html">Play {{ game.name }} →</a>
+    </div>
+  </section>
+
+  <dc-import name="E-Draw Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900},&quot;rainbowDigits&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;scheduleCount&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:5,&quot;min&quot;:3,&quot;max&quot;:8,&quot;tsType&quot;:&quot;number&quot;}}">
+class Component extends DCLogic {
+  // ============================================================
+  // GAME DATA — Lucky 4 Cash (Game #5 from the EDraw sheet).
+  // A "Pick 4" digit game: choose 4 digits (0-9 each → 0000-9999),
+  // drawn EVERY HOUR, with FIXED, positional (exact-order) prizes.
+  // No progressive jackpot, no shared pools.
+  // ============================================================
+  GAME = {
+    id: "lucky-4-cash",
+    name: "Lucky 4 Cash",
+    tagline: "Pick four digits, 0 to 9. Match the hourly draw in order and the fixed cash is yours — no waiting, no sharing.",
+    gamePlay: "Choose 4 digits",
+    digits: 4,
+    drawLabel: "Draws every hour, on the hour",
+    price: 2,
+    topPrize: 2500,
+    lastDrawLabel: "Today · 2:00 PM",
+    lastNumber: [7, 3, 0, 5],
+    // Prize tiers — exact, positional matches. `cover` = how many of the
+    // 4 positions (from the right) must match exactly. All FIXED.
+    tiers: [
+      { match: "Match all 4 (exact)", cover: 4, prize: 2500, odds: 10000, top: true },
+      { match: "Match last 3 digits", cover: 3, prize: 50,   odds: 1000 },
+      { match: "Match last 2 digits", cover: 2, prize: 5,    odds: 100 },
+    ],
+  };
+
+  state = { theme: "light", digits: [7, 3, 0], now: Date.now() };
+
+  applyTheme(t){ document.documentElement.dataset.theme=t; try{localStorage.setItem("ed-lp-theme",t);}catch(e){} }
+  toggleTheme=()=>this.setState(s=>{const t=s.theme==="dark"?"light":"dark";this.applyTheme(t);return{theme:t};});
+
+  componentDidMount(){
+    try{const sv=localStorage.getItem("ed-lp-theme")||"light";this.setState({theme:sv});this.applyTheme(sv);}catch(e){this.applyTheme("light");}
+    this._tick=setInterval(()=>this.setState({now:Date.now()}),1000);
+  }
+  componentWillUnmount(){ clearInterval(this._tick); }
+
+  pad(n){ return String(n).padStart(2,"0"); }
+  HUES=["oklch(0.625 0.215 22)","oklch(0.720 0.180 48)","oklch(0.805 0.150 78)","oklch(0.740 0.165 150)","oklch(0.650 0.160 245)","oklch(0.585 0.218 295)","oklch(0.680 0.205 350)"];
+  // one hue per of the 4 positions, evenly spread across the accent rainbow
+  posHue(i){ const map=[ "oklch(0.680 0.205 350)", "oklch(0.585 0.218 295)", "oklch(0.650 0.160 245)", "oklch(0.740 0.165 150)" ]; return map[i%4]; }
+  money(n){ try{ return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n); }catch(e){ return "$"+n.toLocaleString(); } }
+
+  // ---- styling helpers ----
+  digitTile(label, i, opts={}){
+    const { active=false, filled=true, size=60 } = opts;
+    const rainbow = this.props.rainbowDigits ?? true;
+    const c = rainbow ? this.posHue(i) : "var(--amber-500)";
+    const base={ flex:"none",display:"inline-grid",placeItems:"center",width:size+"px",height:(size*1.18)+"px",borderRadius:"var(--radius-md)",border:"0",padding:0,fontFamily:"var(--font-display)",fontWeight:800,fontSize:(size*0.56)+"px",fontVariantNumeric:"tabular-nums",cursor:"pointer",lineHeight:1 };
+    if(!filled){
+      return { ...base, background:"var(--surface)", color:"var(--text-faint)", boxShadow: active ? "inset 0 0 0 2px var(--brand), 0 0 0 4px var(--ring)" : "inset 0 0 0 1.5px var(--border-strong)" };
+    }
+    const fill=`radial-gradient(circle at 35% 24%,color-mix(in oklab,${c} 72%,white),${c} 62%,color-mix(in oklab,${c},black 30%))`;
+    return { ...base, background:fill, color:"#fff", textShadow:"0 1px 2px rgba(0,0,0,.28)", boxShadow:"var(--shadow-sm)" };
+  }
+  resultTile(label,i){
+    const c=this.posHue(i);
+    const fill=`radial-gradient(circle at 35% 24%,color-mix(in oklab,${c} 72%,white),${c} 62%,color-mix(in oklab,${c},black 30%))`;
+    return { flex:"none",display:"inline-grid",placeItems:"center",width:"46px",height:"54px",borderRadius:"var(--radius-md)",fontFamily:"var(--font-display)",fontWeight:800,fontSize:"26px",fontVariantNumeric:"tabular-nums",background:fill,color:"#fff",textShadow:"0 1px 2px rgba(0,0,0,.28)",boxShadow:"var(--shadow-sm)",lineHeight:1 };
+  }
+  keyStyle(){
+    return { display:"inline-grid",placeItems:"center",height:"56px",borderRadius:"var(--radius-md)",border:"0",fontFamily:"var(--font-display)",fontWeight:800,fontSize:"24px",fontVariantNumeric:"tabular-nums",cursor:"pointer",background:"var(--surface)",color:"var(--text-strong)",boxShadow:"inset 0 0 0 1.5px var(--border)" };
+  }
+
+  // ---- picker interactions ----
+  pushDigit=(d)=>this.setState(s=>{
+    if(s.digits.length>=this.GAME.digits) return null;
+    return { digits:[...s.digits, d] };
+  });
+  clearSlot=(i)=>this.setState(s=>{ const arr=s.digits.slice(0,i); return { digits:arr }; });
+  quickPick=()=>this.setState({ digits:Array.from({length:this.GAME.digits},()=>Math.floor(Math.random()*10)) });
+  clearLine=()=>this.setState({ digits:[] });
+
+  // next draw = top of the next hour
+  nextDraw(){ const d=new Date(this.state.now); d.setHours(d.getHours()+1,0,0,0); return d.getTime(); }
+  fmtTime(d){ let h=d.getHours(); const ap=h>=12?"PM":"AM"; h=h%12; if(h===0)h=12; return h+":00 "+ap; }
+
+  renderVals(){
+    const g=this.GAME, s=this.state;
+    const isDark=s.theme==="dark";
+    const themeIcon=isDark
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    // countdown to top of next hour (Min / Sec only matter, but show Hrs too for completeness)
+    const ms=Math.max(0,this.nextDraw()-s.now); const ss=Math.floor(ms/1000);
+    const countdown=[
+      {label:"Hrs",value:this.pad(Math.floor(ss/3600))},
+      {label:"Min",value:this.pad(Math.floor((ss%3600)/60))},
+      {label:"Sec",value:this.pad(ss%60)},
+    ];
+
+    const lastDigits=g.lastNumber.map((n,i)=>({ label:String(n), style:this.resultTile(String(n),i) }));
+
+    // spec strip
+    const specCell=(last)=>({ padding:"24px 20px", borderRight:last?"none":"1px solid var(--border)" });
+    const specs=[
+      {k:"Game play", v:g.gamePlay, style:specCell(false)},
+      {k:"Number range", v:"0000–9999", style:specCell(false)},
+      {k:"Draw", v:"Hourly", style:specCell(false)},
+      {k:"Ticket price", v:this.money(g.price), style:specCell(false)},
+      {k:"Top prize", v:this.money(g.topPrize), style:specCell(true)},
+    ];
+
+    // how-to steps
+    const steps=[
+      {num:"1",title:"Pick 4 digits",body:"Choose a digit from 0 to 9 for each of the four positions, or tap Quick Pick for a random number.",tint:"var(--violet-500)"},
+      {num:"2",title:"Buy your ticket",body:"Each line costs "+this.money(g.price)+". Add as many numbers as you like and check out securely.",tint:"var(--blue-500)"},
+      {num:"3",title:"Win on the hour",body:"A new number is drawn every hour. Match it in order and your fixed cash lands straight in your wallet.",tint:"var(--green-500)"},
+    ];
+
+    // ---- digit picker ----
+    const slots=[];
+    for(let i=0;i<g.digits;i++){
+      const filled = i < s.digits.length;
+      const active = i === s.digits.length;
+      slots.push({
+        label: filled ? String(s.digits[i]) : "–",
+        style: this.digitTile(filled?String(s.digits[i]):"–", i, { filled, active }),
+        onClick: filled ? (()=>this.clearSlot(i)) : (()=>{}),
+      });
+    }
+    const filledCount=s.digits.length;
+    const slotHint = filledCount===0 ? "Tap a number below to set the first digit"
+      : filledCount<g.digits ? "Tap a filled digit to clear it from there"
+      : "Your number is set — tap a digit to change it";
+
+    const keys=[];
+    for(let d=0;d<=9;d++) keys.push({ label:String(d), style:this.keyStyle(), onClick:()=>this.pushDigit(d) });
+
+    // ---- prize tiers (positional) ----
+    const posDot=(on,i)=>({
+      width:"15px",height:"18px",borderRadius:"4px",flex:"none",
+      background: on ? this.posHue(i) : "transparent",
+      boxShadow: on ? "var(--shadow-xs)" : "inset 0 0 0 1.5px var(--border-strong)",
+    });
+    const oddsLabel=(o)=>"1 in "+o.toLocaleString();
+    const tiers=g.tiers.map(t=>{
+      const positions=[];
+      for(let i=0;i<g.digits;i++){ const on = i >= (g.digits - t.cover); positions.push({ style:posDot(on,i) }); }
+      return {
+        match:t.match,
+        positions,
+        prize:this.money(t.prize),
+        prizeColor: t.top? "var(--jackpot-text)" : "var(--win-text)",
+        odds: oddsLabel(t.odds),
+        dotStyle:{ width:"10px",height:"10px",borderRadius:"50%",flex:"none",background: t.top?"var(--grad-gold)":"var(--win)" },
+      };
+    });
+
+    // ---- hourly schedule ----
+    const count = Math.max(3, Math.min(8, this.props.scheduleCount ?? 5));
+    const nextTop=new Date(this.nextDraw());
+    const schedule=[];
+    for(let i=0;i<count;i++){
+      const d=new Date(nextTop.getTime()+i*3600000);
+      const next = i===0;
+      schedule.push({
+        time:this.fmtTime(d),
+        tag: next ? "Next draw" : "Open",
+        tagColor: next ? "var(--win-text)" : "var(--text-muted)",
+        tagBg: next ? "var(--win-subtle)" : "var(--bg-subtle)",
+        dotStyle:{ width:"9px",height:"9px",borderRadius:"50%",flex:"none",background: next ? "var(--win)" : "var(--border-strong)" },
+      });
+    }
+
+    return {
+      toggleTheme:this.toggleTheme, themeIcon,
+      game:{
+        name:g.name, tagline:g.tagline, drawLabel:g.drawLabel, lastDrawLabel:g.lastDrawLabel,
+        priceLabel:this.money(g.price),
+        topPrizeDisplay:this.money(g.topPrize),
+        topPrizeSub:"Per "+this.money(g.price)+" play · match all four digits in exact order",
+        howTitle:"Play Lucky 4 Cash in three steps",
+        prizeNote:"Match more positions to win more. Every prize is a fixed amount — no shared pools, no rollover, and you win on every line that hits.",
+        oddsFootnote:"Odds shown are per single line for a straight (exact-order) match. Lower tiers match the final digits of the draw, counting from the right.",
+      },
+      countdown, lastDigits, specs, steps,
+      slots, filledCount, slotHint, keys,
+      quickPick:this.quickPick, clearLine:this.clearLine,
+      tiers, schedule,
+    };
+  }
+}
+</script>
+</body>
+</html>

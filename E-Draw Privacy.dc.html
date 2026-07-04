@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html{ scroll-behavior:smooth; }
+    body{ margin:0; overflow-x:hidden; }
+    .legal-body h2{ font-family:var(--font-display); font-weight:800; font-size:24px; letter-spacing:-.01em; color:var(--text-strong); margin:0 0 14px; scroll-margin-top:96px; }
+    .legal-body h3{ font-family:var(--font-display); font-weight:700; font-size:17px; color:var(--text-strong); margin:22px 0 8px; }
+    .legal-body p{ font-size:15.5px; line-height:1.75; color:var(--text-muted); margin:0 0 14px; }
+    .legal-body ul{ margin:0 0 14px; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:9px; }
+    .legal-body li{ font-size:15.5px; line-height:1.65; color:var(--text-muted); padding-left:26px; position:relative; }
+    .legal-body li::before{ content:""; position:absolute; left:4px; top:9px; width:6px; height:6px; border-radius:50%; background:var(--brand); }
+    .legal-body strong{ color:var(--text-strong); font-weight:600; }
+    .legal-body a{ color:var(--brand); text-decoration:none; }
+    .legal-body a:hover{ text-decoration:underline; }
+    .legal-section{ padding:30px 0; border-bottom:1px solid var(--border); }
+    .legal-section:last-child{ border-bottom:0; }
+    .toc-link{ display:block; padding:7px 14px; border-radius:var(--radius-sm); font-size:13.5px; font-weight:600; color:var(--text-muted); text-decoration:none; border-left:2px solid transparent; transition:color .18s, background .18s, border-color .18s; cursor:pointer; }
+    .toc-link:hover{ color:var(--text-strong); background:var(--bg-subtle); }
+  </style>
+</helmet>
+
+<div style="font-family:var(--font-sans);background:var(--bg-base);color:var(--text);min-height:100vh;">
+
+  <dc-import name="E-Draw Nav" mode="landing" base-path="E-Draw Landing.dc.html" toggle-theme="{{ toggleTheme }}" theme-icon="{{ themeIcon }}" hint-size="100%,64px"></dc-import>
+
+  <!-- Header band -->
+  <header style="position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:var(--surface);padding:120px 40px 48px;">
+    <div style="position:absolute;inset:0;pointer-events:none;">
+      <div style="position:absolute;width:600px;height:400px;border-radius:50%;background:radial-gradient(circle,oklch(0.585 0.218 295 / 0.10) 0%,transparent 70%);right:-80px;top:-120px;filter:blur(50px);"></div>
+    </div>
+    <div style="position:relative;max-width:1080px;margin:0 auto;">
+      <a href="E-Draw Landing.dc.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-muted);text-decoration:none;margin-bottom:18px;" style-hover="color:var(--brand)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to home
+      </a>
+      <span style="display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:12px;">Legal</span>
+      <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(36px,5vw,52px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 16px;">Privacy Policy</h1>
+      <p style="font-size:17px;color:var(--text-muted);max-width:620px;line-height:1.65;margin:0 0 20px;">This policy explains what personal information E-Draw collects, how we use and protect it, and the choices and rights you have. Please read it carefully.</p>
+      <div style="display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--text-faint);background:var(--bg-subtle);border:1px solid var(--border);padding:7px 14px;border-radius:var(--radius-pill);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Last updated: 21 June 2026
+      </div>
+    </div>
+  </header>
+
+  <!-- Body: TOC + content -->
+  <div style="max-width:1080px;margin:0 auto;padding:48px 40px 80px;display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:start;">
+
+    <!-- TOC -->
+    <aside style="position:sticky;top:88px;align-self:start;">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);padding:0 14px;margin-bottom:10px;">On this page</div>
+      <nav style="display:flex;flex-direction:column;gap:2px;">
+        <sc-for list="{{ toc }}" as="t" hint-placeholder-count="11">
+          <a href="{{ t.href }}" class="toc-link" style="{{ t.style }}">{{ t.title }}</a>
+        </sc-for>
+      </nav>
+    </aside>
+
+    <!-- Content -->
+    <div class="legal-body">
+
+      <section id="intro" class="legal-section">
+        <h2>1. Introduction</h2>
+        <p>E-Draw ("we", "us", or "our") operates an online lottery platform where players purchase tickets and participate in number-based draws. We are committed to protecting your privacy and handling your personal data transparently and lawfully.</p>
+        <p>This Privacy Policy applies to all visitors and registered players of the E-Draw website and services. By creating an account or using our services, you acknowledge that you have read and understood this policy.</p>
+      </section>
+
+      <section id="collect" class="legal-section">
+        <h2>2. Information we collect</h2>
+        <p>We collect information you provide directly, information generated through your use of E-Draw, and information from third parties where permitted by law.</p>
+        <h3>Information you provide</h3>
+        <ul>
+          <li><strong>Account details</strong> — full name, email address, phone number, and password.</li>
+          <li><strong>Identity &amp; verification</strong> — date of birth, government ID, and proof of address, used to confirm you are 18+ and to meet anti-money-laundering obligations.</li>
+          <li><strong>Payment information</strong> — billing details and transaction records. Card data is processed by certified payment providers; we do not store full card numbers.</li>
+        </ul>
+        <h3>Information collected automatically</h3>
+        <ul>
+          <li><strong>Gameplay data</strong> — tickets purchased, numbers selected, draws entered, and winnings.</li>
+          <li><strong>Technical &amp; usage data</strong> — IP address, device and browser type, pages viewed, and interactions with our services.</li>
+          <li><strong>Cookies &amp; similar technologies</strong> — as described in Section 6.</li>
+        </ul>
+      </section>
+
+      <section id="use" class="legal-section">
+        <h2>3. How we use your information</h2>
+        <ul>
+          <li>To create and administer your account and process ticket purchases.</li>
+          <li>To run draws, determine results, and pay out prizes.</li>
+          <li>To verify your identity and age, and to prevent fraud and underage play.</li>
+          <li>To comply with legal, regulatory, and licensing obligations.</li>
+          <li>To send transactional messages (results, payments, security alerts) and, where you consent, marketing communications.</li>
+          <li>To improve and secure our services and support responsible-gaming tools.</li>
+        </ul>
+      </section>
+
+      <section id="legal-basis" class="legal-section">
+        <h2>4. Legal bases for processing</h2>
+        <p>Where applicable data-protection law requires it, we rely on the following legal bases: performance of our contract with you; compliance with legal obligations (including gambling regulation and AML rules); our legitimate interests in operating and securing the platform; and your consent, which you may withdraw at any time for processing based on it.</p>
+      </section>
+
+      <section id="sharing" class="legal-section">
+        <h2>5. Sharing &amp; disclosure</h2>
+        <p>We do not sell your personal data. We share it only as needed:</p>
+        <ul>
+          <li><strong>Service providers</strong> — payment processors, identity-verification, cloud hosting, and analytics partners, bound by confidentiality and data-processing terms.</li>
+          <li><strong>Regulators &amp; authorities</strong> — gambling commissions, tax, and law-enforcement bodies where legally required.</li>
+          <li><strong>Corporate transactions</strong> — in connection with a merger, acquisition, or asset sale, subject to this policy.</li>
+        </ul>
+      </section>
+
+      <section id="cookies" class="legal-section">
+        <h2>6. Cookies &amp; tracking</h2>
+        <p>We use essential cookies to keep you signed in and secure your session, and optional analytics cookies to understand how the platform is used. You can manage non-essential cookies through your browser settings or our cookie banner. Disabling essential cookies may prevent parts of E-Draw from working.</p>
+      </section>
+
+      <section id="retention" class="legal-section">
+        <h2>7. Data retention</h2>
+        <p>We retain your personal data for as long as your account is active and thereafter for the period required to meet legal, regulatory, financial, and dispute-resolution obligations — typically a minimum of five years for transaction and verification records under gambling and AML rules.</p>
+      </section>
+
+      <section id="rights" class="legal-section">
+        <h2>8. Your rights</h2>
+        <p>Subject to your jurisdiction, you may have the right to:</p>
+        <ul>
+          <li>Access a copy of the personal data we hold about you.</li>
+          <li>Request correction of inaccurate or incomplete data.</li>
+          <li>Request erasure of your data, where no legal obligation requires us to keep it.</li>
+          <li>Object to or restrict certain processing, and withdraw consent.</li>
+          <li>Request portability of data you provided to us.</li>
+        </ul>
+        <p>To exercise any of these rights, contact us using the details in Section 12.</p>
+      </section>
+
+      <section id="security" class="legal-section">
+        <h2>9. Security</h2>
+        <p>We protect your data with encryption in transit, access controls, network safeguards, and segregated handling of payment information by certified providers. No system is completely secure, but we continuously review and improve our measures, and we will notify you and regulators of any qualifying data breach as required by law.</p>
+      </section>
+
+      <section id="age" class="legal-section">
+        <h2>10. Age restriction</h2>
+        <p>E-Draw is strictly for adults aged <strong>18 or older</strong>. We verify age during registration and may request further proof at any time. Accounts found to belong to minors are closed, and any associated activity is voided.</p>
+      </section>
+
+      <section id="transfers" class="legal-section">
+        <h2>11. International transfers</h2>
+        <p>Your data may be processed in countries other than your own. Where we transfer data internationally, we use appropriate safeguards — such as standard contractual clauses — to ensure it remains protected to the standard described in this policy.</p>
+      </section>
+
+      <section id="changes" class="legal-section">
+        <h2>12. Changes &amp; contact</h2>
+        <p>We may update this Privacy Policy from time to time. Material changes will be notified by email or an in-app notice, and the "Last updated" date above will change. Continued use of E-Draw after an update constitutes acceptance of the revised policy.</p>
+        <p>Questions about this policy or your data? Contact our Data Protection Officer at <a href="mailto:privacy@edraw.example">privacy@edraw.example</a>.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <dc-import name="E-Draw Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { theme: "light", active: "intro" };
+
+  SECTIONS = [
+    { id: "intro",       title: "1. Introduction" },
+    { id: "collect",     title: "2. Information we collect" },
+    { id: "use",         title: "3. How we use it" },
+    { id: "legal-basis", title: "4. Legal bases" },
+    { id: "sharing",     title: "5. Sharing & disclosure" },
+    { id: "cookies",     title: "6. Cookies & tracking" },
+    { id: "retention",   title: "7. Data retention" },
+    { id: "rights",      title: "8. Your rights" },
+    { id: "security",    title: "9. Security" },
+    { id: "age",         title: "10. Age restriction" },
+    { id: "transfers",   title: "11. International transfers" },
+    { id: "changes",     title: "12. Changes & contact" },
+  ];
+
+  applyTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem("ed-lp-theme", t); } catch(e){} }
+  toggleTheme = () => this.setState(s => { const t = s.theme === "dark" ? "light" : "dark"; this.applyTheme(t); return { theme: t }; });
+
+  componentDidMount() {
+    try {
+      const saved = localStorage.getItem("ed-lp-theme") || "light";
+      this.setState({ theme: saved });
+      this.applyTheme(saved);
+    } catch(e) { this.applyTheme("light"); }
+
+    // Scrollspy
+    this._obs = new IntersectionObserver((entries) => {
+      const visible = entries.filter(e => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) this.setState({ active: visible[0].target.id });
+    }, { rootMargin: "-88px 0px -65% 0px", threshold: 0 });
+    this.SECTIONS.forEach(s => { const el = document.getElementById(s.id); if (el) this._obs.observe(el); });
+  }
+  componentWillUnmount() { if (this._obs) this._obs.disconnect(); }
+
+  renderVals() {
+    const isDark = this.state.theme === "dark";
+    const themeIcon = isDark
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    const toc = this.SECTIONS.map(s => {
+      const on = this.state.active === s.id;
+      return {
+        title: s.title,
+        href: "#" + s.id,
+        style: on
+          ? { color: "var(--brand)", background: "var(--brand-subtle)", borderLeftColor: "var(--brand)" }
+          : {},
+      };
+    });
+
+    return { toggleTheme: this.toggleTheme, themeIcon, toc };
+  }
+}
+</script>
+</body>
+</html>

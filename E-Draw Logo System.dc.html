@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{ margin:0; }
+    .sec-label{ font-family:var(--font-mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--brand); font-weight:700; }
+    .card{ background:#fff; border:1px solid var(--neutral-200); border-radius:14px; }
+    .cap{ font-family:var(--font-mono); font-size:11px; letter-spacing:.04em; color:var(--text-faint); }
+  </style>
+</helmet>
+
+<div style="font-family:var(--font-sans);background:#ECEAE4;min-height:100vh;box-sizing:border-box;padding:64px 40px 96px;color:var(--text);">
+  <div style="max-width:1080px;margin:0 auto;">
+
+    <!-- ===== Header ===== -->
+    <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint);margin-bottom:16px;">Brand identity · Logo system</div>
+    <div style="display:flex;align-items:center;gap:18px;margin-bottom:14px;">
+      <dc-import name="TicketEMark" h="{{ 52 }}" tone="full" hint-size="73px,52px"></dc-import>
+      <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(34px,4.4vw,46px);letter-spacing:-.03em;color:var(--text-strong);margin:0;">The Ticket-E</h1>
+    </div>
+    <p style="font-size:16px;color:var(--text-muted);line-height:1.65;max-width:620px;margin:0 0 56px;">The mark fuses the letter <b>E</b> with a lottery ticket — tear notches, a dashed perforation, and a tear-off stub. Built as one scalable SVG so every lockup, color treatment and size below derives from the same geometry.</p>
+
+    <!-- ===== Primary lockup ===== -->
+    <div class="sec-label" style="margin-bottom:18px;">01 — Primary lockup</div>
+    <div class="card" style="padding:64px;display:grid;place-items:center;margin-bottom:18px;">
+      <div style="display:inline-flex;align-items:center;gap:20px;">
+        <dc-import name="TicketEMark" h="{{ 64 }}" tone="full" hint-size="90px,64px"></dc-import>
+        <span style="font-family:var(--font-display);font-weight:800;font-size:54px;letter-spacing:-.03em;color:var(--text-strong);">E-Draw</span>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.6;max-width:620px;margin:0 0 56px;">The horizontal lockup is the default. Mark and wordmark share a baseline; the gap equals roughly one notch-width. Use this wherever space allows — site header, marketing, documents.</p>
+
+    <!-- ===== Lockup variants ===== -->
+    <div class="sec-label" style="margin-bottom:18px;">02 — Lockup variants</div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:14px;">
+      <div class="card" style="padding:40px;display:flex;flex-direction:column;align-items:center;gap:20px;min-height:150px;justify-content:center;">
+        <div style="display:inline-flex;align-items:center;gap:14px;">
+          <dc-import name="TicketEMark" h="{{ 40 }}" tone="full" hint-size="56px,40px"></dc-import>
+          <span style="font-family:var(--font-display);font-weight:800;font-size:34px;letter-spacing:-.03em;color:var(--text-strong);">E-Draw</span>
+        </div>
+        <span class="cap">Horizontal</span>
+      </div>
+      <div class="card" style="padding:40px;display:flex;flex-direction:column;align-items:center;gap:20px;min-height:150px;justify-content:center;">
+        <div style="display:inline-flex;flex-direction:column;align-items:center;gap:12px;">
+          <dc-import name="TicketEMark" h="{{ 46 }}" tone="full" hint-size="64px,46px"></dc-import>
+          <span style="font-family:var(--font-display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--text-strong);">E-Draw</span>
+        </div>
+        <span class="cap">Stacked</span>
+      </div>
+      <div class="card" style="padding:40px;display:flex;flex-direction:column;align-items:center;gap:20px;min-height:150px;justify-content:center;">
+        <dc-import name="TicketEMark" h="{{ 52 }}" tone="full" hint-size="73px,52px"></dc-import>
+        <span class="cap">Mark only</span>
+      </div>
+      <div class="card" style="padding:40px;display:flex;flex-direction:column;align-items:center;gap:20px;min-height:150px;justify-content:center;">
+        <span style="font-family:var(--font-display);font-weight:800;font-size:40px;letter-spacing:-.03em;color:var(--text-strong);">E-Draw</span>
+        <span class="cap">Wordmark only</span>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.6;max-width:620px;margin:0 0 56px;">Stack when the layout is narrow or vertical. Use the mark alone for avatars, app tiles and favicons; the wordmark alone for tight text contexts where the mark would be too small to read.</p>
+
+    <!-- ===== Color treatments ===== -->
+    <div class="sec-label" style="margin-bottom:18px;">03 — Color treatments</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:14px;">
+      <!-- on light -->
+      <div class="card" style="overflow:hidden;">
+        <div style="background:#fff;display:grid;place-items:center;height:120px;"><dc-import name="TicketEMark" h="{{ 44 }}" tone="full" hint-size="62px,44px"></dc-import></div>
+        <div style="padding:12px 16px;border-top:1px solid var(--neutral-200);"><span class="cap">Brand · on light</span></div>
+      </div>
+      <!-- on brand -->
+      <div class="card" style="overflow:hidden;">
+        <div style="background:var(--brand);display:grid;place-items:center;height:120px;"><dc-import name="TicketEMark" h="{{ 44 }}" tone="knockout" hint-size="62px,44px"></dc-import></div>
+        <div style="padding:12px 16px;border-top:1px solid var(--neutral-200);"><span class="cap">Knockout · on brand</span></div>
+      </div>
+      <!-- on dark -->
+      <div class="card" style="overflow:hidden;">
+        <div style="background:#14111D;display:grid;place-items:center;height:120px;"><dc-import name="TicketEMark" h="{{ 44 }}" tone="full" hint-size="62px,44px"></dc-import></div>
+        <div style="padding:12px 16px;border-top:1px solid var(--neutral-200);"><span class="cap">Brand · on dark</span></div>
+      </div>
+      <!-- mono ink -->
+      <div class="card" style="overflow:hidden;">
+        <div style="background:#fff;display:grid;place-items:center;height:120px;"><dc-import name="TicketEMark" h="{{ 44 }}" tone="mono" color="oklch(0.188 0.014 290)" hint-size="62px,44px"></dc-import></div>
+        <div style="padding:12px 16px;border-top:1px solid var(--neutral-200);"><span class="cap">Mono · ink</span></div>
+      </div>
+      <!-- mono white -->
+      <div class="card" style="overflow:hidden;">
+        <div style="background:#14111D;display:grid;place-items:center;height:120px;"><dc-import name="TicketEMark" h="{{ 44 }}" tone="mono" color="#ffffff" hint-size="62px,44px"></dc-import></div>
+        <div style="padding:12px 16px;border-top:1px solid var(--neutral-200);"><span class="cap">Mono · white</span></div>
+      </div>
+      <!-- knockout on light -->
+      <div class="card" style="overflow:hidden;">
+        <div style="background:#F6F5F2;display:grid;place-items:center;height:120px;"><dc-import name="TicketEMark" h="{{ 44 }}" tone="full" hint-size="62px,44px"></dc-import></div>
+        <div style="padding:12px 16px;border-top:1px solid var(--neutral-200);"><span class="cap">Brand · on subtle</span></div>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.6;max-width:620px;margin:0 0 56px;">Brand violet is primary. Knockout (white mark) on the violet field. A single-color <i>mono</i> stamp — ink or white — covers print, embossing, and any single-channel context; the E and perforation knock out of the solid body.</p>
+
+    <!-- ===== App icon ===== -->
+    <div class="sec-label" style="margin-bottom:18px;">04 — App icon</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:14px;">
+      <div class="card" style="padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <div style="width:104px;height:104px;border-radius:24px;background:var(--brand);display:grid;place-items:center;box-shadow:0 10px 26px oklch(0.585 0.218 295/.32);"><dc-import name="TicketEMark" h="{{ 46 }}" tone="knockout" hint-size="64px,46px"></dc-import></div>
+        <span class="cap">iOS · brand</span>
+      </div>
+      <div class="card" style="padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <div style="width:104px;height:104px;border-radius:24px;background:#14111D;display:grid;place-items:center;"><dc-import name="TicketEMark" h="{{ 46 }}" tone="full" hint-size="64px,46px"></dc-import></div>
+        <span class="cap">iOS · dark</span>
+      </div>
+      <div class="card" style="padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <div style="width:104px;height:104px;border-radius:50%;background:var(--brand);display:grid;place-items:center;"><dc-import name="TicketEMark" h="{{ 44 }}" tone="knockout" hint-size="62px,44px"></dc-import></div>
+        <span class="cap">Round · Android</span>
+      </div>
+      <div class="card" style="padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <div style="width:104px;height:104px;border-radius:24px;background:#fff;border:1px solid var(--neutral-200);display:grid;place-items:center;"><dc-import name="TicketEMark" h="{{ 46 }}" tone="full" hint-size="64px,46px"></dc-import></div>
+        <span class="cap">Light tile</span>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.6;max-width:620px;margin:0 0 56px;">On a square or round tile the mark sits centered at ~45% of the tile height, leaving even breathing room. Knockout on the brand fill is the default home-screen icon.</p>
+
+    <!-- ===== Favicon / small sizes ===== -->
+    <div class="sec-label" style="margin-bottom:18px;">05 — Favicon &amp; small sizes</div>
+    <div class="card" style="padding:44px;display:flex;align-items:flex-end;justify-content:center;gap:48px;flex-wrap:wrap;margin-bottom:14px;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;"><dc-import name="TicketEMark" h="{{ 48 }}" tone="full" hint-size="67px,48px"></dc-import><span class="cap">48</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;"><dc-import name="TicketEMark" h="{{ 32 }}" tone="full" hint-size="45px,32px"></dc-import><span class="cap">32</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;"><dc-import name="TicketEMark" h="{{ 24 }}" tone="full" hint-size="34px,24px"></dc-import><span class="cap">24</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;"><dc-import name="TicketEMark" h="{{ 16 }}" tone="full" hint-size="22px,16px"></dc-import><span class="cap">16</span></div>
+    </div>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.6;max-width:620px;margin:0 0 56px;">The SVG stays legible down to 16px — the perforation simplifies to a hint and the E holds. Below 16px, drop the dashed line and keep the solid notched stub.</p>
+
+    <!-- ===== Clear space & min size ===== -->
+    <div class="sec-label" style="margin-bottom:18px;">06 — Clear space &amp; minimum size</div>
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-bottom:14px;">
+      <div class="card" style="padding:44px;display:grid;place-items:center;">
+        <div style="position:relative;padding:36px;border:1.5px dashed var(--neutral-300);border-radius:10px;">
+          <span style="position:absolute;top:8px;left:50%;transform:translateX(-50%);" class="cap">x</span>
+          <span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);" class="cap">x</span>
+          <span style="position:absolute;left:8px;top:50%;transform:translateY(-50%);" class="cap">x</span>
+          <span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);" class="cap">x</span>
+          <div style="display:inline-flex;align-items:center;gap:16px;">
+            <dc-import name="TicketEMark" h="{{ 44 }}" tone="full" hint-size="62px,44px"></dc-import>
+            <span style="font-family:var(--font-display);font-weight:800;font-size:36px;letter-spacing:-.03em;color:var(--text-strong);">E-Draw</span>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;">
+        <dc-import name="TicketEMark" h="{{ 24 }}" tone="full" hint-size="34px,24px"></dc-import>
+        <div style="text-align:center;">
+          <div style="font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--text-strong);">24px min — mark</div>
+          <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">120px min — full lockup</div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.6;max-width:620px;margin:0 0 56px;">Keep clear space of one notch-height (<b>x</b>) on all sides — no other element intrudes. Never render the mark below 24px or the lockup below 120px wide.</p>
+
+    <!-- ===== Don'ts ===== -->
+    <div class="sec-label" style="margin-bottom:18px;">07 — Don't</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;">
+      <div class="card" style="overflow:hidden;">
+        <div style="height:108px;display:grid;place-items:center;background:#fff;"><div style="transform:rotate(-14deg);"><dc-import name="TicketEMark" h="{{ 40 }}" tone="full" hint-size="56px,40px"></dc-import></div></div>
+        <div style="padding:11px 14px;border-top:1px solid var(--neutral-200);"><span class="cap" style="color:var(--danger-text);">✕ Don't rotate</span></div>
+      </div>
+      <div class="card" style="overflow:hidden;">
+        <div style="height:108px;display:grid;place-items:center;background:#fff;"><div style="transform:scaleX(1.7);"><dc-import name="TicketEMark" h="{{ 40 }}" tone="full" hint-size="56px,40px"></dc-import></div></div>
+        <div style="padding:11px 14px;border-top:1px solid var(--neutral-200);"><span class="cap" style="color:var(--danger-text);">✕ Don't stretch</span></div>
+      </div>
+      <div class="card" style="overflow:hidden;">
+        <div style="height:108px;display:grid;place-items:center;background:linear-gradient(90deg,var(--orange-500),var(--teal-500));"><dc-import name="TicketEMark" h="{{ 40 }}" tone="full" hint-size="56px,40px"></dc-import></div>
+        <div style="padding:11px 14px;border-top:1px solid var(--neutral-200);"><span class="cap" style="color:var(--danger-text);">✕ Don't clash bg</span></div>
+      </div>
+      <div class="card" style="overflow:hidden;">
+        <div style="height:108px;display:grid;place-items:center;background:#fff;"><dc-import name="TicketEMark" h="{{ 40 }}" tone="mono" color="var(--green-500)" hint-size="56px,40px"></dc-import></div>
+        <div style="padding:11px 14px;border-top:1px solid var(--neutral-200);"><span class="cap" style="color:var(--danger-text);">✕ Don't recolor</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1080,&quot;height&quot;:1400}}">
+class Component extends DCLogic {
+  componentDidMount(){ document.documentElement.dataset.theme = "light"; }
+}
+</script>
+</body>
+</html>

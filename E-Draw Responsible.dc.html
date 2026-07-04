@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html{ scroll-behavior:smooth; }
+    body{ margin:0; overflow-x:hidden; }
+    .legal-body h2{ font-family:var(--font-display); font-weight:800; font-size:24px; letter-spacing:-.01em; color:var(--text-strong); margin:0 0 14px; scroll-margin-top:96px; }
+    .legal-body h3{ font-family:var(--font-display); font-weight:700; font-size:17px; color:var(--text-strong); margin:22px 0 8px; }
+    .legal-body p{ font-size:15.5px; line-height:1.75; color:var(--text-muted); margin:0 0 14px; }
+    .legal-body ul{ margin:0 0 14px; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:9px; }
+    .legal-body li{ font-size:15.5px; line-height:1.65; color:var(--text-muted); padding-left:26px; position:relative; }
+    .legal-body li::before{ content:""; position:absolute; left:4px; top:9px; width:6px; height:6px; border-radius:50%; background:var(--brand); }
+    .legal-body strong{ color:var(--text-strong); font-weight:600; }
+    .legal-body a{ color:var(--brand); text-decoration:none; }
+    .legal-body a:hover{ text-decoration:underline; }
+    .legal-section{ padding:30px 0; border-bottom:1px solid var(--border); }
+    .legal-section:last-child{ border-bottom:0; }
+    .toc-link{ display:block; padding:7px 14px; border-radius:var(--radius-sm); font-size:13.5px; font-weight:600; color:var(--text-muted); text-decoration:none; border-left:2px solid transparent; transition:color .18s, background .18s, border-color .18s; cursor:pointer; }
+    .toc-link:hover{ color:var(--text-strong); background:var(--bg-subtle); }
+    .tool-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:4px 0 14px; }
+    .tool-card{ background:var(--surface-raised); border:1px solid var(--border); border-radius:var(--radius-lg); padding:18px; }
+    .tool-card .tc-ic{ width:38px; height:38px; border-radius:var(--radius-md); background:var(--brand-subtle); color:var(--brand); display:grid; place-items:center; margin-bottom:12px; }
+    .tool-card h4{ font-family:var(--font-display); font-weight:700; font-size:15px; color:var(--text-strong); margin:0 0 5px; }
+    .tool-card p{ font-size:13.5px; margin:0; line-height:1.6; }
+  </style>
+</helmet>
+
+<div style="font-family:var(--font-sans);background:var(--bg-base);color:var(--text);min-height:100vh;">
+
+  <dc-import name="E-Draw Nav" mode="landing" base-path="E-Draw Landing.dc.html" toggle-theme="{{ toggleTheme }}" theme-icon="{{ themeIcon }}" hint-size="100%,64px"></dc-import>
+
+  <header style="position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:var(--surface);padding:120px 40px 48px;">
+    <div style="position:absolute;inset:0;pointer-events:none;">
+      <div style="position:absolute;width:600px;height:400px;border-radius:50%;background:radial-gradient(circle,oklch(0.740 0.165 150 / 0.12) 0%,transparent 70%);right:-80px;top:-120px;filter:blur(50px);"></div>
+    </div>
+    <div style="position:relative;max-width:1080px;margin:0 auto;">
+      <a href="E-Draw Landing.dc.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-muted);text-decoration:none;margin-bottom:18px;" style-hover="color:var(--brand)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to home
+      </a>
+      <span style="display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--win-text);margin-bottom:12px;">Player safety</span>
+      <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(36px,5vw,52px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 16px;">Responsible Gaming</h1>
+      <p style="font-size:17px;color:var(--text-muted);max-width:620px;line-height:1.65;margin:0 0 20px;">Playing should always be fun. E-Draw is committed to keeping it that way with tools, limits, and support to help you stay in control.</p>
+      <div style="display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--text-faint);background:var(--bg-subtle);border:1px solid var(--border);padding:7px 14px;border-radius:var(--radius-pill);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Last updated: 21 June 2026
+      </div>
+    </div>
+  </header>
+
+  <div style="max-width:1080px;margin:0 auto;padding:48px 40px 80px;display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:start;">
+
+    <aside style="position:sticky;top:88px;align-self:start;">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);padding:0 14px;margin-bottom:10px;">On this page</div>
+      <nav style="display:flex;flex-direction:column;gap:2px;">
+        <sc-for list="{{ toc }}" as="t" hint-placeholder-count="7">
+          <a href="{{ t.href }}" class="toc-link" style="{{ t.style }}">{{ t.title }}</a>
+        </sc-for>
+      </nav>
+    </aside>
+
+    <div class="legal-body">
+
+      <section id="commitment" class="legal-section">
+        <h2>1. Our commitment</h2>
+        <p>The vast majority of players enjoy E-Draw as harmless entertainment. For a small number, gambling can stop being fun and start causing harm. We take that seriously, and we build our platform to put you in control — with spending limits, reality checks, self-exclusion, and easy access to support.</p>
+        <p><strong>A simple rule:</strong> only ever play with money you can afford to lose, and treat ticket purchases as entertainment, never as a way to make money or recover losses.</p>
+      </section>
+
+      <section id="signs" class="legal-section">
+        <h2>2. Know the signs</h2>
+        <p>Gambling may be becoming a problem if you:</p>
+        <ul>
+          <li>Spend more time or money than you intended, or chase losses to win them back.</li>
+          <li>Borrow money, sell things, or neglect bills to fund play.</li>
+          <li>Feel anxious, guilty, or irritable about your gambling.</li>
+          <li>Hide your playing from family or friends.</li>
+          <li>Gamble to escape stress, boredom, or low mood.</li>
+        </ul>
+        <p>If any of these feel familiar, the tools below and the support services in Section 6 can help.</p>
+      </section>
+
+      <section id="tools" class="legal-section">
+        <h2>3. Tools to stay in control</h2>
+        <p>Every E-Draw account includes free controls you can turn on at any time from your account settings:</p>
+        <div class="tool-grid">
+          <div class="tool-card">
+            <div class="tc-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <h4>Deposit limits</h4>
+            <p>Cap how much you can add to your wallet per day, week, or month.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tc-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <h4>Reality checks</h4>
+            <p>Get reminders of how long you've been playing during a session.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tc-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"/><path d="M12 14v-4"/><circle cx="12" cy="14" r="8"/></svg></div>
+            <h4>Spend caps</h4>
+            <p>Set a maximum amount you can spend on tickets over a chosen period.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tc-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64A9 9 0 1 1 5.64 6.64"/><line x1="12" x2="12" y1="2" y2="12"/></svg></div>
+            <h4>Take a break</h4>
+            <p>Pause your account for 24 hours up to 6 weeks, no questions asked.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="self-exclusion" class="legal-section">
+        <h2>4. Self-exclusion</h2>
+        <p>If you need a longer break, self-exclusion lets you close access to your account for a fixed period of six months or more. During self-exclusion we will block sign-in, stop all marketing to you, and refuse new registrations we can link to you. Self-exclusion cannot be reversed before the chosen period ends.</p>
+      </section>
+
+      <section id="under18" class="legal-section">
+        <h2>5. Protecting minors</h2>
+        <p>It is illegal for anyone under <strong>18</strong> to gamble. We verify age at registration and may re-check at any time. If you share a device, please use parental-control software and keep your login details private. Accounts linked to under-18s are closed and any activity voided.</p>
+      </section>
+
+      <section id="support" class="legal-section">
+        <h2>6. Getting support</h2>
+        <p>If gambling is affecting you or someone you know, free and confidential help is available 24/7. You don't have to wait for a crisis to reach out.</p>
+        <div style="background:var(--win-subtle);border:1px solid color-mix(in oklch, var(--win) 40%, transparent);border-radius:var(--radius-lg);padding:22px 24px;margin:6px 0 14px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--win-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span style="font-family:var(--font-display);font-weight:800;font-size:17px;color:var(--text-strong);">Free 24/7 helpline</span>
+          </div>
+          <p style="margin:0 0 4px;color:var(--text);"><strong style="font-family:var(--font-mono);font-size:18px;color:var(--win-text);">1-800-EDRAW-HELP</strong></p>
+          <p style="margin:0;font-size:13.5px;">Confidential support, live chat, and a network of independent counselling services. You can also email <a href="mailto:support@edraw.example">support@edraw.example</a> or use in-app live chat any time.</p>
+        </div>
+        <ul>
+          <li>Independent organisations such as national gambling-help lines and GamCare-style charities offer free counselling.</li>
+          <li>Blocking software (e.g. Gamban, GAMSTOP-style schemes) can restrict gambling sites across your devices.</li>
+          <li>Speak to your doctor — problem gambling is recognised and treatable.</li>
+        </ul>
+      </section>
+
+      <section id="contact" class="legal-section">
+        <h2>7. Contact us</h2>
+        <p>Our trained player-safety team is here to help you set limits, take a break, or self-exclude. Reach us via in-app live chat or at <a href="mailto:support@edraw.example">support@edraw.example</a>. For how we handle your data, see our <a href="E-Draw Privacy.dc.html">Privacy Policy</a>.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <dc-import name="E-Draw Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { theme: "light", active: "commitment" };
+
+  SECTIONS = [
+    { id: "commitment",     title: "1. Our commitment" },
+    { id: "signs",          title: "2. Know the signs" },
+    { id: "tools",          title: "3. Tools to stay in control" },
+    { id: "self-exclusion", title: "4. Self-exclusion" },
+    { id: "under18",        title: "5. Protecting minors" },
+    { id: "support",        title: "6. Getting support" },
+    { id: "contact",        title: "7. Contact us" },
+  ];
+
+  applyTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem("ed-lp-theme", t); } catch(e){} }
+  toggleTheme = () => this.setState(s => { const t = s.theme === "dark" ? "light" : "dark"; this.applyTheme(t); return { theme: t }; });
+
+  componentDidMount() {
+    try {
+      const saved = localStorage.getItem("ed-lp-theme") || "light";
+      this.setState({ theme: saved });
+      this.applyTheme(saved);
+    } catch(e) { this.applyTheme("light"); }
+    this._obs = new IntersectionObserver((entries) => {
+      const visible = entries.filter(e => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) this.setState({ active: visible[0].target.id });
+    }, { rootMargin: "-88px 0px -65% 0px", threshold: 0 });
+    this.SECTIONS.forEach(s => { const el = document.getElementById(s.id); if (el) this._obs.observe(el); });
+  }
+  componentWillUnmount() { if (this._obs) this._obs.disconnect(); }
+
+  renderVals() {
+    const isDark = this.state.theme === "dark";
+    const themeIcon = isDark
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    const toc = this.SECTIONS.map(s => {
+      const on = this.state.active === s.id;
+      return { title: s.title, href: "#" + s.id,
+        style: on ? { color: "var(--brand)", background: "var(--brand-subtle)", borderLeftColor: "var(--brand)" } : {} };
+    });
+    return { toggleTheme: this.toggleTheme, themeIcon, toc };
+  }
+}
+</script>
+</body>
+</html>

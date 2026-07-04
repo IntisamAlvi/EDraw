@@ -1,0 +1,16 @@
+/* ============================================================
+   E-Draw Design System — global entry point
+   Consumers link THIS one file. It only contains @import lines;
+   everything reachable from here ships to consumers, and every
+   @font-face in the closure declares a webfont.
+   ============================================================ */
+
+@import "tokens/fonts.css";
+@import "tokens/colors.css";
+@import "tokens/typography.css";
+@import "tokens/spacing.css";
+@import "tokens/effects.css";
+@import "tokens/base.css";
+
+/* component styles available globally to HTML/DC markup */
+@import "components/buttons/button.css";

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html{ scroll-behavior:smooth; }
+    body{ margin:0; overflow-x:hidden; }
+    .win-card{ transition:transform .25s cubic-bezier(0.22,1,0.36,1), box-shadow .25s; }
+    .win-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+    @keyframes ed-rise { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:none} }
+    *::-webkit-scrollbar{width:8px} *::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+    .ed-js .ed-reveal{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);}
+    .ed-js .ed-reveal.is-in{opacity:1;transform:none;}
+    .ed-js .ed-stagger > *{opacity:0;}
+    .ed-js .ed-stagger.is-in > *{animation:ed-rise .6s cubic-bezier(.22,1,.36,1) both;}
+    .ed-js .ed-stagger.is-in > *:nth-child(1){animation-delay:.04s}
+    .ed-js .ed-stagger.is-in > *:nth-child(2){animation-delay:.10s}
+    .ed-js .ed-stagger.is-in > *:nth-child(3){animation-delay:.16s}
+    .ed-js .ed-stagger.is-in > *:nth-child(4){animation-delay:.22s}
+    .ed-js .ed-stagger.is-in > *:nth-child(5){animation-delay:.28s}
+    .ed-js .ed-stagger.is-in > *:nth-child(6){animation-delay:.34s}
+    .ed-js .ed-stagger.is-in > *:nth-child(7){animation-delay:.40s}
+    .ed-js .ed-stagger.is-in > *:nth-child(8){animation-delay:.46s}
+    .ed-js .ed-stagger.is-in > *:nth-child(9){animation-delay:.52s}
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto;}
+      .ed-js .ed-reveal,.ed-js .ed-stagger>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important;}
+    }
+  </style>
+</helmet>
+
+<div style="font-family:var(--font-sans);background:var(--bg-base);color:var(--text);min-height:100vh;">
+
+  <dc-import name="E-Draw Nav" mode="landing" base-path="E-Draw Landing.dc.html" toggle-theme="{{ toggleTheme }}" theme-icon="{{ themeIcon }}" hint-size="100%,64px"></dc-import>
+
+  <!-- ═══ HERO ═══ -->
+  <header style="position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:var(--surface);padding:128px 40px 64px;">
+    <div style="position:absolute;inset:0;pointer-events:none;">
+      <div style="position:absolute;width:760px;height:500px;border-radius:50%;background:radial-gradient(circle,oklch(0.760 0.150 85 / 0.14) 0%,transparent 70%);left:50%;top:-170px;transform:translateX(-50%);filter:blur(56px);"></div>
+      <div style="position:absolute;width:420px;height:320px;border-radius:50%;background:radial-gradient(circle,oklch(0.585 0.218 295 / 0.12) 0%,transparent 68%);right:-40px;bottom:-60px;filter:blur(52px);"></div>
+    </div>
+    <div style="position:relative;max-width:760px;margin:0 auto;text-align:center;">
+      <span style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:16px;">Hall of winners</span>
+      <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(40px,5.8vw,64px);letter-spacing:-.03em;color:var(--text-strong);margin:0 0 20px;line-height:1.04;text-wrap:balance;">Real players. Real wins.</h1>
+      <p style="font-size:18px;color:var(--text-muted);line-height:1.65;margin:0 auto;max-width:540px;">Every draw, somewhere, a life changes. Here are the players who matched their numbers and walked away with the prize.</p>
+    </div>
+  </header>
+
+  <!-- ═══ STATS STRIP ═══ -->
+  <section style="background:var(--bg-base);border-bottom:1px solid var(--border);">
+    <div class="ed-stagger" style="max-width:1080px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(4,1fr);">
+      <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
+        <div style="{{ st.cellStyle }}">
+          <div style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;color:var(--text-strong);font-variant-numeric:tabular-nums;line-height:1;">{{ st.value }}</div>
+          <div style="font-size:13px;color:var(--text-muted);margin-top:8px;">{{ st.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ═══ SPOTLIGHT ═══ -->
+  <sc-if value="{{ showSpotlight }}" hint-placeholder-val="{{ true }}">
+  <section style="max-width:1080px;margin:0 auto;padding:64px 40px 24px;">
+    <div class="ed-reveal" style="position:relative;overflow:hidden;background:var(--grad-jackpot);border-radius:var(--radius-2xl);box-shadow:var(--shadow-brand),inset 0 1px 0 rgba(255,255,255,.22);">
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 82% 8%,rgba(255,255,255,.22),transparent 52%);pointer-events:none;"></div>
+      <div style="position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:0;">
+        <div style="padding:48px;display:flex;flex-direction:column;justify-content:center;">
+          <span style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:18px;">★ Jackpot winner · {{ spot.game }}</span>
+          <div style="font-family:var(--font-mono);font-weight:700;font-size:clamp(40px,6vw,60px);color:#fff;letter-spacing:-.02em;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.18);font-variant-numeric:tabular-nums;">{{ spot.prize }}</div>
+          <p style="font-size:17px;line-height:1.7;color:rgba(255,255,255,.94);margin:22px 0 26px;font-weight:500;max-width:440px;">{{ spot.quote }}</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;flex:none;">{{ spot.initials }}</div>
+            <div>
+              <div style="font-weight:700;font-size:15px;color:#fff;">{{ spot.name }}</div>
+              <div style="font-size:13px;color:rgba(255,255,255,.78);">{{ spot.loc }} · {{ spot.date }}</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:48px;display:flex;flex-direction:column;justify-content:center;gap:18px;border-left:1px solid rgba(255,255,255,.16);">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);">Winning line</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <sc-for list="{{ spot.balls }}" as="b" hint-placeholder-count="6">
+              <span style="{{ b.style }}">{{ b.label }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- ═══ FILTER ═══ -->
+  <div style="position:sticky;top:64px;z-index:10;background:color-mix(in oklch, var(--bg-base) 88%, transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);">
+    <div style="max-width:1080px;margin:0 auto;padding:16px 40px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
+        <button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ═══ WINNERS GRID ═══ -->
+  <section style="max-width:1080px;margin:0 auto;padding:48px 40px 88px;">
+    <div class="ed-stagger" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;">
+      <sc-for list="{{ winners }}" as="w" hint-placeholder-count="6">
+        <article class="win-card" style="background:var(--glass-fill, var(--surface-raised));backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--glass-edge, var(--border));border-radius:var(--radius-lg);box-shadow:var(--glass-sdw, var(--shadow-sm));padding:24px;display:flex;flex-direction:column;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="{{ w.avatarStyle }}">{{ w.initials }}</div>
+              <div>
+                <div style="font-weight:700;font-size:15px;color:var(--text-strong);line-height:1.2;">{{ w.name }}</div>
+                <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">{{ w.loc }}</div>
+              </div>
+            </div>
+            <span style="{{ w.gameTagStyle }}">{{ w.game }}</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-weight:700;font-size:30px;color:var(--amber-500);letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:4px;">{{ w.prize }}</div>
+          <div style="font-size:12.5px;color:var(--text-faint);margin-bottom:18px;">{{ w.tier }} · {{ w.date }}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;">
+            <sc-for list="{{ w.balls }}" as="b" hint-placeholder-count="6">
+              <span style="{{ b.style }}">{{ b.label }}</span>
+            </sc-for>
+          </div>
+          <sc-if value="{{ w.hasQuote }}" hint-placeholder-val="">
+            <p style="font-size:14px;color:var(--text-muted);line-height:1.65;margin:auto 0 0;border-top:1px solid var(--border);padding-top:16px;">“{{ w.quote }}”</p>
+          </sc-if>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section style="padding:88px 40px;background:var(--grad-jackpot);position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(255,255,255,.12),transparent 50%);pointer-events:none;"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 80% 50%,rgba(0,0,0,.12),transparent 50%);pointer-events:none;"></div>
+    <div class="ed-reveal" style="max-width:640px;margin:0 auto;text-align:center;position:relative;">
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(32px,4.5vw,50px);letter-spacing:-.02em;color:#fff;margin:0 0 14px;text-shadow:0 2px 12px rgba(0,0,0,.15);">The next name could be yours.</h2>
+      <p style="font-size:17px;color:rgba(255,255,255,.9);margin:0 0 32px;line-height:1.6;">Pick your numbers and join the next draw. It takes under a minute to start.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a class="jp-btn jp-btn--lg" href="E-Draw Auth.dc.html?s=signup" style="--_bg:#fff;--_fg:var(--violet-700);--_sh:var(--shadow-lg);font-weight:800;">Start Playing →</a>
+        <a class="jp-btn jp-btn--lg jp-btn--secondary" href="E-Draw Landing.dc.html#games" style="--_fg:#fff;border-color:rgba(255,255,255,.5);">See all games</a>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="E-Draw Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900},&quot;showSpotlight&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;defaultGame&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;All&quot;,&quot;Treasury Millions&quot;,&quot;Mega 6/49&quot;,&quot;Power Play&quot;,&quot;Lucky 5&quot;,&quot;Daily 3&quot;,&quot;Quick Cash&quot;],&quot;default&quot;:&quot;All&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { theme: "light", game: "All" };
+
+  applyTheme(t){ document.documentElement.dataset.theme=t; try{localStorage.setItem("ed-lp-theme",t);}catch(e){} }
+  toggleTheme=()=>this.setState(s=>{const t=s.theme==="dark"?"light":"dark";this.applyTheme(t);return{theme:t};});
+
+  componentDidMount(){
+    try{const sv=localStorage.getItem("ed-lp-theme")||"light";this.setState({theme:sv});this.applyTheme(sv);}catch(e){this.applyTheme("light");}
+    if(this.props.defaultGame && this.props.defaultGame!=="All") this.setState({game:this.props.defaultGame});
+    this.setupReveal();
+  }
+  setupReveal(){
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.documentElement.classList.add("ed-js");
+    if(reduce) return;
+    this._io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("is-in"); this._io.unobserve(e.target); } });
+    }, { threshold:0.12, rootMargin:"0px 0px -6% 0px" });
+    requestAnimationFrame(()=>{ document.querySelectorAll(".ed-reveal, .ed-stagger").forEach(el=>this._io.observe(el)); });
+  }
+  componentDidUpdate(){
+    // Re-arm reveal on freshly filtered cards
+    if(this._io){ document.querySelectorAll(".ed-stagger:not(.is-in)").forEach(el=>this._io.observe(el)); }
+  }
+  componentWillUnmount(){ if(this._io) this._io.disconnect(); }
+
+  pad(n){ return String(n).padStart(2,"0"); }
+  HUES=["oklch(0.625 0.215 22)","oklch(0.720 0.180 48)","oklch(0.805 0.150 78)","oklch(0.740 0.165 150)","oklch(0.650 0.160 245)","oklch(0.585 0.218 295)","oklch(0.680 0.205 350)"];
+  hue(n){ return this.HUES[Math.floor(((n-1)%70)/10)]||this.HUES[0]; }
+  ballBg(n){ const c=this.hue(n); return `radial-gradient(circle at 35% 28%,color-mix(in oklab,${c} 72%,white),${c} 64%,color-mix(in oklab,${c},black 30%))`; }
+  ballObj(n,size=34){
+    const gold = n>=20 && n<=29;
+    return { label:this.pad(n), style:{ width:size+"px",height:size+"px",borderRadius:"50%",display:"inline-grid",placeItems:"center",flex:"none",fontFamily:"var(--font-display)",fontWeight:800,fontSize:(size*0.38)+"px",color:gold?"#5a3d00":"#fff",textShadow:gold?"none":"0 1px 2px rgba(0,0,0,.28)",background:this.ballBg(n),boxShadow:"var(--shadow-sm)" } };
+  }
+  whiteBallObj(n,size=44){
+    return { label:this.pad(n), style:{ width:size+"px",height:size+"px",borderRadius:"50%",display:"inline-grid",placeItems:"center",flex:"none",fontFamily:"var(--font-display)",fontWeight:800,fontSize:(size*0.38)+"px",color:"var(--violet-700)",background:"#fff",boxShadow:"0 4px 12px rgba(0,0,0,.18)" } };
+  }
+
+  GAME_COLOR={
+    "Treasury Millions":"oklch(0.760 0.150 85)",
+    "Mega 6/49":"oklch(0.585 0.218 295)",
+    "Power Play":"oklch(0.680 0.205 350)",
+    "Lucky 5":"oklch(0.650 0.160 245)",
+    "Daily 3":"oklch(0.740 0.165 150)",
+    "Quick Cash":"oklch(0.720 0.180 48)",
+  };
+
+  WINNERS=[
+    { name:"The Whitfield family", initials:"WF", loc:"Sacramento, CA", prize:"$4,500,000", game:"Treasury Millions", tier:"Jackpot · 6 of 6", date:"Sun 15 Jun 2026", ns:[4,11,19,27,33,36], quote:"We checked the numbers three times before we believed it. The kids' college funds are sorted — and then some.", spotlight:true },
+    { name:"Maria R.", initials:"MR", loc:"Austin, TX", prize:"$280,000", game:"Mega 6/49", tier:"5 of 6", date:"Fri 13 Jun 2026", ns:[7,14,22,31,38,45], quote:"Picked my daughter's birthday numbers on a whim. Woke up $280,000 richer." },
+    { name:"Marcus B.", initials:"MB", loc:"Denver, CO", prize:"$1,200,000", game:"Power Play", tier:"6 + Power", date:"Tue 10 Jun 2026", ns:[7,14,22,30,39,48], quote:"The bonus ball was mine by one number. Still can't quite process it." },
+    { name:"The Nguyen family", initials:"NN", loc:"Seattle, WA", prize:"$150,000", game:"Treasury Millions", tier:"5 of 6", date:"Sun 08 Jun 2026", ns:[4,11,19,27,33,2] },
+    { name:"Priya M.", initials:"PM", loc:"Chicago, IL", prize:"$80,000", game:"Lucky 5", tier:"5 of 5", date:"Thu 12 Jun 2026", ns:[3,9,21,28,34], quote:"Third draw I ever played. Matched all five. I still can't believe it." },
+    { name:"Ahmed K.", initials:"AK", loc:"Houston, TX", prize:"$42,000", game:"Mega 6/49", tier:"5 of 6", date:"Sat 07 Jun 2026", ns:[2,18,25,29,40,44] },
+    { name:"James T.", initials:"JT", loc:"Phoenix, AZ", prize:"$12,500", game:"Quick Cash", tier:"4 of 4", date:"Wed 11 Jun 2026", ns:[3,9,14,21], quote:"Quick Cash paid out in 24 hours, no questions asked." },
+    { name:"Grace O.", initials:"GO", loc:"Portland, OR", prize:"$8,000", game:"Lucky 5", tier:"4 of 5", date:"Mon 09 Jun 2026", ns:[5,12,19,33,41] },
+    { name:"Tom & Ellie", initials:"TE", loc:"Miami, FL", prize:"$500,000", game:"Power Play", tier:"6 of 6", date:"Fri 06 Jun 2026", ns:[1,16,23,35,42,47], quote:"We play one line together every week. This week, it paid off." },
+    { name:"Sofia L.", initials:"SL", loc:"Boston, MA", prize:"$5,000", game:"Daily 3", tier:"3 of 3", date:"Fri 13 Jun 2026", ns:[2,7,9] },
+  ];
+
+  renderVals(){
+    const s=this.state;
+    const isDark=s.theme==="dark";
+    const themeIcon=isDark
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    // Stats
+    const statCell=(last)=>({ padding:"30px 24px", borderRight:last?"none":"1px solid var(--border)", textAlign:"center" });
+    const stats=[
+      { value:"$12M+", label:"Paid out to date", cellStyle:statCell(false) },
+      { value:"$4.5M", label:"Biggest single win", cellStyle:statCell(false) },
+      { value:"1,840", label:"Winners this month", cellStyle:statCell(false) },
+      { value:"24 hrs", label:"Average payout time", cellStyle:statCell(true) },
+    ];
+
+    // Spotlight
+    const sp=this.WINNERS.find(w=>w.spotlight);
+    const showSpotlight=(this.props.showSpotlight ?? true) ? true : undefined;
+    const spot={ ...sp, balls: sp.ns.map(n=>this.whiteBallObj(n,46)) };
+
+    // Filters
+    const filterList=["All","Treasury Millions","Mega 6/49","Power Play","Lucky 5","Daily 3","Quick Cash"];
+    const cur=s.game;
+    const filters=filterList.map(c=>{
+      const on=cur===c;
+      return { label:c, onClick:()=>this.setState({game:c}),
+        style:{ cursor:"pointer",whiteSpace:"nowrap",border:on?"1.5px solid transparent":"1.5px solid var(--border-strong)",borderRadius:"var(--radius-pill)",padding:"8px 16px",fontFamily:"var(--font-sans)",fontWeight:700,fontSize:"13.5px",background:on?"var(--brand)":"transparent",color:on?"#fff":"var(--text-muted)",transition:"all .18s" } };
+    });
+
+    // Winners (exclude spotlight from grid; filter by game)
+    const winners=this.WINNERS.filter(w=>!w.spotlight)
+      .filter(w=>cur==="All"||w.game===cur)
+      .map(w=>{
+        const col=this.GAME_COLOR[w.game]||"var(--brand)";
+        return {
+          name:w.name, initials:w.initials, loc:w.loc, prize:w.prize, game:w.game, tier:w.tier, date:w.date,
+          balls:w.ns.map(n=>this.ballObj(n,34)),
+          hasQuote: w.quote ? true : undefined,
+          quote: w.quote || "",
+          avatarStyle:{ width:"42px",height:"42px",borderRadius:"50%",background:`color-mix(in oklab, ${col} 18%, transparent)`,color:col,display:"grid",placeItems:"center",fontWeight:800,fontSize:"14px",flex:"none" },
+          gameTagStyle:{ fontSize:"11px",fontWeight:800,letterSpacing:".03em",textTransform:"uppercase",padding:"5px 10px",borderRadius:"var(--radius-pill)",background:`color-mix(in oklab, ${col} 16%, transparent)`,color:col,whiteSpace:"nowrap",flex:"none" },
+        };
+      });
+
+    return { toggleTheme:this.toggleTheme, themeIcon, stats, showSpotlight, spot, filters, winners };
+  }
+}
+</script>
+</body>
+</html>

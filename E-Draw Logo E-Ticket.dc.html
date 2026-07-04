@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{ margin:0; }
+    .lg-card{ transition:box-shadow .25s, transform .25s; }
+    .lg-card:hover{ transform:translateY(-3px); box-shadow:0 16px 40px rgba(30,20,50,.12); }
+  </style>
+</helmet>
+
+<div style="font-family:var(--font-sans);background:#ECEAE4;min-height:100vh;box-sizing:border-box;padding:56px 40px 80px;color:var(--text);">
+  <div style="max-width:1080px;margin:0 auto;">
+
+    <!-- Header -->
+    <div style="margin-bottom:14px;font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint);">Brand · Logo study — E × ticket</div>
+    <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(30px,4vw,42px);letter-spacing:-.03em;color:var(--text-strong);margin:0 0 12px;">The E, as a ticket</h1>
+    <p style="font-size:16px;color:var(--text-muted);line-height:1.65;max-width:600px;margin:0 0 40px;">Four ways to fuse the letter <b>E</b> with the lottery-ticket idea — perforation lines, tear notches, and a punch hole. Ranging from ticket-led to letterform-led. Same palette throughout.</p>
+
+    <!-- Grid -->
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;">
+
+      <!-- 1 · Ticket-E -->
+      <div class="lg-card" style="background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(30,20,50,.06);overflow:hidden;">
+        <div style="background:#F6F5F2;display:grid;place-items:center;height:180px;">
+          <div style="position:relative;width:132px;height:84px;border-radius:16px;background:var(--brand);display:flex;align-items:center;box-shadow:0 10px 26px oklch(0.585 0.218 295/.30);">
+            <span style="position:absolute;top:-9px;right:40px;width:18px;height:18px;border-radius:50%;background:#F6F5F2;"></span>
+            <span style="position:absolute;bottom:-9px;right:40px;width:18px;height:18px;border-radius:50%;background:#F6F5F2;"></span>
+            <span style="position:absolute;top:12px;bottom:12px;right:49px;border-left:2px dashed rgba(255,255,255,.55);"></span>
+            <span style="font-family:var(--font-display);font-weight:800;font-size:50px;color:#fff;line-height:1;margin-left:24px;">E</span>
+          </div>
+        </div>
+        <div style="padding:22px 24px 24px;">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--brand);font-weight:700;">01</span>
+            <h2 style="font-family:var(--font-display);font-weight:800;font-size:19px;color:var(--text-strong);margin:0;">Ticket-E</h2>
+          </div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0 0 18px;">A ticket stub with notches and a tear-off perforation, the E filling the body. Ticket-led — instantly "your entry", letter stays legible.</p>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;gap:10px;">
+              <div style="position:relative;width:38px;height:26px;border-radius:7px;background:var(--brand);display:flex;align-items:center;"><span style="position:absolute;top:-3px;right:11px;width:7px;height:7px;border-radius:50%;background:#fff;"></span><span style="position:absolute;bottom:-3px;right:11px;width:7px;height:7px;border-radius:50%;background:#fff;"></span><span style="position:absolute;top:4px;bottom:4px;right:14px;border-left:1.5px dashed rgba(255,255,255,.6);"></span><span style="font-family:var(--font-display);font-weight:800;font-size:16px;color:#fff;margin-left:7px;line-height:1;">E</span></div>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--text-strong);">E-Draw</span>
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:10px;background:#14111D;border-radius:10px;padding:9px 14px;">
+              <div style="position:relative;width:34px;height:23px;border-radius:6px;background:var(--brand);display:flex;align-items:center;"><span style="position:absolute;top:-3px;right:10px;width:7px;height:7px;border-radius:50%;background:#14111D;"></span><span style="position:absolute;bottom:-3px;right:10px;width:7px;height:7px;border-radius:50%;background:#14111D;"></span><span style="position:absolute;top:4px;bottom:4px;right:13px;border-left:1.5px dashed rgba(255,255,255,.55);"></span><span style="font-family:var(--font-display);font-weight:800;font-size:14px;color:#fff;margin-left:6px;line-height:1;">E</span></div>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff;">E-Draw</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 · Tear-E -->
+      <div class="lg-card" style="background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(30,20,50,.06);overflow:hidden;">
+        <div style="background:#F6F5F2;display:grid;place-items:center;height:180px;">
+          <div style="display:flex;align-items:stretch;gap:11px;height:86px;">
+            <div style="width:17px;border-radius:8px;background:var(--brand);"></div>
+            <div style="align-self:stretch;border-left:2.5px dashed oklch(0.585 0.218 295/.45);"></div>
+            <div style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="width:52px;height:17px;border-radius:8px;background:var(--brand);"></div>
+              <div style="width:40px;height:17px;border-radius:8px;background:var(--brand);"></div>
+              <div style="width:52px;height:17px;border-radius:8px;background:var(--brand);"></div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:22px 24px 24px;">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--brand);font-weight:700;">02</span>
+            <h2 style="font-family:var(--font-display);font-weight:800;font-size:19px;color:var(--text-strong);margin:0;">Tear-E</h2>
+          </div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0 0 18px;">The E built from a spine and three bars, split by a dashed tear line — the perforation of a ticket book. Letterform-led and very clean.</p>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;gap:11px;">
+              <div style="display:flex;align-items:stretch;gap:4px;height:24px;"><div style="width:5px;border-radius:3px;background:var(--brand);"></div><div style="border-left:1.5px dashed oklch(0.585 0.218 295/.5);"></div><div style="display:flex;flex-direction:column;justify-content:space-between;"><div style="width:15px;height:5px;border-radius:3px;background:var(--brand);"></div><div style="width:11px;height:5px;border-radius:3px;background:var(--brand);"></div><div style="width:15px;height:5px;border-radius:3px;background:var(--brand);"></div></div></div>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--text-strong);">E-Draw</span>
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:11px;background:#14111D;border-radius:10px;padding:9px 14px;">
+              <div style="display:flex;align-items:stretch;gap:4px;height:22px;"><div style="width:4.5px;border-radius:3px;background:var(--violet-400);"></div><div style="border-left:1.5px dashed oklch(0.685 0.180 295/.6);"></div><div style="display:flex;flex-direction:column;justify-content:space-between;"><div style="width:13px;height:4.5px;border-radius:3px;background:var(--violet-400);"></div><div style="width:10px;height:4.5px;border-radius:3px;background:var(--violet-400);"></div><div style="width:13px;height:4.5px;border-radius:3px;background:var(--violet-400);"></div></div></div>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff;">E-Draw</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 · Punch-E -->
+      <div class="lg-card" style="background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(30,20,50,.06);overflow:hidden;">
+        <div style="background:#F6F5F2;display:grid;place-items:center;height:180px;">
+          <div style="position:relative;width:88px;height:88px;border-radius:22px;background:var(--brand);display:grid;place-items:center;box-shadow:0 10px 26px oklch(0.585 0.218 295/.32);">
+            <span style="font-family:var(--font-display);font-weight:800;font-size:52px;color:#fff;line-height:1;">E</span>
+            <span style="position:absolute;top:-7px;right:18px;width:22px;height:22px;border-radius:50%;background:#F6F5F2;border:3px solid #fff;box-sizing:border-box;"></span>
+          </div>
+        </div>
+        <div style="padding:22px 24px 24px;">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--brand);font-weight:700;">03</span>
+            <h2 style="font-family:var(--font-display);font-weight:800;font-size:19px;color:var(--text-strong);margin:0;">Punch-E</h2>
+          </div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0 0 18px;">An E tile with a punch hole at the top — the ticket "validated / drawn" mark. Strong as an app icon, one memorable detail.</p>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;gap:10px;">
+              <div style="position:relative;width:26px;height:26px;border-radius:8px;background:var(--brand);display:grid;place-items:center;"><span style="font-family:var(--font-display);font-weight:800;font-size:16px;color:#fff;line-height:1;">E</span><span style="position:absolute;top:-3px;right:5px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #fff;box-sizing:border-box;background-clip:content-box;"></span></div>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--text-strong);">E-Draw</span>
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:10px;background:#14111D;border-radius:10px;padding:9px 14px;">
+              <div style="position:relative;width:23px;height:23px;border-radius:7px;background:var(--brand);display:grid;place-items:center;"><span style="font-family:var(--font-display);font-weight:800;font-size:14px;color:#fff;line-height:1;">E</span><span style="position:absolute;top:-3px;right:4px;width:8px;height:8px;border-radius:50%;background:#14111D;"></span></div>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff;">E-Draw</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 · Strip-E -->
+      <div class="lg-card" style="background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(30,20,50,.06);overflow:hidden;">
+        <div style="background:#F6F5F2;display:grid;place-items:center;height:180px;">
+          <div style="display:flex;align-items:stretch;gap:9px;height:86px;">
+            <div style="width:17px;border-radius:8px;background:var(--brand);"></div>
+            <div style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="position:relative;width:56px;height:17px;border-radius:8px;background:var(--grad-jackpot);"><span style="position:absolute;right:14px;top:-4px;width:8px;height:8px;border-radius:50%;background:#F6F5F2;"></span><span style="position:absolute;right:14px;bottom:-4px;width:8px;height:8px;border-radius:50%;background:#F6F5F2;"></span></div>
+              <div style="position:relative;width:44px;height:17px;border-radius:8px;background:var(--grad-jackpot);"><span style="position:absolute;right:11px;top:-4px;width:8px;height:8px;border-radius:50%;background:#F6F5F2;"></span><span style="position:absolute;right:11px;bottom:-4px;width:8px;height:8px;border-radius:50%;background:#F6F5F2;"></span></div>
+              <div style="position:relative;width:56px;height:17px;border-radius:8px;background:var(--grad-jackpot);"><span style="position:absolute;right:14px;top:-4px;width:8px;height:8px;border-radius:50%;background:#F6F5F2;"></span><span style="position:absolute;right:14px;bottom:-4px;width:8px;height:8px;border-radius:50%;background:#F6F5F2;"></span></div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:22px 24px 24px;">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--brand);font-weight:700;">04</span>
+            <h2 style="font-family:var(--font-display);font-weight:800;font-size:19px;color:var(--text-strong);margin:0;">Strip-E</h2>
+          </div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0 0 18px;">The three arms become tear-off ticket strips — notched and on the festive gradient — held by the violet spine. The most overt fusion, full of energy.</p>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;gap:11px;">
+              <div style="display:flex;align-items:stretch;gap:3px;height:24px;"><div style="width:5px;border-radius:3px;background:var(--brand);"></div><div style="display:flex;flex-direction:column;justify-content:space-between;"><div style="position:relative;width:16px;height:5px;border-radius:3px;background:var(--grad-jackpot);"><span style="position:absolute;right:4px;top:-2px;width:3px;height:3px;border-radius:50%;background:#fff;"></span><span style="position:absolute;right:4px;bottom:-2px;width:3px;height:3px;border-radius:50%;background:#fff;"></span></div><div style="width:12px;height:5px;border-radius:3px;background:var(--grad-jackpot);"></div><div style="position:relative;width:16px;height:5px;border-radius:3px;background:var(--grad-jackpot);"><span style="position:absolute;right:4px;top:-2px;width:3px;height:3px;border-radius:50%;background:#fff;"></span><span style="position:absolute;right:4px;bottom:-2px;width:3px;height:3px;border-radius:50%;background:#fff;"></span></div></div></div>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--text-strong);">E-Draw</span>
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:11px;background:#14111D;border-radius:10px;padding:9px 14px;">
+              <div style="display:flex;align-items:stretch;gap:3px;height:22px;"><div style="width:4.5px;border-radius:3px;background:#fff;"></div><div style="display:flex;flex-direction:column;justify-content:space-between;"><div style="width:14px;height:4.5px;border-radius:3px;background:var(--grad-jackpot);"></div><div style="width:10px;height:4.5px;border-radius:3px;background:var(--grad-jackpot);"></div><div style="width:14px;height:4.5px;border-radius:3px;background:var(--grad-jackpot);"></div></div></div>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff;">E-Draw</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <p style="font-size:13px;color:var(--text-faint);margin:36px 0 0;line-height:1.6;">Pick a favourite and I'll refine the geometry, tune the perforations at small sizes, and build the full favicon / app-icon / wordmark lockups.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1080,&quot;height&quot;:820}}">
+class Component extends DCLogic {
+  componentDidMount(){ document.documentElement.dataset.theme = "light"; }
+}
+</script>
+</body>
+</html>

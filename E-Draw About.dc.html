@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html{ scroll-behavior:smooth; }
+    body{ margin:0; overflow-x:hidden; }
+    @keyframes ab-float{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+    *::-webkit-scrollbar{width:8px} *::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+  </style>
+</helmet>
+
+<div style="font-family:var(--font-sans);background:var(--bg-base);color:var(--text);min-height:100vh;">
+
+  <dc-import name="E-Draw Nav" mode="landing" base-path="E-Draw Landing.dc.html" toggle-theme="{{ toggleTheme }}" theme-icon="{{ themeIcon }}" hint-size="100%,64px"></dc-import>
+
+  <!-- Hero -->
+  <header style="position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:var(--surface);padding:128px 40px 72px;">
+    <div style="position:absolute;inset:0;pointer-events:none;">
+      <div style="position:absolute;width:720px;height:480px;border-radius:50%;background:radial-gradient(circle,oklch(0.585 0.218 295 / 0.12) 0%,transparent 70%);left:50%;top:-160px;transform:translateX(-50%);filter:blur(56px);"></div>
+    </div>
+    <div style="position:relative;max-width:780px;margin:0 auto;text-align:center;">
+      <span style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:16px;">About E-Draw</span>
+      <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(38px,5.5vw,60px);letter-spacing:-.03em;color:var(--text-strong);margin:0 0 20px;line-height:1.05;">Making the thrill of the draw fair, fun, and for everyone.</h1>
+      <p style="font-size:18px;color:var(--text-muted);line-height:1.65;margin:0;max-width:600px;margin:0 auto;">E-Draw was built on a simple belief: lottery should be transparent, safe, and genuinely exciting — not confusing or risky. We bring the world's draws online, with provably fair results and players always in control.</p>
+    </div>
+  </header>
+
+  <!-- Stats band -->
+  <div style="background:var(--bg-subtle);border-bottom:1px solid var(--border);">
+    <div style="max-width:1080px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(4,1fr);">
+      <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+        <div style="{{ s.style }}">
+          <div style="font-family:var(--font-display);font-weight:800;font-size:34px;color:var(--text-strong);font-variant-numeric:tabular-nums;line-height:1;">{{ s.value }}</div>
+          <div style="font-size:13.5px;color:var(--text-muted);margin-top:8px;">{{ s.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- Story -->
+  <section style="max-width:880px;margin:0 auto;padding:88px 40px 72px;">
+    <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:14px;">Our story</span>
+    <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(28px,3.5vw,40px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 24px;">From a simple idea to a global draw</h2>
+    <div style="font-size:16.5px;line-height:1.8;color:var(--text-muted);display:flex;flex-direction:column;gap:18px;">
+      <p style="margin:0;">E-Draw started in 2024 when a small team of engineers and lottery fans got frustrated with clunky, opaque ticket sites. Buying a ticket felt complicated, results were hard to verify, and nothing put players first.</p>
+      <p style="margin:0;">So we built the platform we wanted to use: pick your numbers in seconds, pay securely, and watch certified draws unfold in real time. Every result is independently verified, every payout is automatic, and every player gets tools to stay in control.</p>
+      <p style="margin:0;">Today, more than <strong style="color:var(--text-strong);">100,000 players</strong> across the world trust E-Draw with their lucky numbers — and we've paid out over <strong style="color:var(--text-strong);">$12 million</strong> in prizes.</p>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section style="background:var(--bg-subtle);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 40px;">
+    <div style="max-width:1080px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:48px;">
+        <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:12px;">What we stand for</span>
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(28px,3.5vw,40px);letter-spacing:-.02em;color:var(--text-strong);margin:0;">Our values</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
+        <sc-for list="{{ values }}" as="v" hint-placeholder-count="4">
+          <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:28px;">
+            <div style="{{ v.iconStyle }}" innerHTML="{{ v.icon }}"></div>
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--text-strong);margin:18px 0 8px;">{{ v.title }}</h3>
+            <p style="font-size:14.5px;color:var(--text-muted);line-height:1.65;margin:0;">{{ v.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust / licensed -->
+  <section style="max-width:1080px;margin:0 auto;padding:80px 40px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+      <div>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--win-text);display:block;margin-bottom:14px;">Licensed &amp; fair</span>
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 18px;">Provably fair, fully regulated</h2>
+        <p style="font-size:16px;color:var(--text-muted);line-height:1.75;margin:0 0 22px;">Every E-Draw result is generated by a certified random number generator and independently audited. We're licensed and regulated, hold player funds in segregated accounts, and verify every player's age and identity.</p>
+        <a class="jp-btn jp-btn--secondary jp-btn--md" href="E-Draw Responsible.dc.html">Responsible gaming →</a>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <sc-for list="{{ badges }}" as="b" hint-placeholder-count="4">
+          <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;text-align:center;box-shadow:var(--shadow-xs);">
+            <div style="{{ b.iconStyle }}" innerHTML="{{ b.icon }}"></div>
+            <div style="font-weight:700;font-size:14px;color:var(--text-strong);margin-top:12px;">{{ b.title }}</div>
+            <div style="font-size:12.5px;color:var(--text-muted);margin-top:3px;">{{ b.sub }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding:80px 40px;background:var(--grad-jackpot);position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(255,255,255,.12),transparent 50%);pointer-events:none;"></div>
+    <div style="max-width:640px;margin:0 auto;text-align:center;position:relative;">
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(30px,4vw,46px);letter-spacing:-.02em;color:#fff;margin:0 0 16px;text-shadow:0 2px 12px rgba(0,0,0,.15);">Join the next draw</h2>
+      <p style="font-size:17px;color:rgba(255,255,255,.9);margin:0 0 32px;line-height:1.6;">Create a free account and pick your lucky numbers in under a minute.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a class="jp-btn jp-btn--lg" style="--_bg:#fff;--_fg:var(--violet-700);--_sh:var(--shadow-lg);font-weight:800;" href="E-Draw Auth.dc.html?s=signup">Get Started</a>
+        <a class="jp-btn jp-btn--lg" style="--_bg:transparent;--_fg:#fff;--_bd:rgba(255,255,255,.5);--_sh:none;" href="E-Draw HowToPlay.dc.html">How to play</a>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="E-Draw Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { theme: "light" };
+  applyTheme(t){ document.documentElement.dataset.theme=t; try{localStorage.setItem("ed-lp-theme",t);}catch(e){} }
+  toggleTheme=()=>this.setState(s=>{const t=s.theme==="dark"?"light":"dark";this.applyTheme(t);return{theme:t};});
+  componentDidMount(){ try{const sv=localStorage.getItem("ed-lp-theme")||"light";this.setState({theme:sv});this.applyTheme(sv);}catch(e){this.applyTheme("light");} }
+
+  ic(p){ return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`; }
+
+  renderVals(){
+    const isDark=this.state.theme==="dark";
+    const themeIcon=isDark
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    const statCell = (last) => ({ padding:"32px 24px", textAlign:"center", borderRight: last?"none":"1px solid var(--border)" });
+    const stats=[
+      {value:"100K+", label:"Active players", style:statCell(false)},
+      {value:"$12M+", label:"Prizes paid out", style:statCell(false)},
+      {value:"5", label:"Games to play", style:statCell(false)},
+      {value:"24/7", label:"Draws & support", style:statCell(true)},
+    ];
+
+    const valIcon=(p,tint)=>({ width:"44px",height:"44px",borderRadius:"var(--radius-md)",display:"grid",placeItems:"center",background:tint+"-subtle"in{}?tint:tint,color:"#fff" });
+    const values=[
+      {title:"Fairness first", body:"Certified random draws, independently audited. The odds are always published and the results always verifiable.", icon:this.ic('<path d="M12 3 2 9l10 6 10-6-10-6Z"/><path d="M2 9v6l10 6 10-6V9"/>'), iconStyle:{width:"44px",height:"44px",borderRadius:"var(--radius-md)",display:"grid",placeItems:"center",background:"var(--violet-500)",color:"#fff"}},
+      {title:"Players in control", body:"Deposit limits, reality checks, and self-exclusion built in — so playing always stays fun.", icon:this.ic('<path d="M20 6 9 17l-5-5"/>'), iconStyle:{width:"44px",height:"44px",borderRadius:"var(--radius-md)",display:"grid",placeItems:"center",background:"var(--green-500)",color:"#fff"}},
+      {title:"Safe & secure", body:"Bank-grade encryption, segregated funds, and certified payment partners protect every transaction.", icon:this.ic('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>'), iconStyle:{width:"44px",height:"44px",borderRadius:"var(--radius-md)",display:"grid",placeItems:"center",background:"var(--blue-500)",color:"#fff"}},
+      {title:"Real excitement", body:"Big jackpots, live draws, and instant payouts — all the thrill, none of the hassle.", icon:this.ic('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'), iconStyle:{width:"44px",height:"44px",borderRadius:"var(--radius-md)",display:"grid",placeItems:"center",background:"var(--pink-500)",color:"#fff"}},
+    ];
+
+    const bIcon=(p)=>({ width:"34px",height:"34px",borderRadius:"var(--radius-sm)",display:"grid",placeItems:"center",background:"var(--brand-subtle)",color:"var(--brand)",margin:"0 auto" });
+    const badges=[
+      {title:"Licensed", sub:"Regulated operator", icon:this.ic('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>'), iconStyle:bIcon()},
+      {title:"Certified RNG", sub:"Audited draws", icon:this.ic('<rect width="18" height="18" x="3" y="3" rx="3"/><path d="M8 8h.01"/><path d="M16 16h.01"/><path d="M12 12h.01"/>'), iconStyle:bIcon()},
+      {title:"18+ only", sub:"Age verified", icon:this.ic('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'), iconStyle:bIcon()},
+      {title:"Secure pay", sub:"Encrypted & segregated", icon:this.ic('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'), iconStyle:bIcon()},
+    ];
+
+    return { toggleTheme:this.toggleTheme, themeIcon, stats, values, badges };
+  }
+}
+</script>
+</body>
+</html>

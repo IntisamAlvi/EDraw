@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html, body { margin:0; padding:0; background:#14111D; }
+
+    @keyframes mark-stamp {
+      0%   { opacity:0; transform:scale(0.45) rotate(-8deg); }
+      55%  { opacity:1; transform:scale(1.07) rotate(0.8deg); }
+      75%  { transform:scale(0.96); }
+      100% { opacity:1; transform:scale(1) rotate(0deg); }
+    }
+    @keyframes word-rise {
+      from { opacity:0; transform:translateY(18px); }
+      to   { opacity:1; transform:none; }
+    }
+    @keyframes sub-rise {
+      from { opacity:0; transform:translateY(10px); }
+      to   { opacity:0.38; transform:none; }
+    }
+    @keyframes glow-breathe {
+      0%, 100% { opacity:0.3; transform:scale(1); }
+      50%       { opacity:0.6; transform:scale(1.18); }
+    }
+    @keyframes ring-expand {
+      from { opacity:0.45; transform:scale(0.55); }
+      to   { opacity:0; transform:scale(2.2); }
+    }
+    @keyframes dot-pulse {
+      0%, 80%, 100% { transform:scale(0.55); opacity:0.25; }
+      40%            { transform:scale(1);    opacity:1; }
+    }
+    @keyframes page-out {
+      from { opacity:1; }
+      to   { opacity:0; }
+    }
+
+    .lmark  { animation: mark-stamp .65s cubic-bezier(0.34,1.56,0.64,1) .08s both; }
+    .lword  { animation: word-rise  .5s  cubic-bezier(0.22,1,0.36,1) .58s both; }
+    .lsub   { animation: sub-rise   .5s  cubic-bezier(0.22,1,0.36,1) .75s both; }
+    .lring1 { animation: ring-expand 2s ease-out .72s infinite; }
+    .lring2 { animation: ring-expand 2s ease-out 1.32s infinite; }
+    .ldot1  { animation: dot-pulse 1.3s ease-in-out infinite 0s; }
+    .ldot2  { animation: dot-pulse 1.3s ease-in-out infinite .22s; }
+    .ldot3  { animation: dot-pulse 1.3s ease-in-out infinite .44s; }
+    .page-out { animation: page-out .38s ease-in both; }
+  </style>
+</helmet>
+
+<div style="position:fixed;inset:0;background:#14111D;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;" class="{{ exitClass }}">
+
+  <!-- ambient glow -->
+  <div style="position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,oklch(0.585 0.218 295/0.22) 0%,transparent 68%);filter:blur(70px);animation:glow-breathe 2.8s ease-in-out infinite;pointer-events:none;"></div>
+  <!-- secondary warm glow -->
+  <div style="position:absolute;width:340px;height:280px;border-radius:50%;background:radial-gradient(circle,oklch(0.680 0.205 350/0.10) 0%,transparent 70%);filter:blur(60px);transform:translate(120px,60px);pointer-events:none;"></div>
+
+  <!-- expanding rings -->
+  <div class="lring1" style="position:absolute;width:200px;height:200px;border-radius:50%;border:1.5px solid oklch(0.585 0.218 295/0.4);pointer-events:none;"></div>
+  <div class="lring2" style="position:absolute;width:200px;height:200px;border-radius:50%;border:1px solid oklch(0.585 0.218 295/0.22);pointer-events:none;"></div>
+
+  <!-- logo stack -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:22px;position:relative;">
+    <div class="lmark">
+      <dc-import name="TicketEMark" h="{{ 84 }}" tone="full" hint-size="118px,84px"></dc-import>
+    </div>
+    <span class="lword" style="font-family:var(--font-display);font-weight:800;font-size:44px;letter-spacing:-.03em;color:#fff;line-height:1;">E-Draw</span>
+    <span class="lsub" style="font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#fff;margin-top:-8px;">Your lucky draw awaits</span>
+  </div>
+
+  <!-- dots -->
+  <div style="position:absolute;bottom:44px;display:flex;gap:9px;align-items:center;">
+    <div class="ldot1" style="width:7px;height:7px;border-radius:50%;background:oklch(0.585 0.218 295);"></div>
+    <div class="ldot2" style="width:7px;height:7px;border-radius:50%;background:oklch(0.585 0.218 295);"></div>
+    <div class="ldot3" style="width:7px;height:7px;border-radius:50%;background:oklch(0.585 0.218 295);"></div>
+  </div>
+
+  <!-- progress bar -->
+  <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:oklch(0.585 0.218 295/0.12);">
+    <div style="height:100%;border-radius:0 2px 2px 0;background:linear-gradient(90deg,oklch(0.585 0.218 295),oklch(0.680 0.205 350));box-shadow:0 0 14px oklch(0.585 0.218 295/0.7);transition:width .14s ease;width:{{ progressPct }}"></div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720}}">
+class Component extends DCLogic {
+  state = { progress: 0, exiting: false };
+
+  componentDidMount() {
+    const params = new URLSearchParams(window.location.search);
+    const next = params.get('next') || 'E-Draw Landing.dc.html';
+    const duration = parseInt(params.get('ms') || '1800', 10);
+
+    // Organic progress crawl
+    let prog = 0;
+    const crawl = () => {
+      const remaining = 94 - prog;
+      const step = remaining * (0.06 + Math.random() * 0.08);
+      prog = Math.min(prog + step, 94);
+      this.setState({ progress: Math.round(prog) });
+      if (prog < 94) setTimeout(crawl, 70 + Math.random() * 80);
+    };
+    setTimeout(crawl, 120);
+
+    // Complete & exit
+    setTimeout(() => {
+      this.setState({ progress: 100 });
+      setTimeout(() => {
+        this.setState({ exiting: true });
+        setTimeout(() => { window.location.href = next; }, 400);
+      }, 280);
+    }, duration);
+  }
+
+  renderVals() {
+    return {
+      progressPct: this.state.progress + '%',
+      exitClass:   this.state.exiting ? 'page-out' : '',
+    };
+  }
+}
+</script>
+</body>
+</html>

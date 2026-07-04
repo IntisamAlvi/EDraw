@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html{ scroll-behavior:smooth; }
+    body{ margin:0; overflow-x:hidden; }
+    .box-btn{ transition:transform .14s cubic-bezier(0.34,1.56,0.64,1), box-shadow .2s; }
+    .box-btn:hover{ transform:translateY(-3px); }
+    .box-btn:active{ transform:translateY(-1px) scale(.97); }
+    @keyframes tb-reveal{ 0%{transform:scale(.6) rotate(-6deg);opacity:0} 60%{transform:scale(1.08)} 100%{transform:scale(1) rotate(0);opacity:1} }
+    .tb-reveal{ animation:tb-reveal .34s cubic-bezier(0.34,1.56,0.64,1) both; }
+    .prize-row{ transition:background .15s; }
+    .prize-row:hover{ background:var(--bg-subtle); }
+    *::-webkit-scrollbar{width:8px} *::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+  </style>
+</helmet>
+
+<div style="font-family:var(--font-sans);background:var(--bg-base);color:var(--text);min-height:100vh;">
+
+  <dc-import name="E-Draw Nav" mode="landing" base-path="E-Draw Landing.dc.html" toggle-theme="{{ toggleTheme }}" theme-icon="{{ themeIcon }}" hint-size="100%,64px"></dc-import>
+
+  <!-- ===== HERO ===== -->
+  <header style="position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:var(--surface);padding:112px 40px 56px;">
+    <div style="position:absolute;inset:0;pointer-events:none;">
+      <div style="position:absolute;width:760px;height:520px;border-radius:50%;background:radial-gradient(circle,oklch(0.805 0.150 78 / 0.16) 0%,transparent 70%);left:50%;top:-180px;transform:translateX(-50%);filter:blur(58px);"></div>
+      <div style="position:absolute;width:420px;height:320px;border-radius:50%;background:radial-gradient(circle,oklch(0.585 0.218 295 / 0.13) 0%,transparent 70%);right:4%;bottom:-80px;filter:blur(52px);"></div>
+    </div>
+    <div style="position:relative;max-width:1080px;margin:0 auto;">
+      <a href="E-Draw Landing.dc.html#games" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-muted);text-decoration:none;margin-bottom:22px;" style-hover="color:var(--brand)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        All games
+      </a>
+      <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;">
+        <!-- Left -->
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;">
+            <span style="display:inline-flex;align-items:center;gap:7px;background:var(--jackpot-subtle);color:var(--jackpot-text);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:var(--radius-pill);">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18"/><path d="M12 8v12"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+              Pick &amp; reveal
+            </span>
+            <span style="font-size:12px;font-weight:700;color:var(--text-muted);">{{ game.drawLabel }}</span>
+          </div>
+          <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(36px,5vw,56px);letter-spacing:-.03em;color:var(--text-strong);margin:0 0 8px;line-height:1.02;">{{ game.name }}</h1>
+          <p style="font-size:17px;color:var(--text-muted);line-height:1.6;margin:0 0 24px;max-width:440px;">{{ game.tagline }}</p>
+          <div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Top box · {{ game.topTierName }}</div>
+          <div style="font-family:var(--font-display);font-weight:800;font-size:clamp(44px,6vw,68px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px oklch(0.805 0.150 78 / 0.35));margin-bottom:8px;">{{ game.topPrizeDisplay }}</div>
+          <div style="font-size:14px;color:var(--text-muted);margin-bottom:28px;">{{ game.topPrizeSub }}</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="jp-btn jp-btn--jackpot jp-btn--lg" href="E-Draw Play Treasury.dc.html">Play now · {{ game.priceLabel }}</a>
+            <a class="jp-btn jp-btn--secondary jp-btn--lg" href="#how">How it works</a>
+          </div>
+        </div>
+        <!-- Right: countdown + top prizes inside -->
+        <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-2xl);box-shadow:var(--shadow-lg);padding:28px;">
+          <div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);text-align:center;margin-bottom:14px;">Tonight's reveal in</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-bottom:22px;">
+            <sc-for list="{{ countdown }}" as="u" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:5px;">
+                <span style="font-family:var(--font-mono);font-weight:700;font-size:30px;background:var(--surface-sunken);color:var(--text-strong);padding:10px 12px;border-radius:var(--radius-md);min-width:1.7em;text-align:center;font-variant-numeric:tabular-nums;line-height:1;">{{ u.value }}</span>
+                <span style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);">{{ u.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="border-top:1px dashed var(--border-strong);padding-top:18px;">
+            <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-align:center;margin-bottom:12px;">Top prizes in the boxes</div>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <sc-for list="{{ topPrizes }}" as="p" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <span style="{{ p.rankStyle }}">{{ p.rank }}</span>
+                  <span style="flex:1;font-size:14px;font-weight:700;color:var(--text-strong);">{{ p.name }}</span>
+                  <span style="font-family:var(--font-mono);font-weight:700;font-size:15px;color:var(--jackpot-text);font-variant-numeric:tabular-nums;">{{ p.amount }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SPEC STRIP ===== -->
+  <div style="background:var(--bg-subtle);border-bottom:1px solid var(--border);">
+    <div style="max-width:1080px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(5,1fr);">
+      <sc-for list="{{ specs }}" as="s" hint-placeholder-count="5">
+        <div style="{{ s.style }}">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px;">{{ s.k }}</div>
+          <div style="font-size:17px;font-weight:800;color:var(--text-strong);">{{ s.v }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ===== HOW TO PLAY ===== -->
+  <section id="how" style="max-width:1080px;margin:0 auto;padding:72px 40px 56px;scroll-margin-top:80px;">
+    <div style="text-align:center;margin-bottom:44px;">
+      <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:12px;">How to play</span>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;color:var(--text-strong);margin:0;">{{ game.howTitle }}</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+        <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:26px;">
+          <div style="width:44px;height:44px;border-radius:var(--radius-md);background:{{ st.tint }};color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:20px;margin-bottom:16px;">{{ st.num }}</div>
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--text-strong);margin:0 0 6px;">{{ st.title }}</h3>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin:0;">{{ st.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== TRY IT: BOX BOARD ===== -->
+  <section style="max-width:1080px;margin:0 auto;padding:0 40px 56px;">
+    <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:32px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+        <div>
+          <h3 style="font-family:var(--font-display);font-weight:800;font-size:21px;color:var(--text-strong);margin:0 0 4px;">Choose your box</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin:0;">{{ boardSub }}</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="jp-btn jp-btn--jackpot jp-btn--sm" onClick="{{ primaryAction }}" disabled="{{ primaryDisabled }}">{{ primaryLabel }}</button>
+          <button class="jp-btn jp-btn--ghost jp-btn--sm" onClick="{{ resetRound }}">Reset</button>
+        </div>
+      </div>
+
+      <!-- result banner -->
+      <sc-if value="{{ revealed }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:16px;background:var(--jackpot-subtle);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 20px;margin:14px 0 22px;">
+          <span style="flex:none;width:46px;height:46px;border-radius:var(--radius-md);background:var(--grad-gold);display:grid;place-items:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18"/><path d="M12 8v12"/></svg>
+          </span>
+          <div style="flex:1;">
+            <div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--jackpot-text);">Your box held</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--text-strong);">{{ result.name }} · {{ result.amount }}</div>
+          </div>
+          <span style="font-size:13px;color:var(--text-muted);max-width:240px;text-align:right;line-height:1.45;">{{ result.note }}</span>
+        </div>
+      </sc-if>
+
+      <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:12px;margin-top:14px;">
+        <sc-for list="{{ boxes }}" as="b" hint-placeholder-count="20">
+          <button class="box-btn" onClick="{{ b.onClick }}" style="{{ b.boxStyle }}">
+            <sc-if value="{{ b.closed }}" hint-placeholder-val="{{ true }}">
+              <span style="position:absolute;left:0;right:0;top:0;height:38%;background:rgba(0,0,0,.16);border-bottom:2px solid rgba(0,0,0,.22);"></span>
+              <span style="position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:22%;height:22%;border-radius:4px;background:oklch(0.86 0.13 88);box-shadow:0 1px 2px rgba(0,0,0,.3);"></span>
+              <span style="position:absolute;bottom:9%;left:0;right:0;text-align:center;font-family:var(--font-mono);font-weight:700;font-size:12px;color:rgba(255,255,255,.92);">{{ b.num }}</span>
+            </sc-if>
+            <sc-if value="{{ b.open }}" hint-placeholder-val="{{ false }}">
+              <span class="tb-reveal" style="{{ b.prizeStyle }}">{{ b.prizeAmount }}</span>
+            </sc-if>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRIZE LADDER ===== -->
+  <section style="background:var(--bg-subtle);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:72px 40px;">
+    <div style="max-width:1080px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:44px;">
+        <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:12px;">What's inside</span>
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 10px;">Twenty boxes, twenty prizes</h2>
+        <p style="font-size:15px;color:var(--text-muted);max-width:560px;margin:0 auto;">{{ game.prizeNote }}</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <sc-for list="{{ ladder }}" as="t" hint-placeholder-count="20">
+          <div class="prize-row" style="display:flex;align-items:center;gap:14px;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-xs);padding:13px 16px;">
+            <span style="{{ t.rankStyle }}">{{ t.rank }}</span>
+            <span style="flex:1;font-weight:700;font-size:15px;color:var(--text-strong);">{{ t.name }}</span>
+            <span style="font-family:var(--font-mono);font-weight:700;font-size:16px;color:{{ t.amountColor }};font-variant-numeric:tabular-nums;">{{ t.amount }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EVERY BOX WINS EXPLAINER ===== -->
+  <section style="max-width:1080px;margin:0 auto;padding:72px 40px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+      <div>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--jackpot-text);display:block;margin-bottom:14px;">No empty boxes</span>
+        <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;color:var(--text-strong);margin:0 0 16px;">Every box holds a prize</h2>
+        <p style="font-size:16px;color:var(--text-muted);line-height:1.75;margin:0 0 14px;">Each night the twenty prizes are shuffled across twenty identical boxes. You lock in <b style="color:var(--text-strong);">one box</b> — and whatever's inside is yours, all the way down to a <b style="color:var(--text-strong);">free ticket</b> for the next round.</p>
+        <p style="font-size:16px;color:var(--text-muted);line-height:1.75;margin:0;">Because the boxes look identical until the 9 PM reveal, the grand prize is exactly <b style="color:var(--jackpot-text);">1 in 20</b> — the same odds as every other box on the board.</p>
+      </div>
+      <div style="background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:28px;">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <sc-for list="{{ oddsFacts }}" as="f" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:16px;">
+              <span style="font-family:var(--font-display);font-weight:800;font-size:28px;color:var(--text-strong);font-variant-numeric:tabular-nums;min-width:88px;">{{ f.stat }}</span>
+              <span style="font-size:14px;color:var(--text-muted);line-height:1.5;">{{ f.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section style="padding:80px 40px;background:var(--grad-jackpot);position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(255,255,255,.12),transparent 50%);pointer-events:none;"></div>
+    <div style="max-width:640px;margin:0 auto;text-align:center;position:relative;">
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(30px,4vw,46px);letter-spacing:-.02em;color:#fff;margin:0 0 16px;text-shadow:0 2px 12px rgba(0,0,0,.15);">Which box is yours?</h2>
+      <p style="font-size:17px;color:rgba(255,255,255,.9);margin:0 0 32px;line-height:1.6;">Lock in a box before tonight's 9 PM reveal and find out what fortune you've chosen. {{ game.name }} is ready when you are.</p>
+      <a class="jp-btn jp-btn--lg" style="--_bg:#fff;--_fg:var(--violet-700);--_sh:var(--shadow-lg);font-weight:800;" href="E-Draw Play Treasury.dc.html">Play {{ game.name }} →</a>
+    </div>
+  </section>
+
+  <dc-import name="E-Draw Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  // ============================================================
+  // GAME DATA — Treasure Box (Game #9 from the EDraw sheet).
+  // Select 1 box from 20; each night the 20 prizes (Treasure Box
+  // Tier sheet) are shuffled across 20 identical boxes. Daily
+  // 9 PM reveal, $10 / ticket. Every box holds a prize.
+  // ============================================================
+  GAME = {
+    id: "treasure-box",
+    name: "Treasure Box",
+    tagline: "Twenty sealed boxes, twenty prizes. Pick one, and whatever fortune it hides is yours.",
+    gamePlay: "Select 1 box",
+    boxes: 20,
+    drawLabel: "Reveals daily · 9:00 PM",
+    drawHour: 21,
+    price: 10,
+    // Treasure Box Tier sheet (rank, name, reward)
+    tiers: [
+      { rank:1,  name:"Mega Fortune",     prize:100000 },
+      { rank:2,  name:"Diamond Vault",    prize:25000 },
+      { rank:3,  name:"Royal Crown",      prize:10000 },
+      { rank:4,  name:"Platinum Chest",   prize:5000 },
+      { rank:5,  name:"Golden Treasure",  prize:2500 },
+      { rank:6,  name:"King's Reward",    prize:1000 },
+      { rank:7,  name:"Sapphire Box",     prize:500 },
+      { rank:8,  name:"Emerald Chest",    prize:250 },
+      { rank:9,  name:"Ruby Reward",      prize:100 },
+      { rank:10, name:"Silver Vault",     prize:75 },
+      { rank:11, name:"Lucky Gold",       prize:50 },
+      { rank:12, name:"Treasure Coin",    prize:40 },
+      { rank:13, name:"Fortune Bag",      prize:30 },
+      { rank:14, name:"Lucky Chest",      prize:25 },
+      { rank:15, name:"Bronze Box",       prize:20 },
+      { rank:16, name:"Silver Coin",      prize:15 },
+      { rank:17, name:"Gold Coin",        prize:10 },
+      { rank:18, name:"Lucky Gem",        prize:10 },
+      { rank:19, name:"Bonus Prize",      prize:"Free Ticket" },
+      { rank:20, name:"Second Chance",    prize:"Free Ticket" },
+    ],
+  };
+
+  shuffle(){ const a=this.GAME.tiers.map((_,i)=>i); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+  state = { theme:"light", now:Date.now(), assign:this.shuffle(), selected:null, revealed:false };
+
+  applyTheme(t){ document.documentElement.dataset.theme=t; try{localStorage.setItem("ed-lp-theme",t);}catch(e){} }
+  toggleTheme=()=>this.setState(s=>{const t=s.theme==="dark"?"light":"dark";this.applyTheme(t);return{theme:t};});
+
+  componentDidMount(){
+    try{const sv=localStorage.getItem("ed-lp-theme")||"light";this.setState({theme:sv});this.applyTheme(sv);}catch(e){this.applyTheme("light");}
+    this._tick=setInterval(()=>this.setState({now:Date.now()}),1000);
+  }
+  componentWillUnmount(){ clearInterval(this._tick); }
+
+  pad(n){ return String(n).padStart(2,"0"); }
+  money(n){ try{ return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n); }catch(e){ return "$"+n.toLocaleString(); } }
+  abbrev(p){ if(typeof p==="string") return "Free"; if(p>=1000){ const k=p/1000; return "$"+(k%1===0?k:k.toFixed(1))+"K"; } return "$"+p; }
+  HUES=["oklch(0.625 0.215 22)","oklch(0.720 0.180 48)","oklch(0.805 0.150 78)","oklch(0.740 0.165 150)","oklch(0.730 0.130 195)","oklch(0.650 0.160 245)","oklch(0.585 0.218 295)","oklch(0.680 0.205 350)"];
+  tierColor(idx){ if(idx===0) return "var(--amber-500)"; return this.HUES[idx % this.HUES.length]; }
+
+  selectBox=(id)=>this.setState(s=> s.revealed ? null : ({ selected:id }));
+  openBoxes=()=>this.setState(s=> (s.selected==null||s.revealed) ? null : ({ revealed:true }));
+  resetRound=()=>this.setState({ assign:this.shuffle(), selected:null, revealed:false });
+
+  nextDraw(){ const d=new Date(this.state.now); d.setHours(this.GAME.drawHour,0,0,0); if(d.getTime()<=this.state.now) d.setDate(d.getDate()+1); return d.getTime(); }
+
+  rankBadge(rank, size){
+    const s=size||26;
+    let bg="var(--surface-sunken)", color="var(--text-muted)";
+    if(rank===1){ bg="var(--grad-gold)"; color="#fff"; }
+    else if(rank===2){ bg="var(--neutral-300)"; color="var(--neutral-900)"; }
+    else if(rank===3){ bg="oklch(0.720 0.180 48)"; color="#fff"; }
+    return { display:"inline-grid",placeItems:"center",flex:"none",width:s+"px",height:s+"px",borderRadius:"50%",fontFamily:"var(--font-mono)",fontWeight:800,fontSize:(s*0.42)+"px",background:bg,color };
+  }
+
+  renderVals(){
+    const g=this.GAME, s=this.state;
+    const isDark=s.theme==="dark";
+    const themeIcon=isDark
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    const ms=Math.max(0,this.nextDraw()-s.now); const ss=Math.floor(ms/1000);
+    const countdown=[
+      {label:"Hrs",value:this.pad(Math.floor(ss/3600))},
+      {label:"Min",value:this.pad(Math.floor((ss%3600)/60))},
+      {label:"Sec",value:this.pad(ss%60)},
+    ];
+
+    const topPrizes=g.tiers.slice(0,3).map(t=>({ rank:t.rank, name:t.name, amount:this.money(t.prize), rankStyle:this.rankBadge(t.rank,26) }));
+
+    const specCell=(last)=>({ padding:"24px 20px", borderRight:last?"none":"1px solid var(--border)" });
+    const specs=[
+      {k:"Game play", v:g.gamePlay, style:specCell(false)},
+      {k:"Boxes", v:g.boxes+" boxes", style:specCell(false)},
+      {k:"Draw", v:"Daily · 9 PM", style:specCell(false)},
+      {k:"Ticket price", v:this.money(g.price), style:specCell(false)},
+      {k:"Top prize", v:this.money(100000), style:specCell(true)},
+    ];
+
+    const steps=[
+      {num:"1",title:"Pick a box",body:"Choose any one of the twenty sealed boxes on the board — they all look the same until the reveal.",tint:"var(--violet-500)"},
+      {num:"2",title:"Buy your ticket",body:"Each box costs "+this.money(g.price)+". Lock in as many boxes as you like and check out securely.",tint:"var(--blue-500)"},
+      {num:"3",title:"Open at 9 PM",body:"Tonight's prizes are shuffled across the boxes and revealed. Whatever's in your box lands in your wallet.",tint:"var(--green-500)"},
+    ];
+
+    // box board
+    const boxes=[];
+    const closedBg="linear-gradient(158deg, oklch(0.620 0.110 66), oklch(0.470 0.100 56))";
+    for(let id=1; id<=g.boxes; id++){
+      const tierIdx=s.assign[id-1];
+      const tier=g.tiers[tierIdx];
+      const isSel = s.selected===id;
+      const open = s.revealed;
+      const c=this.tierColor(tierIdx);
+      let boxStyle={ position:"relative",width:"100%",aspectRatio:"1",border:"0",borderRadius:"12px",overflow:"hidden",cursor: open?"default":"pointer",padding:0,display:"grid",placeItems:"center" };
+      if(!open){
+        boxStyle.background=closedBg;
+        boxStyle.boxShadow = isSel ? "0 0 0 3px var(--surface), 0 0 0 6px var(--brand), var(--shadow-md)" : "var(--shadow-sm)";
+        if(isSel) boxStyle.transform="translateY(-3px)";
+      } else {
+        const fill=`radial-gradient(circle at 35% 26%,color-mix(in oklab,${c} 70%,white),${c} 62%,color-mix(in oklab,${c},black 28%))`;
+        boxStyle.background=fill;
+        boxStyle.boxShadow = isSel ? "0 0 0 3px var(--surface), 0 0 0 6px var(--jackpot), var(--shadow-md)" : "var(--shadow-xs)";
+        boxStyle.opacity = isSel ? 1 : 0.82;
+        if(isSel) boxStyle.transform="translateY(-3px)";
+      }
+      const prizeStyle={ display:"grid",placeItems:"center",width:"100%",padding:"0 4px",textAlign:"center",fontFamily:"var(--font-mono)",fontWeight:800,fontSize: this.abbrev(tier.prize).length>4 ? "13px":"15px",color:"#fff",textShadow:"0 1px 2px rgba(0,0,0,.3)",lineHeight:1.1 };
+      boxes.push({ num:this.pad(id), onClick:()=>this.selectBox(id), boxStyle, closed:!open, open, prizeStyle, prizeAmount:this.abbrev(tier.prize) });
+    }
+
+    const selectedTier = s.selected!=null ? g.tiers[s.assign[s.selected-1]] : null;
+    const result = selectedTier ? {
+      name:selectedTier.name,
+      amount: typeof selectedTier.prize==="string" ? selectedTier.prize : this.money(selectedTier.prize),
+      note: selectedTier.rank===1 ? "The grand prize! That's the best box on the board." : (selectedTier.rank<=5 ? "A top-tier box — nicely played." : "Tap Reset to shuffle the boxes and try another round."),
+    } : { name:"", amount:"", note:"" };
+
+    const boardSub = s.revealed
+      ? "The boxes are open — your pick is highlighted. Reset to shuffle and play again."
+      : (s.selected!=null ? "Box "+this.pad(s.selected)+" is locked in. Open it to see what's inside." : "Tap a box to choose it — there's a prize in every one.");
+    const primaryLabel = s.revealed ? "Revealed" : "Open my box";
+    const primaryDisabled = (s.selected==null || s.revealed) || undefined;
+
+    // ladder
+    const ladder=g.tiers.map((t,i)=>({
+      rank:t.rank, name:t.name,
+      amount: typeof t.prize==="string" ? t.prize : this.money(t.prize),
+      amountColor: t.rank===1 ? "var(--jackpot-text)" : (typeof t.prize==="string" ? "var(--win-text)" : "var(--text-strong)"),
+      rankStyle:this.rankBadge(t.rank,28),
+    }));
+
+    const oddsFacts=[
+      { stat:"20", label:"sealed boxes, every one with a different prize inside" },
+      { stat:"1 in 20", label:"chance to land the "+this.money(100000)+" Mega Fortune — same as any box" },
+      { stat:"100%", label:"of boxes pay out — there's no losing pick" },
+    ];
+
+    return {
+      toggleTheme:this.toggleTheme, themeIcon,
+      game:{
+        name:g.name, tagline:g.tagline, drawLabel:g.drawLabel,
+        priceLabel:this.money(g.price),
+        topPrizeDisplay:this.money(100000),
+        topTierName:g.tiers[0].name,
+        topPrizeSub:"In the "+g.tiers[0].name+" box · one of twenty prizes hidden each night",
+        howTitle:"Play Treasure Box in three steps",
+        prizeNote:"Ranked from the Mega Fortune grand prize down to a free ticket — one of each is hidden behind the twenty boxes every night.",
+      },
+      countdown, topPrizes, specs, steps,
+      boxes, boardSub, primaryLabel, primaryDisabled,
+      primaryAction:this.openBoxes, resetRound:this.resetRound,
+      revealed:s.revealed, result,
+      ladder, oddsFacts,
+    };
+  }
+}
+</script>
+</body>
+</html>
