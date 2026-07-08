@@ -1,0 +1,57 @@
+<!-- @dsCard group="Components" viewport="700x340" subtitle="Progress, tooltip, toast & dialog" name="Feedback" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin:0; padding:24px; background:var(--bg-base); font-family:var(--font-sans); }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
+  .stack { display:flex; flex-direction:column; gap:18px; }
+  .lab { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px; }
+  /* contain the dialog overlay inside the card */
+  .dialog-demo { position:relative; height:200px; border-radius:var(--radius-lg); overflow:hidden; border:1px dashed var(--border-strong); }
+  .dialog-demo .jp-overlay { position:absolute; }
+</style>
+</head>
+<body>
+  <div class="cols">
+    <div class="stack">
+      <div><div class="lab">Progress</div><div id="prog" class="stack"></div></div>
+      <div><div class="lab">Toast</div><div id="toast"></div></div>
+      <div><div class="lab">Tooltip (hover)</div><div id="tip"></div></div>
+    </div>
+    <div>
+      <div class="lab">Dialog</div>
+      <div class="dialog-demo" id="dialog"></div>
+    </div>
+  </div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="../../cardkit.js"></script>
+  <script>
+    EDrawKit.load(['icon/Icon','buttons/Button','buttons/IconButton','feedback/ProgressBar','feedback/Tooltip','feedback/Toast','feedback/Dialog'])
+    .then(({ Icon, Button, IconButton, ProgressBar, Tooltip, Toast, Dialog }) => {
+      const h = React.createElement;
+      EDrawKit.mount(document.getElementById('prog'),
+        h(React.Fragment,null,
+          h(ProgressBar,{label:'Tickets sold', value:7200, max:10000, showValue:true, tone:'jackpot', size:'lg'}),
+          h(ProgressBar,{label:'Match progress', value:4, max:6, showValue:true, tone:'win'}),
+        ));
+      EDrawKit.mount(document.getElementById('toast'),
+        h(Toast,{tone:'jackpot', title:'You won $50!', message:'Added to your wallet balance.', onClose:()=>{}}));
+      EDrawKit.mount(document.getElementById('tip'),
+        h(Tooltip,{content:'Odds: 1 in 13,983,816'},
+          h('span',{style:{display:'inline-flex',alignItems:'center',gap:8,color:'var(--text)'}},
+            h(IconButton,{'aria-label':'Odds'}, h(Icon,{name:'info',size:18})), 'Hover for odds')));
+      EDrawKit.mount(document.getElementById('dialog'),
+        h(Dialog,{open:true, title:'Confirm your ticket', onClose:()=>{},
+          footer:h(React.Fragment,null,
+            h(Button,{variant:'ghost'},'Cancel'),
+            h(Button,{variant:'jackpot'},'Pay $4.00'))},
+          'Mega 6/49 — 1 line, draw Friday 8pm.'));
+    });
+  </script>
+</body>
+</html>

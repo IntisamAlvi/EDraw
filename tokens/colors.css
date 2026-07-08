@@ -1,0 +1,170 @@
+/* ============================================================
+   E-Draw — Color tokens
+   Playful lottery palette. Built in OKLCH for perceptual harmony.
+   Two layers:
+     1) PALETTE  — raw brand colors (hue-locked scales)
+     2) SEMANTIC — role aliases that flip between light & dark
+   Dark mode: set  data-theme="dark"  on <html> (or rely on the
+   prefers-color-scheme block at the bottom).
+   ============================================================ */
+
+:root {
+  /* ---------- PALETTE: Violet (primary — "fortune") hue 295 ---------- */
+  --violet-50:  oklch(0.971 0.018 295);
+  --violet-100: oklch(0.940 0.040 295);
+  --violet-200: oklch(0.885 0.080 295);
+  --violet-300: oklch(0.805 0.125 295);
+  --violet-400: oklch(0.685 0.180 295);
+  --violet-500: oklch(0.585 0.218 295);   /* brand core */
+  --violet-600: oklch(0.505 0.220 295);
+  --violet-700: oklch(0.430 0.190 295);
+  --violet-800: oklch(0.360 0.150 295);
+  --violet-900: oklch(0.285 0.105 295);
+
+  /* ---------- PALETTE: Neutrals (warm-violet tint, hue 290) ---------- */
+  --neutral-0:   oklch(1    0     0);
+  --neutral-50:  oklch(0.978 0.004 290);
+  --neutral-100: oklch(0.955 0.006 290);
+  --neutral-200: oklch(0.912 0.009 290);
+  --neutral-300: oklch(0.850 0.012 290);
+  --neutral-400: oklch(0.700 0.014 290);
+  --neutral-500: oklch(0.560 0.016 290);
+  --neutral-600: oklch(0.455 0.016 290);
+  --neutral-700: oklch(0.365 0.014 290);
+  --neutral-800: oklch(0.268 0.014 290);
+  --neutral-900: oklch(0.188 0.014 290);
+  --neutral-950: oklch(0.140 0.016 290);
+
+  /* ---------- PALETTE: Lottery accents (shared L≈0.72 / C≈0.17) ----------
+     These double as the rainbow "number ball" colors. */
+  --red-500:    oklch(0.625 0.215 22);
+  --orange-500: oklch(0.720 0.180 48);
+  --amber-500:  oklch(0.805 0.150 78);    /* "jackpot gold" */
+  --green-500:  oklch(0.740 0.165 150);   /* "win" */
+  --teal-500:   oklch(0.730 0.130 195);
+  --blue-500:   oklch(0.650 0.160 245);
+  --pink-500:   oklch(0.680 0.205 350);   /* "hot streak" */
+
+  /* tonal helpers for accents (subtle bg + deep text) */
+  --green-100:  oklch(0.945 0.055 150);
+  --green-700:  oklch(0.520 0.150 150);
+  --amber-100:  oklch(0.960 0.060 80);
+  --amber-700:  oklch(0.620 0.140 70);
+  --red-100:    oklch(0.945 0.045 22);
+  --red-700:    oklch(0.520 0.190 22);
+  --blue-100:   oklch(0.945 0.045 245);
+  --pink-100:   oklch(0.950 0.050 350);
+
+  /* ============================================================
+     SEMANTIC — LIGHT (default)
+     ============================================================ */
+  --bg-base:        var(--neutral-50);
+  --bg-subtle:      var(--neutral-100);
+  --surface:        var(--neutral-0);
+  --surface-raised: var(--neutral-0);
+  --surface-sunken: var(--neutral-100);
+  --surface-inverse: var(--neutral-900);
+
+  --border:         var(--neutral-200);
+  --border-strong:  var(--neutral-300);
+  --border-brand:   var(--violet-500);
+
+  --text-strong:    var(--neutral-900);
+  --text:           var(--neutral-800);
+  --text-muted:     var(--neutral-500);
+  --text-faint:     var(--neutral-400);
+  --text-on-brand:  var(--neutral-0);
+  --text-inverse:   var(--neutral-0);
+
+  --brand:          var(--violet-500);
+  --brand-hover:    var(--violet-600);
+  --brand-active:   var(--violet-700);
+  --brand-subtle:   var(--violet-100);
+  --brand-subtle-text: var(--violet-700);
+  --ring:           oklch(0.585 0.218 295 / 0.45);
+
+  /* roles */
+  --win:            var(--green-500);
+  --win-subtle:     var(--green-100);
+  --win-text:       var(--green-700);
+  --jackpot:        var(--amber-500);
+  --jackpot-subtle: var(--amber-100);
+  --jackpot-text:   var(--amber-700);
+  --hot:            var(--pink-500);
+  --hot-subtle:     var(--pink-100);
+  --info:           var(--blue-500);
+  --info-subtle:    var(--blue-100);
+  --danger:         var(--red-500);
+  --danger-subtle:  var(--red-100);
+  --danger-text:    var(--red-700);
+
+  /* the festive multi-color gradient used sparingly for jackpots/CTAs */
+  --grad-jackpot: linear-gradient(100deg, var(--pink-500) 0%, var(--violet-500) 50%, var(--blue-500) 100%);
+  --grad-gold:    linear-gradient(135deg, oklch(0.86 0.13 88) 0%, var(--amber-500) 55%, oklch(0.72 0.16 55) 100%);
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   SEMANTIC — DARK
+   ============================================================ */
+:root[data-theme="dark"] {
+  --bg-base:        var(--neutral-950);
+  --bg-subtle:      var(--neutral-900);
+  --surface:        var(--neutral-900);
+  --surface-raised: var(--neutral-800);
+  --surface-sunken: var(--neutral-950);
+  --surface-inverse: var(--neutral-50);
+
+  --border:         oklch(0.300 0.014 290);
+  --border-strong:  oklch(0.380 0.014 290);
+  --border-brand:   var(--violet-400);
+
+  --text-strong:    var(--neutral-50);
+  --text:           var(--neutral-200);
+  --text-muted:     var(--neutral-400);
+  --text-faint:     var(--neutral-500);
+  --text-on-brand:  var(--neutral-0);
+  --text-inverse:   var(--neutral-900);
+
+  --brand:          var(--violet-400);
+  --brand-hover:    var(--violet-300);
+  --brand-active:   var(--violet-200);
+  --brand-subtle:   oklch(0.320 0.090 295);
+  --brand-subtle-text: var(--violet-200);
+  --ring:           oklch(0.685 0.180 295 / 0.55);
+
+  --win-subtle:     oklch(0.360 0.090 150);
+  --win-text:       oklch(0.840 0.130 150);
+  --jackpot-subtle: oklch(0.380 0.080 78);
+  --jackpot-text:   oklch(0.880 0.130 82);
+  --hot-subtle:     oklch(0.360 0.110 350);
+  --info-subtle:    oklch(0.350 0.080 245);
+  --danger-subtle:  oklch(0.350 0.110 22);
+  --danger-text:    oklch(0.800 0.150 22);
+
+  color-scheme: dark;
+}
+
+/* Honour OS preference when no explicit data-theme is set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --bg-base:        var(--neutral-950);
+    --bg-subtle:      var(--neutral-900);
+    --surface:        var(--neutral-900);
+    --surface-raised: var(--neutral-800);
+    --surface-sunken: var(--neutral-950);
+    --surface-inverse: var(--neutral-50);
+    --border:         oklch(0.300 0.014 290);
+    --border-strong:  oklch(0.380 0.014 290);
+    --text-strong:    var(--neutral-50);
+    --text:           var(--neutral-200);
+    --text-muted:     var(--neutral-400);
+    --text-faint:     var(--neutral-500);
+    --brand:          var(--violet-400);
+    --brand-hover:    var(--violet-300);
+    --brand-subtle:   oklch(0.320 0.090 295);
+    --brand-subtle-text: var(--violet-200);
+    color-scheme: dark;
+  }
+}

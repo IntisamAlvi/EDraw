@@ -1,0 +1,33 @@
+<!-- @dsCard group="Lottery" viewport="700x300" subtitle="Active, awaiting draw & winning tickets" name="Ticket cards" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin:0; padding:26px; background:var(--bg-base); font-family:var(--font-sans); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
+</style>
+</head>
+<body>
+  <div id="root" class="grid"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="../../cardkit.js"></script>
+  <script>
+    EDrawKit.load(['lottery/NumberBall','display/Badge','lottery/TicketCard']).then(({ TicketCard }) => {
+      const h = React.createElement;
+      EDrawKit.mount(document.getElementById('root'),
+        h(React.Fragment,null,
+          h(TicketCard,{ game:'Mega 6/49', drawLabel:'Draw Fri 20 Jun · 8:00pm',
+            numbers:[7,14,23,31,42,49], status:'active', ticketId:'JP-8F3K-2240', prize:'—' }),
+          h(TicketCard,{ game:'Lucky 5', drawLabel:'Drawn 18 Jun',
+            numbers:[3,9,21,28,34], winningNumbers:[3,9,11,21,40],
+            status:'won', ticketId:'JP-7A1C-9981', prize:'$50.00' }),
+        )
+      );
+    });
+  </script>
+</body>
+</html>

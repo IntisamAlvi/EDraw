@@ -1,0 +1,24 @@
+<!-- @dsCard group="Spacing" viewport="700x150" subtitle="4px base grid — space-1 through space-16" name="Spacing scale" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 22px; background: var(--surface); font-family: var(--font-sans); display:flex; align-items:flex-end; gap:16px; }
+  .u { display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .bar { background: var(--brand-subtle); border:1px solid var(--violet-300); border-radius: var(--radius-xs); width: 28px; }
+  .n { font-size:11px; font-weight:700; color:var(--text-strong); }
+  .v { font-size:10px; color:var(--text-muted); font-family:var(--font-mono); }
+</style>
+</head>
+<body id="b"></body>
+<script>
+  const map = [[1,4],[2,8],[3,12],[4,16],[6,24],[8,32],[10,40],[12,48],[16,64]];
+  document.getElementById('b').innerHTML = map.map(([k,px]) => `
+    <div class="u">
+      <div class="bar" style="height:${px}px"></div>
+      <span class="n">${k}</span><span class="v">${px}px</span>
+    </div>`).join('');
+</script>
+</html>

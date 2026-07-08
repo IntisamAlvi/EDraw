@@ -1,0 +1,33 @@
+<!-- @dsCard group="Brand" viewport="700x150" subtitle="Logo lockup, mark, and the jackpot gradients" name="Logo & gradients" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 22px; background: var(--surface); font-family: var(--font-sans); display:flex; align-items:center; gap:28px; color: var(--text-strong); }
+  .stack { display:flex; flex-direction:column; gap:6px; }
+  .lab { font-size:10px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:.1em; }
+  .grad { width:120px; height:56px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+  .dark { background: var(--neutral-900); padding:14px 18px; border-radius: var(--radius-md); color:#fff; }
+</style>
+</head>
+<body>
+  <div class="stack">
+    <span class="lab">Logo</span>
+    <img src="../assets/logo.svg" height="40" alt="E-Draw">
+  </div>
+  <div class="stack">
+    <span class="lab">On dark</span>
+    <div class="dark"><img src="../assets/logo-dark.svg" height="34" alt="E-Draw"></div>
+  </div>
+  <div class="stack">
+    <span class="lab">E-Draw grad</span>
+    <div class="grad" style="background:var(--grad-jackpot)"></div>
+  </div>
+  <div class="stack">
+    <span class="lab">Gold grad</span>
+    <div class="grad" style="background:var(--grad-gold)"></div>
+  </div>
+</body>
+</html>

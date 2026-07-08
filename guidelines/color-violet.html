@@ -1,0 +1,29 @@
+<!-- @dsCard group="Colors" viewport="700x190" subtitle="Primary brand scale — violet 'fortune', hue 295" name="Brand · Violet" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 20px; background: var(--surface); font-family: var(--font-sans); }
+  .row { display: flex; gap: 6px; }
+  .sw { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .chip { height: 64px; border-radius: var(--radius-md); box-shadow: var(--shadow-xs); }
+  .n { font-size: 12px; font-weight: 700; color: var(--text-strong); }
+  .v { font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); }
+  .lab { display: flex; flex-direction: column; gap: 1px; }
+</style>
+</head>
+<body>
+  <div class="row" id="row"></div>
+  <script>
+    const stops = [50,100,200,300,400,500,600,700,800,900];
+    const row = document.getElementById('row');
+    row.innerHTML = stops.map(s => `
+      <div class="sw">
+        <div class="chip" style="background:var(--violet-${s})"></div>
+        <div class="lab"><span class="n">${s}${s===500?' ★':''}</span></div>
+      </div>`).join('');
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!-- @dsCard group="Lottery" viewport="700x260" subtitle="E-Draw meter & draw countdown" name="E-Draw & countdown" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin:0; padding:30px; background:var(--surface); font-family:var(--font-sans); display:flex; flex-direction:column; gap:28px; align-items:center; }
+</style>
+</head>
+<body>
+  <div id="meter"></div>
+  <div id="count"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="../../cardkit.js"></script>
+  <script>
+    EDrawKit.load(['lottery/JackpotMeter','lottery/CountdownTimer']).then(({ JackpotMeter, CountdownTimer }) => {
+      const h = React.createElement;
+      const draw = new Date(Date.now() + (2*86400 + 5*3600 + 42*60)*1000);
+      EDrawKit.mount(document.getElementById('meter'),
+        h(JackpotMeter,{ amount:4200000, eyebrow:'Estimated jackpot', sublabel:'Rolled over 3 times', size:'lg' }));
+      EDrawKit.mount(document.getElementById('count'),
+        h(CountdownTimer,{ to:draw, size:'md' }));
+    });
+  </script>
+</body>
+</html>

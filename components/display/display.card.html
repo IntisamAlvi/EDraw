@@ -1,0 +1,50 @@
+<!-- @dsCard group="Components" viewport="700x300" subtitle="Cards, badges, avatars" name="Cards, badges & avatars" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin:0; padding:24px; background:var(--bg-base); font-family:var(--font-sans); }
+  .grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; align-items:start; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:18px; }
+  h5 { margin:0 0 8px; font-size:13px; }
+  .muted { color:var(--text-muted); font-size:13px; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="../../cardkit.js"></script>
+  <script>
+    EDrawKit.load(['display/Card','display/Badge','display/Avatar']).then(({ Card, Badge, Avatar }) => {
+      const h = React.createElement;
+      EDrawKit.mount(document.getElementById('root'),
+        h(React.Fragment,null,
+          h('div',{className:'grid'},
+            h(Card,null, h('h5',null,'Mega 6/49'), h('p',{className:'muted'},'Default surface card with border and soft shadow.')),
+            h(Card,{variant:'raised'}, h('h5',null,'Lucky 5'), h('p',{className:'muted'},'Raised — floats with no border.')),
+            h(Card,{variant:'feature'}, h('h5',{style:{color:'#fff'}},"Tonight's jackpot"), h('p',{style:{margin:0,opacity:.92}},'$4,200,000')),
+          ),
+          h('div',{className:'row'},
+            h(Badge,{tone:'win',dot:true},'Winner'),
+            h(Badge,{tone:'hot'},'Hot'),
+            h(Badge,{tone:'jackpot'},'Rollover'),
+            h(Badge,{tone:'info'},'Draw tonight'),
+            h(Badge,{tone:'brand'},'New'),
+            h(Badge,{tone:'danger'},'Closed'),
+            h(Badge,{tone:'neutral'},'Daily'),
+          ),
+          h('div',{className:'row'},
+            h(Avatar,{name:'Ada Lovelace',size:'sm'}),
+            h(Avatar,{name:'Grace Hopper',size:'md'}),
+            h(Avatar,{name:'Alan Turing',size:'lg'}),
+          ),
+        )
+      );
+    });
+  </script>
+</body>
+</html>

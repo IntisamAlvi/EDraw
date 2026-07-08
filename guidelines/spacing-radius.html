@@ -1,0 +1,25 @@
+<!-- @dsCard group="Spacing" viewport="700x160" subtitle="Corner radii — xs (4) to 2xl (32) and pill" name="Radius" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 22px; background: var(--surface); font-family: var(--font-sans); display:flex; gap:16px; align-items:center; }
+  .u { display:flex; flex-direction:column; gap:8px; align-items:center; }
+  .box { width:72px; height:72px; background: var(--brand-subtle); border:2px solid var(--brand); }
+  .n { font-size:11px; font-weight:700; color:var(--text-strong); }
+  .v { font-size:10px; color:var(--text-muted); font-family:var(--font-mono); }
+  .lab { display:flex; flex-direction:column; gap:1px; align-items:center; }
+</style>
+</head>
+<body id="b"></body>
+<script>
+  const map = [["xs","4px"],["sm","8px"],["md","12px"],["lg","16px"],["xl","22px"],["2xl","32px"],["pill","999px"]];
+  document.getElementById('b').innerHTML = map.map(([k,v]) => `
+    <div class="u">
+      <div class="box" style="border-radius:var(--radius-${k})"></div>
+      <div class="lab"><span class="n">${k}</span><span class="v">${v}</span></div>
+    </div>`).join('');
+</script>
+</html>

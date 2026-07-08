@@ -95,7 +95,7 @@ class Component extends DCLogic {
 
   componentDidMount() {
     const params = new URLSearchParams(window.location.search);
-    const next = params.get('next') || 'E-Draw Landing.dc.html';
+    const next = params.get('next') || 'index.dc.html';
     const duration = parseInt(params.get('ms') || '1800', 10);
 
     // Organic progress crawl

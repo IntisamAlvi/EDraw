@@ -1,0 +1,44 @@
+<!-- @dsCard group="Components" viewport="700x320" subtitle="Input, select, checkbox, radio & switch" name="Form controls" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin:0; padding:24px; background:var(--surface); font-family:var(--font-sans); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px 28px; align-items:start; }
+  .stack { display:flex; flex-direction:column; gap:14px; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="../../cardkit.js"></script>
+  <script>
+    EDrawKit.load(['icon/Icon','forms/Input','forms/Select','forms/Checkbox','forms/Switch'])
+    .then(({ Icon, Input, Select, Checkbox, Radio, Switch }) => {
+      const h = React.createElement;
+      EDrawKit.mount(document.getElementById('root'),
+        h('div',{className:'grid'},
+          h('div',{className:'stack'},
+            h(Input,{label:'Email', type:'email', placeholder:'you@example.com'}),
+            h(Input,{label:'Search games', leftIcon:h(Icon,{name:'search',size:18}), placeholder:'Mega 6/49'}),
+            h(Input,{label:'Card number', defaultValue:'4242 0000', error:'That card was declined'}),
+          ),
+          h('div',{className:'stack'},
+            h(Select,{label:'Pick a game', placeholder:'Choose…', options:['Mega 6/49','Lucky 5','Daily 3']}),
+            h('div',{className:'stack', style:{gap:'10px'}},
+              h(Checkbox,{label:"I'm 18 or older", defaultChecked:true}),
+              h(Radio,{name:'qp', label:'Quick Pick', defaultChecked:true}),
+              h(Radio,{name:'qp', label:'Pick my own numbers'}),
+              h(Switch,{label:'Auto-renew each draw', defaultChecked:true}),
+            ),
+          ),
+        )
+      );
+    });
+  </script>
+</body>
+</html>

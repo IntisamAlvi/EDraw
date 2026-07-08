@@ -1,0 +1,41 @@
+<!-- @dsCard group="Lottery" viewport="700x200" subtitle="The signature ball — every state & size" name="Number balls" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin:0; padding:26px; background:var(--surface); font-family:var(--font-sans); }
+  .stack { display:flex; flex-direction:column; gap:22px; }
+  .row { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .lab { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); width:70px; flex:none; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="../../cardkit.js"></script>
+  <script>
+    EDrawKit.load(['lottery/NumberBall']).then(({ NumberBall }) => {
+      const h = React.createElement;
+      const Row = (lab,...k)=>h('div',{className:'row'},h('span',{className:'lab'},lab),...k);
+      EDrawKit.mount(document.getElementById('root'),
+        h('div',{className:'stack'},
+          Row('Sizes',
+            h(NumberBall,{n:7,size:'sm'}), h(NumberBall,{n:7,size:'md'}),
+            h(NumberBall,{n:7,size:'lg'}), h(NumberBall,{n:7,size:'xl'})),
+          Row('Hues',
+            ...[3,14,23,31,42,55,9].map(n=>h(NumberBall,{key:n,n,size:'md'}))),
+          Row('States',
+            h(NumberBall,{n:12,state:'empty'}),
+            h(NumberBall,{n:12,state:'selected'}),
+            h(NumberBall,{n:12,state:'matched'}),
+            h(NumberBall,{n:12,state:'muted'})),
+        )
+      );
+    });
+  </script>
+</body>
+</html>

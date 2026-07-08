@@ -1,0 +1,36 @@
+<!-- @dsCard group="Components" viewport="700x140" subtitle="Pill segmented tab switcher" name="Tabs" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin:0; padding:28px; background:var(--surface); font-family:var(--font-sans); display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
+</style>
+</head>
+<body>
+  <div id="root" style="display:flex; gap:18px; flex-wrap:wrap; align-items:center;"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="../../cardkit.js"></script>
+  <script>
+    EDrawKit.load(['icon/Icon','navigation/Tabs']).then(({ Icon, Tabs }) => {
+      const h = React.createElement;
+      EDrawKit.mount(document.getElementById('root'),
+        h(React.Fragment,null,
+          h(Tabs,{ defaultValue:'active', tabs:[
+            { value:'active', label:'Active', count:3 },
+            { value:'results', label:'Results' },
+            { value:'history', label:'History' },
+          ]}),
+          h(Tabs,{ defaultValue:'lobby', tabs:[
+            { value:'lobby', label:'Lobby', icon:h(Icon,{name:'home',size:16}) },
+            { value:'wallet', label:'Wallet', icon:h(Icon,{name:'wallet',size:16}) },
+          ]}),
+        )
+      );
+    });
+  </script>
+</body>
+</html>

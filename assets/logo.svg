@@ -1,0 +1,13 @@
+<svg width="220" height="56" viewBox="0 0 220 56" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="E-Draw">
+  <defs>
+    <linearGradient id="jp-ball" x1="6" y1="6" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E84BD0"></stop>
+      <stop offset="0.5" stop-color="#7C3CF0"></stop>
+      <stop offset="1" stop-color="#3B82F6"></stop>
+    </linearGradient>
+  </defs>
+  <circle cx="28" cy="28" r="22" fill="url(#jp-ball)"></circle>
+  <circle cx="20" cy="19" r="7" fill="#ffffff" fill-opacity="0.30"></circle>
+  <text x="28" y="37" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="26" font-weight="800" fill="#ffffff">7</text>
+  <text x="62" y="37" font-family="Plus Jakarta Sans, sans-serif" font-size="27" font-weight="800" letter-spacing="-0.5" fill="#1a1530">E-Draw</text>
+</svg>

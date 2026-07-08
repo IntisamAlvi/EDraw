@@ -1,0 +1,10 @@
+/* E-Draw — Webfonts
+   Plus Jakarta Sans is the single brand typeface (display + body + UI).
+   Loaded from Google Fonts CDN. If you need self-hosted binaries for
+   offline/production, drop the .woff2 files in /assets/fonts and swap
+   the @import below for @font-face rules. */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+/* JetBrains Mono — used only for numeric specimens, code, and ticket IDs */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');

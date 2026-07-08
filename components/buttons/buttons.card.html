@@ -1,0 +1,52 @@
+<!-- @dsCard group="Components" viewport="700x230" subtitle="Variants, sizes, icons, loading & disabled" name="Buttons" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin:0; padding:24px; background:var(--surface); font-family:var(--font-sans); }
+  .grp { display:flex; flex-direction:column; gap:18px; }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .lab { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); width:72px; flex:none; }
+</style>
+</head>
+<body>
+  <div id="root" class="grp"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="../../cardkit.js"></script>
+  <script>
+    EDrawKit.load(['icon/Icon','buttons/Button']).then(({ Icon, Button }) => {
+      const h = React.createElement;
+      const Row = (lab, ...kids) => h('div',{className:'row'}, h('span',{className:'lab'},lab), ...kids);
+      EDrawKit.mount(document.getElementById('root'),
+        h(React.Fragment, null,
+          Row('Variants',
+            h(Button,{variant:'primary'},'Primary'),
+            h(Button,{variant:'secondary'},'Secondary'),
+            h(Button,{variant:'ghost'},'Ghost'),
+            h(Button,{variant:'danger'},'Danger'),
+            h(Button,{variant:'jackpot', rightIcon:h(Icon,{name:'arrow-right',size:18})},'Play now'),
+          ),
+          Row('Sizes',
+            h(Button,{size:'sm'},'Small'),
+            h(Button,{size:'md'},'Medium'),
+            h(Button,{size:'lg'},'Large'),
+          ),
+          Row('Icons',
+            h(Button,{leftIcon:h(Icon,{name:'ticket',size:18})},'Buy ticket'),
+            h(Button,{variant:'secondary', leftIcon:h(Icon,{name:'wallet',size:18})},'Add funds'),
+          ),
+          Row('States',
+            h(Button,{loading:true},'Loading'),
+            h(Button,{disabled:true},'Disabled'),
+            h(Button,{block:true, style:{maxWidth:'220px'}},'Full width'),
+          ),
+        )
+      );
+    });
+  </script>
+</body>
+</html>

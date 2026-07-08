@@ -1,0 +1,47 @@
+/* ============================================================
+   E-Draw — Button (global design-system class)
+   The single source of truth for button styling + animation.
+   Used by BOTH the React <Button> component and plain HTML / DC
+   markup (anchors, native buttons) via the .jp-btn classes.
+
+   Apply to any clickable element:
+     <button class="jp-btn jp-btn--primary jp-btn--md">…</button>
+     <a class="jp-btn jp-btn--secondary jp-btn--lg" href="…">…</a>
+   ============================================================ */
+
+.jp-btn{
+  --_bg:var(--brand); --_fg:var(--text-on-brand); --_bd:transparent; --_sh:var(--shadow-sm);
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-family:var(--font-sans); font-weight:700; line-height:1; white-space:nowrap;
+  border:1.5px solid var(--_bd); border-radius:var(--radius-md); cursor:pointer;
+  background:var(--_bg); color:var(--_fg); box-shadow:var(--_sh);
+  text-decoration:none; box-sizing:border-box; -webkit-tap-highlight-color:transparent;
+  transition:transform .18s cubic-bezier(0.34,1.56,0.64,1),
+             filter .18s ease, box-shadow .2s ease, background .2s ease;
+}
+.jp-btn:hover:not([disabled]):not(.jp-btn--disabled){ filter:brightness(1.07); transform:translateY(-2px); }
+.jp-btn:active:not([disabled]):not(.jp-btn--disabled){ transform:translateY(0) scale(0.97); }
+.jp-btn:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+.jp-btn[disabled], .jp-btn--disabled{ opacity:.5; cursor:not-allowed; transform:none; filter:none; }
+
+/* sizes */
+.jp-btn--sm{ height:34px; padding:0 14px; font-size:var(--fs-sm); border-radius:var(--radius-sm); }
+.jp-btn--md{ height:42px; padding:0 18px; font-size:var(--fs-md); }
+.jp-btn--lg{ height:52px; padding:0 26px; font-size:var(--fs-lg); border-radius:var(--radius-lg); }
+.jp-btn--block{ width:100%; }
+
+/* variants */
+.jp-btn--primary{ --_bg:var(--brand); --_fg:var(--text-on-brand); --_sh:var(--shadow-brand); }
+.jp-btn--primary:hover:not([disabled]):not(.jp-btn--disabled){ --_bg:var(--brand-hover); box-shadow:0 10px 28px oklch(0.585 0.218 295/.45); }
+.jp-btn--secondary{ --_bg:var(--surface); --_fg:var(--text-strong); --_bd:var(--border-strong); --_sh:var(--shadow-xs); }
+.jp-btn--secondary:hover:not([disabled]):not(.jp-btn--disabled){ --_bg:var(--bg-subtle); filter:none; box-shadow:var(--shadow-md); }
+.jp-btn--ghost{ --_bg:transparent; --_fg:var(--text); --_sh:none; }
+.jp-btn--ghost:hover:not([disabled]):not(.jp-btn--disabled){ --_bg:var(--bg-subtle); filter:none; transform:translateY(-1px); }
+.jp-btn--danger{ --_bg:var(--danger); --_fg:#fff; --_sh:var(--shadow-sm); }
+.jp-btn--danger:hover:not([disabled]):not(.jp-btn--disabled){ box-shadow:0 8px 20px oklch(0.625 0.215 22/.40); }
+.jp-btn--jackpot{ --_fg:#fff; --_bd:transparent; --_sh:var(--shadow-brand); background:var(--grad-jackpot); background-size:160% 160%; }
+.jp-btn--jackpot:hover:not([disabled]):not(.jp-btn--disabled){ filter:brightness(1.08) saturate(1.1); box-shadow:0 12px 32px oklch(0.585 0.218 295/.50); }
+
+/* loading spinner (React component) */
+.jp-spin{ width:1em; height:1em; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:jp-spin .6s linear infinite; }
+@keyframes jp-spin{ to{ transform:rotate(360deg); } }

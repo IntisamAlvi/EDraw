@@ -1,0 +1,44 @@
+<!-- @dsCard group="Colors" viewport="700x210" subtitle="Semantic roles — win, jackpot, hot, info, danger" name="Accent roles" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 20px; background: var(--surface); font-family: var(--font-sans); display:flex; gap:14px; }
+  .col { flex:1; display:flex; flex-direction:column; gap:8px; }
+  .chip { height: 52px; border-radius: var(--radius-md); display:flex; align-items:flex-end; padding:8px; box-shadow: var(--shadow-sm); }
+  .chip span { font-size:12px; font-weight:800; color:#fff; }
+  .sub { height: 26px; border-radius: var(--radius-sm); display:flex; align-items:center; padding:0 8px; }
+  .sub span { font-size:11px; font-weight:700; }
+  .role { font-size:11px; font-weight:700; color:var(--text-muted); letter-spacing:.04em; text-transform:uppercase; }
+</style>
+</head>
+<body>
+  <div class="col">
+    <span class="role">Win</span>
+    <div class="chip" style="background:var(--win)"><span>--win</span></div>
+    <div class="sub" style="background:var(--win-subtle)"><span style="color:var(--win-text)">subtle</span></div>
+  </div>
+  <div class="col">
+    <span class="role">E-Draw</span>
+    <div class="chip" style="background:var(--jackpot)"><span style="color:#5a3d00">--jackpot</span></div>
+    <div class="sub" style="background:var(--jackpot-subtle)"><span style="color:var(--jackpot-text)">subtle</span></div>
+  </div>
+  <div class="col">
+    <span class="role">Hot</span>
+    <div class="chip" style="background:var(--hot)"><span>--hot</span></div>
+    <div class="sub" style="background:var(--hot-subtle)"><span style="color:var(--hot)">subtle</span></div>
+  </div>
+  <div class="col">
+    <span class="role">Info</span>
+    <div class="chip" style="background:var(--info)"><span>--info</span></div>
+    <div class="sub" style="background:var(--info-subtle)"><span style="color:var(--info)">subtle</span></div>
+  </div>
+  <div class="col">
+    <span class="role">Danger</span>
+    <div class="chip" style="background:var(--danger)"><span>--danger</span></div>
+    <div class="sub" style="background:var(--danger-subtle)"><span style="color:var(--danger-text)">subtle</span></div>
+  </div>
+</body>
+</html>
